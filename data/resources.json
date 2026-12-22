@@ -1,0 +1,90 @@
+[
+    {
+        "id": "1",
+        "title": "DW — Nicos Weg",
+        "url": "https:\/\/learngerman.dw.com\/en\/nicos-weg\/c-36519789",
+        "category": "Courses",
+        "level_tag": "A1-B1",
+        "source_type": "Interactive Course",
+        "notes": "Full story-driven video course from Deutsche Welle with grammar, listening, and vocabulary exercises.",
+        "is_favorite": "1",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "2",
+        "title": "Goethe-Institut Practice",
+        "url": "https:\/\/www.goethe.de\/en\/spr\/ueb.html",
+        "category": "Courses",
+        "level_tag": "A1-B2",
+        "source_type": "Official Practice",
+        "notes": "Free reading, listening, and exam-style exercises directly from the Goethe-Institut.",
+        "is_favorite": "1",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "3",
+        "title": "Easy German",
+        "url": "https:\/\/www.easygerman.org\/",
+        "category": "Listening & Video",
+        "level_tag": "A1-B2",
+        "source_type": "YouTube & Podcast",
+        "notes": "Authentic German street interviews with dual German\/English subtitles to train real-world listening.",
+        "is_favorite": "1",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "4",
+        "title": "Slow German (Annik Rubens)",
+        "url": "https:\/\/slowgerman.com\/",
+        "category": "Listening & Video",
+        "level_tag": "A1-B1",
+        "source_type": "Podcast & Transcript",
+        "notes": "Clear, slow native German episodes covering everyday life and culture with full text transcripts.",
+        "is_favorite": "0",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "5",
+        "title": "DWDS — Digitales Wörterbuch",
+        "url": "https:\/\/www.dwds.de\/",
+        "category": "Dictionaries & Audio",
+        "level_tag": "A2-B2",
+        "source_type": "Reference Dictionary",
+        "notes": "Authoritative German dictionary with clear definitions, real sentence examples, word frequency, and audio.",
+        "is_favorite": "0",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "6",
+        "title": "Forvo — German Pronunciation",
+        "url": "https:\/\/forvo.com\/languages\/de\/",
+        "category": "Dictionaries & Audio",
+        "level_tag": "A1-B2",
+        "source_type": "Native Audio",
+        "notes": "Hear real native German speakers pronounce individual words, idioms, and tricky names.",
+        "is_favorite": "0",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "7",
+        "title": "Verbformen",
+        "url": "https:\/\/www.verbformen.com\/",
+        "category": "Grammar & Verbs",
+        "level_tag": "A1-B2",
+        "source_type": "Conjugation Tool",
+        "notes": "Instant verb conjugations, separable prefixes, prepositional cases, and noun declension tables.",
+        "is_favorite": "1",
+        "created_at": "2026-11-25 04:12:54"
+    },
+    {
+        "id": "8",
+        "title": "dict.cc (German ↔ English)",
+        "url": "https:\/\/www.dict.cc\/",
+        "category": "Dictionaries & Audio",
+        "level_tag": "A1-B2",
+        "source_type": "Bilingual Dictionary",
+        "notes": "Fast lookup for German vocabulary, noun genders (der\/die\/das), plurals, and common expressions.",
+        "is_favorite": "0",
+        "created_at": "2026-11-25 04:12:54"
+    }
+]

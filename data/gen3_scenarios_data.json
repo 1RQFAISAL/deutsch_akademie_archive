@@ -1,0 +1,308 @@
+[
+    {
+        "id": "sc_restaurant",
+        "title": "1. Im Restaurant – Falsche Bestellung",
+        "setting": "Your order arrived wrong at a restaurant in Berlin. Resolve it politely and pay.",
+        "partner": "Kellnerin (Katja)",
+        "voice": "katja",
+        "steps": [
+            {
+                "partner_de": "Guten Abend! Hier ist Ihr Steak mit Pommes. Guten Appetit!",
+                "partner_en": "Good evening! Here is your steak with fries. Enjoy your meal!",
+                "choices": [
+                    {
+                        "de": "Entschuldigung, da liegt leider ein Missverständnis vor. Ich hatte gegrilltes Hähnchen bestellt.",
+                        "en": "Excuse me, there is a misunderstanding. I had ordered grilled chicken.",
+                        "pts": 2,
+                        "tag": "Best Polite German",
+                        "reply_de": "Oh, das tut mir furchtbar leid! Ich bringe Ihnen sofort das Hähnchen!",
+                        "tip": "Using \"Entschuldigung\" + calm statement gets immediate polite service."
+                    },
+                    {
+                        "de": "Entschuldigung, das ist falsch. Ich habe Hähnchen bestellt.",
+                        "en": "Excuse me, this is wrong. I ordered chicken.",
+                        "pts": 1,
+                        "tag": "Direct & Clear",
+                        "reply_de": "Entschuldigung! Ich tausche es sofort aus.",
+                        "tip": "Clear and acceptable, though softening with \"leider\" sounds smoother."
+                    },
+                    {
+                        "de": "Nein! Ich esse das nicht, nimm weg!",
+                        "en": "No! I do not eat this, take away!",
+                        "pts": 0,
+                        "tag": "Too Rude \/ Wrong Register",
+                        "reply_de": "Ähm... in Ordnung, ich hole das richtige Gericht.",
+                        "tip": "Avoid informal imperative \"nimm\" with service staff; always use \"Sie\"."
+                    }
+                ]
+            },
+            {
+                "partner_de": "Möchten Sie in der Zwischenzeit noch etwas trinken?",
+                "partner_en": "Would you like to drink something else in the meantime?",
+                "choices": [
+                    {
+                        "de": "Ja, ich hätte gern noch ein stilles Wasser, bitte.",
+                        "en": "Yes, I would like one more still water, please.",
+                        "pts": 2,
+                        "tag": "Best Polite A1",
+                        "reply_de": "Sehr gern, ein stilles Wasser kommt sofort!",
+                        "tip": "\"Ich hätte gern ...\" is the gold-standard polite ordering phrase."
+                    },
+                    {
+                        "de": "Ich nehme ein Wasser.",
+                        "en": "I will take a water.",
+                        "pts": 1,
+                        "tag": "Correct (add \"bitte\")",
+                        "reply_de": "Gern, still oder mit Gas?",
+                        "tip": "Grammatically right — adding \"bitte\" makes it truly natural."
+                    },
+                    {
+                        "de": "Ich will Wasser trinken.",
+                        "en": "I want to drink water.",
+                        "pts": 0,
+                        "tag": "Too Blunt (\"Ich will\")",
+                        "reply_de": "In Ordnung, ich bringe Ihnen ein Wasser.",
+                        "tip": "Avoid \"Ich will\" in restaurants; use \"Ich möchte\" or \"Ich hätte gern\"."
+                    }
+                ]
+            },
+            {
+                "partner_de": "Vielen Dank! Hier ist Ihre Quittung. Schönen Abend noch!",
+                "partner_en": "Thank you very much! Here is your receipt. Have a nice evening!",
+                "choices": [
+                    {
+                        "de": "Vielen Dank! Ihnen auch einen schönen Abend. Auf Wiedersehen!",
+                        "en": "Thank you! A nice evening to you too. Goodbye!",
+                        "pts": 2,
+                        "tag": "Native-Like Formal",
+                        "reply_de": "Auf Wiedersehen und bis zum nächsten Mal!",
+                        "tip": "\"Ihnen auch!\" (formal) is the exact idiomatic reply Germans love."
+                    },
+                    {
+                        "de": "Danke, tschüss!",
+                        "en": "Thanks, bye!",
+                        "pts": 1,
+                        "tag": "Casual & Fine",
+                        "reply_de": "Tschüss, schönen Abend!",
+                        "tip": "Friendly and fine; \"Auf Wiedersehen\" is slightly more formal."
+                    },
+                    {
+                        "de": "Dir auch, bis morgen!",
+                        "en": "You too (informal), see you tomorrow!",
+                        "pts": 0,
+                        "tag": "Wrong Register (du)",
+                        "reply_de": "Danke schön, auf Wiedersehen!",
+                        "tip": "With a formal waiter (Sie), say \"Ihnen auch\", not \"Dir auch\"."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "sc_station",
+        "title": "2. Am Bahnhof – Zug verpasst",
+        "setting": "You missed your train to Munich. Talk to the Deutsche Bahn clerk to find the next one.",
+        "partner": "Bahn-Mitarbeiter (Conrad)",
+        "voice": "conrad",
+        "steps": [
+            {
+                "partner_de": "Guten Tag! Deutsche Bahn Information. Wie kann ich Ihnen helfen?",
+                "partner_en": "Good day! Deutsche Bahn Information. How can I help you?",
+                "choices": [
+                    {
+                        "de": "Guten Tag! Ich habe meinen Zug nach München verpasst. Wann fährt der nächste Zug?",
+                        "en": "Good day! I missed my train to Munich. When does the next train leave?",
+                        "pts": 2,
+                        "tag": "Best Structure",
+                        "reply_de": "Kein Problem! Der nächste ICE fährt um 15:20 Uhr von Gleis 7 ab.",
+                        "tip": "Great Perfekt (\"habe verpasst\") + clear W-question (\"Wann fährt...\")."
+                    },
+                    {
+                        "de": "Hallo, Zug nach München weg. Wann nächste?",
+                        "en": "Hello, train to Munich gone. When next?",
+                        "pts": 1,
+                        "tag": "Understood but Telegraphic",
+                        "reply_de": "Der nächste Zug nach München fährt um 15:20 Uhr ab.",
+                        "tip": "Include the verb in Position 2 (\"ist weg\", \"fährt der nächste\")."
+                    },
+                    {
+                        "de": "Ich will München jetzt fahren!",
+                        "en": "I want Munich now drive!",
+                        "pts": 0,
+                        "tag": "Missing \"nach\" + Too Blunt",
+                        "reply_de": "Bitte bleiben Sie ruhig, der nächste ICE fährt um 15:20 Uhr.",
+                        "tip": "Cities always take \"nach\" (nach München), and stay polite."
+                    }
+                ]
+            },
+            {
+                "partner_de": "Haben Sie ein Flexpreis-Ticket oder ein Sparpreis-Ticket?",
+                "partner_en": "Do you have a flexible ticket or a saver ticket?",
+                "choices": [
+                    {
+                        "de": "Ich habe ein Flexpreis-Ticket. Muss ich unterwegs umsteigen?",
+                        "en": "I have a flexible ticket. Do I have to transfer on the way?",
+                        "pts": 2,
+                        "tag": "Natural & Accurate",
+                        "reply_de": "Perfekt, dann können Sie einfach einsteigen! Es ist eine direkte Verbindung.",
+                        "tip": "Modal \"muss\" in Pos 1 + infinitive \"umsteigen\" at the end — textbook perfect!"
+                    },
+                    {
+                        "de": "Flexpreis. Direkt oder umsteigen?",
+                        "en": "Flexpreis. Direct or transfer?",
+                        "pts": 1,
+                        "tag": "Short & Clear",
+                        "reply_de": "Das ist eine direkte Verbindung von Gleis 7.",
+                        "tip": "Works in a rush; full sentences score higher in speaking exams."
+                    },
+                    {
+                        "de": "Ich weiß nicht, du schaust hier.",
+                        "en": "I do not know, you (informal) look here.",
+                        "pts": 0,
+                        "tag": "Wrong Register (du)",
+                        "reply_de": "Zeigen Sie mir bitte kurz Ihre Fahrkarte.",
+                        "tip": "Use \"Könnten Sie bitte kurz schauen?\" with staff."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "sc_support",
+        "title": "3. Kundenservice – Störung melden",
+        "setting": "A customer calls your support line about a power\/service outage. Handle it professionally.",
+        "partner": "Kunde (Conrad)",
+        "voice": "conrad",
+        "steps": [
+            {
+                "partner_de": "Guten Abend! Bei mir zu Hause gibt es seit zehn Minuten keinen Strom!",
+                "partner_en": "Good evening! At my home there has been no electricity for ten minutes!",
+                "choices": [
+                    {
+                        "de": "Guten Abend! Es tut mir leid, das zu hören. Könnten Sie mir bitte Ihre Kundennummer nennen?",
+                        "en": "Good evening! I am sorry to hear that. Could you please tell me your customer number?",
+                        "pts": 2,
+                        "tag": "Pro Call Center German",
+                        "reply_de": "Ja natürlich, meine Nummer ist vier-acht-zwei-eins.",
+                        "tip": "Empathy + polite Konjunktiv II request (\"Könnten Sie...\")."
+                    },
+                    {
+                        "de": "Hallo, wie ist Ihre Nummer?",
+                        "en": "Hello, what is your number?",
+                        "pts": 1,
+                        "tag": "Functional but Abrupt",
+                        "reply_de": "Ähm, meine Kundennummer ist 4821.",
+                        "tip": "Specifying \"Kundennummer\" + \"bitte\" sounds much more professional."
+                    },
+                    {
+                        "de": "Sag mir deine Nummer schnell!",
+                        "en": "Tell me your (informal) number fast!",
+                        "pts": 0,
+                        "tag": "Unprofessional (du)",
+                        "reply_de": "Wie bitte?! Ich möchte mit Ihrem Vorgesetzten sprechen!",
+                        "tip": "Always use \"Sie\" and calm tone in German customer service."
+                    }
+                ]
+            },
+            {
+                "partner_de": "Wann kommt ungefähr ein Techniker vorbei?",
+                "partner_en": "Approximately when will a technician come by?",
+                "choices": [
+                    {
+                        "de": "Ich habe das Ticket direkt an unser Technikteam weitergeleitet. Sie erhalten gleich eine SMS.",
+                        "en": "I forwarded the ticket directly to our tech team. You will receive an SMS shortly.",
+                        "pts": 2,
+                        "tag": "A2 Professional Gold",
+                        "reply_de": "Super, vielen Dank für Ihre schnelle und freundliche Hilfe!",
+                        "tip": "Separable Perfekt \"habe weitergeleitet\" + formal \"erhalten\" = Great A2 level!"
+                    },
+                    {
+                        "de": "Ein Techniker kommt bald. Bitte warten Sie.",
+                        "en": "A technician is coming soon. Please wait.",
+                        "pts": 1,
+                        "tag": "Clear A1",
+                        "reply_de": "Alles klar, danke!",
+                        "tip": "Simple and completely correct A1 German."
+                    },
+                    {
+                        "de": "Ich habe keine Ahnung, vielleicht morgen.",
+                        "en": "I have no idea, maybe tomorrow.",
+                        "pts": 0,
+                        "tag": "Unhelpful Register",
+                        "reply_de": "Das ist aber gar nicht hilfreich!",
+                        "tip": "Instead of \"keine Ahnung\", say \"Ich prüfe das sofort für Sie.\""
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "sc_doctor",
+        "title": "4. Beim Arzt – Termin verschieben",
+        "setting": "You need to reschedule your appointment because of your work shift.",
+        "partner": "Praxis (Katja)",
+        "voice": "katja",
+        "steps": [
+            {
+                "partner_de": "Arztpraxis Dr. Weber, guten Morgen. Wie kann ich Ihnen helfen?",
+                "partner_en": "Dr. Weber clinic, good morning. How can I help you?",
+                "choices": [
+                    {
+                        "de": "Guten Morgen! Ich möchte meinen Termin am Mittwoch verschieben, weil ich arbeiten muss.",
+                        "en": "Good morning! I would like to reschedule my Wednesday appointment because I have to work.",
+                        "pts": 2,
+                        "tag": "Perfect A2 \"weil\"",
+                        "reply_de": "Kein Problem! Passt Ihnen Donnerstag um elf Uhr?",
+                        "tip": "Verb-end order in \"weil ich arbeiten muss\" is spot on!"
+                    },
+                    {
+                        "de": "Guten Morgen, ich kann am Mittwoch nicht kommen. Geht Donnerstag?",
+                        "en": "Good morning, I cannot come Wednesday. Does Thursday work?",
+                        "pts": 1,
+                        "tag": "Clear A1",
+                        "reply_de": "Ja, Donnerstag um elf Uhr ist noch frei.",
+                        "tip": "Very natural and easy to remember under pressure."
+                    },
+                    {
+                        "de": "Mittwoch ich nicht komme, ich will Donnerstag.",
+                        "en": "Wednesday I not come, I want Thursday.",
+                        "pts": 0,
+                        "tag": "Word Order Error",
+                        "reply_de": "Entschuldigung, möchten Sie den Termin auf Donnerstag verschieben?",
+                        "tip": "Remember Verb Position 2: \"Am Mittwoch kann ich nicht kommen.\""
+                    }
+                ]
+            },
+            {
+                "partner_de": "Alles klar, ich trage Sie für Donnerstag um 11 Uhr ein. Bringen Sie bitte Ihre Karte mit.",
+                "partner_en": "All clear, I am booking you for Thursday at 11. Please bring your card.",
+                "choices": [
+                    {
+                        "de": "Wunderbar, ich bringe meine Gesundheitskarte mit. Vielen Dank und auf Wiederhören!",
+                        "en": "Wonderful, I will bring my health card. Many thanks and goodbye (phone)!",
+                        "pts": 2,
+                        "tag": "Native Phone Closing",
+                        "reply_de": "Sehr gern! Auf Wiederhören!",
+                        "tip": "On the phone, Germans say \"Auf Wiederhören!\" instead of \"Auf Wiedersehen!\"."
+                    },
+                    {
+                        "de": "Okay, danke schön! Tschüss!",
+                        "en": "Okay, thank you! Bye!",
+                        "pts": 1,
+                        "tag": "Polite & Simple",
+                        "reply_de": "Gern geschehen, bis Donnerstag!",
+                        "tip": "Polite and friendly; \"Auf Wiederhören\" is the classic phone closing."
+                    },
+                    {
+                        "de": "Ja, bis gleich.",
+                        "en": "Yes, see you in a bit.",
+                        "pts": 0,
+                        "tag": "Wrong Time Phrase",
+                        "reply_de": "Ähm, bis Donnerstag um elf Uhr!",
+                        "tip": "\"Bis gleich\" is only for seeing someone within minutes\/hours today."
+                    }
+                ]
+            }
+        ]
+    }
+]

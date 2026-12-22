@@ -1,0 +1,154 @@
+[
+    {
+        "part": "Teil 1 · Kurze Gespräche",
+        "title": "Aufgabe 1 — Im Café",
+        "audio": "Entschuldigung, wie viel kostet der Kaffee mit Kuchen? Zusammen kostet das sechs Euro fünfzig. Der Kaffee kostet drei Euro und der Kuchen drei Euro fünfzig.",
+        "q": "Was kostet der Kaffee allein?",
+        "opts": [
+            "3,00 €",
+            "3,50 €",
+            "6,50 €"
+        ],
+        "ans": "3,00 €",
+        "exp": "The speaker says: \"Der Kaffee kostet drei Euro\"."
+    },
+    {
+        "part": "Teil 1 · Kurze Gespräche",
+        "title": "Aufgabe 2 — Termin beim Arzt",
+        "audio": "Guten Tag, wann kann ich zu Doktor Weber kommen? Am Dienstag um zehn Uhr ist leider alles voll, aber am Mittwoch um vierzehn Uhr dreißig haben wir noch einen Termin frei.",
+        "q": "Wann ist der freie Termin?",
+        "opts": [
+            "Dienstag 10:00 Uhr",
+            "Mittwoch 14:30 Uhr",
+            "Mittwoch 10:00 Uhr"
+        ],
+        "ans": "Mittwoch 14:30 Uhr",
+        "exp": "\"am Mittwoch um vierzehn Uhr dreißig haben wir noch einen Termin frei.\""
+    },
+    {
+        "part": "Teil 1 · Kurze Gespräche",
+        "title": "Aufgabe 3 — Im Büro",
+        "audio": "Hallo Lukas, wo ist denn mein Handy? Ich finde es nicht. Schau mal in der Küche! Nein, da ist es nicht. Ach, hier liegt es auf dem Schreibtisch neben deinem Buch!",
+        "q": "Wo liegt das Handy?",
+        "opts": [
+            "In der Küche",
+            "In der Tasche",
+            "Auf dem Schreibtisch"
+        ],
+        "ans": "Auf dem Schreibtisch",
+        "exp": "\"hier liegt es auf dem Schreibtisch neben deinem Buch!\""
+    },
+    {
+        "part": "Teil 1 · Kurze Gespräche",
+        "title": "Aufgabe 4 — Am Bahnhof",
+        "audio": "Entschuldigung, fährt der Bus Nummer zwölf zum Flughafen? Nein, Bus zwölf fährt nur ins Zentrum. Zum Flughafen müssen Sie die S-Bahn Linie acht nehmen.",
+        "q": "Wie kommt man zum Flughafen?",
+        "opts": [
+            "Mit Bus 12",
+            "Mit der S-Bahn 8",
+            "Zu Fuß"
+        ],
+        "ans": "Mit der S-Bahn 8",
+        "exp": "\"Zum Flughafen müssen Sie die S-Bahn Linie acht nehmen.\""
+    },
+    {
+        "part": "Teil 2 · Durchsagen (Richtig \/ Falsch)",
+        "title": "Aufgabe 5 — Durchsage am Bahnhof",
+        "audio": "Achtung an Gleis vier! Der Intercity-Express nach Hamburg, Abfahrt fünfzehn Uhr zehn, fährt heute ausnahmsweise von Gleis neun ab. Ich wiederhole: Gleis neun.",
+        "q": "Der Zug nach Hamburg fährt heute von Gleis 4 ab.",
+        "opts": [
+            "Richtig",
+            "Falsch"
+        ],
+        "ans": "Falsch",
+        "exp": "The announcement changes departure to platform 9 (\"von Gleis neun ab\")."
+    },
+    {
+        "part": "Teil 2 · Durchsagen (Richtig \/ Falsch)",
+        "title": "Aufgabe 6 — Durchsage im Supermarkt",
+        "audio": "Liebe Kunden, heute haben wir ein besonderes Angebot: Frische Äpfel und Tomaten kosten im Obstbereich nur einen Euro neunzig pro Kilo. Außerdem öffnen wir jetzt Kasse vier für Sie.",
+        "q": "Kasse 4 wird jetzt für die Kunden geöffnet.",
+        "opts": [
+            "Richtig",
+            "Falsch"
+        ],
+        "ans": "Richtig",
+        "exp": "\"Außerdem öffnen wir jetzt Kasse vier für Sie.\""
+    },
+    {
+        "part": "Teil 2 · Durchsagen (Richtig \/ Falsch)",
+        "title": "Aufgabe 7 — Durchsage am Flughafen",
+        "audio": "Letzter Aufruf für die Passagiere des Fluges LH vierhundertzwölf nach Wien. Bitte kommen Sie sofort zum Ausgang B vierzehn. Das Boarding schließt in fünf Minuten.",
+        "q": "Die Passagiere nach Wien sollen sofort zu Ausgang B 14 gehen.",
+        "opts": [
+            "Richtig",
+            "Falsch"
+        ],
+        "ans": "Richtig",
+        "exp": "\"Bitte kommen Sie sofort zum Ausgang B vierzehn.\""
+    },
+    {
+        "part": "Teil 2 · Durchsagen (Richtig \/ Falsch)",
+        "title": "Aufgabe 8 — Durchsage im Kaufhaus",
+        "audio": "Sehr geehrte Kunden, unser Kaufhaus schließt heute bereits um neunzehn Uhr. Bitte gehen Sie langsam zu den Kassen im Erdgeschoss. Vielen Dank für Ihren Besuch!",
+        "q": "Man kann heute bis 21 Uhr im Kaufhaus einkaufen.",
+        "opts": [
+            "Richtig",
+            "Falsch"
+        ],
+        "ans": "Falsch",
+        "exp": "It closes early at 19:00 (\"schließt heute bereits um neunzehn Uhr\")."
+    },
+    {
+        "part": "Teil 3 · Telefonansagen & Nachrichten",
+        "title": "Aufgabe 9 — Nachricht von Anna",
+        "audio": "Hallo, hier ist Anna. Ich bin noch im Supermarkt und kaufe Brot und Milch. Brauchen wir auch noch Eier? Bitte schreib mir kurz eine Nachricht, danke!",
+        "q": "Was möchte Anna wissen?",
+        "opts": [
+            "Wo der Supermarkt ist",
+            "Ob sie auch Eier kaufen soll",
+            "Wann das Essen beginnt"
+        ],
+        "ans": "Ob sie auch Eier kaufen soll",
+        "exp": "Anna asks: \"Brauchen wir auch noch Eier?\""
+    },
+    {
+        "part": "Teil 3 · Telefonansagen & Nachrichten",
+        "title": "Aufgabe 10 — Sprachschule Ansage",
+        "audio": "Guten Tag, hier ist die Sprachschule Berlin. Unser Büro ist am Samstag geschlossen. Sie erreichen uns wieder am Montag ab neun Uhr morgens. Auf Wiederhören!",
+        "q": "Wann kann man die Sprachschule wieder erreichen?",
+        "opts": [
+            "Am Samstag ab 9 Uhr",
+            "Am Sonntag ab 10 Uhr",
+            "Am Montag ab 9 Uhr"
+        ],
+        "ans": "Am Montag ab 9 Uhr",
+        "exp": "\"Sie erreichen uns wieder am Montag ab neun Uhr morgens.\""
+    },
+    {
+        "part": "Teil 3 · Telefonansagen & Nachrichten",
+        "title": "Aufgabe 11 — Nachricht von Max",
+        "audio": "Hi! Ich stehe leider im Stau und komme zwanzig Minuten später ins Restaurant. Bestell bitte schon ein stilles Wasser für mich. Bis gleich!",
+        "q": "Warum kommt Max später?",
+        "opts": [
+            "Er ist krank",
+            "Er steht im Stau",
+            "Sein Zug hat Verspätung"
+        ],
+        "ans": "Er steht im Stau",
+        "exp": "\"Ich stehe leider im Stau\" (stuck in traffic)."
+    },
+    {
+        "part": "Teil 3 · Telefonansagen & Nachrichten",
+        "title": "Aufgabe 12 — Hotel Rezeption",
+        "audio": "Guten Tag, hier ist das Hotel Sonne. Ihr Einzelzimmer ist ab vierzehn Uhr fertig. Das Frühstück gibt es morgen früh von sieben bis zehn Uhr im ersten Stock.",
+        "q": "Ab wann ist das Zimmer fertig?",
+        "opts": [
+            "Ab 07:00 Uhr",
+            "Ab 10:00 Uhr",
+            "Ab 14:00 Uhr"
+        ],
+        "ans": "Ab 14:00 Uhr",
+        "exp": "\"Ihr Einzelzimmer ist ab vierzehn Uhr fertig.\""
+    }
+]

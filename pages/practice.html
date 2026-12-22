@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Practice Lab (SRS, Diktat, Satzbau &amp; Quiz)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <style>
+        body.de-practice-page main,
+        body.de-practice-page .container,
+        body.de-practice-page .main-container {
+            max-width: 1220px !important;
+            width: 92% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            box-sizing: border-box !important;
+        }
+        body.de-practice-page main > section,
+        body.de-practice-page .archive-box {
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-left: 34px !important;
+            padding-right: 34px !important;
+        }
+        body, .de-prac-shell, .de-prac-shell * {
+            font-variant-numeric: lining-nums tabular-nums !important;
+        }
+        
+        /* === German Flag Active Navbar Indicator (Top Link Only) === */
+        header nav a {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        header nav a.de-nav-active {
+            color: #fff3d1 !important;
+            text-decoration: none !important;
+            border-bottom: none !important;
+            font-weight: 700 !important;
+        }
+        header nav a.de-nav-active::after {
+            content: "" !important;
+            position: absolute !important;
+            left: -4px !important;
+            right: -4px !important;
+            bottom: -3px !important;
+            height: 4px !important;
+            background: linear-gradient(90deg, #141414 0% 33.33%, #c81d25 33.33% 66.66%, #e6b333 66.66% 100%) !important;
+            border-radius: 1px !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+        }
+
+
+        .de-flourish {
+            display: block;
+            margin: 6px auto 8px;
+            width: 190px;
+            height: 22px;
+        }
+        .de-subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #4a2c2a;
+            margin: 2px 0 14px;
+            font-size: 14.5px;
+        }
+        .de-prac-shell {
+            width: 100%;
+            max-width: 100%;
+            position: relative;
+            z-index: 3;
+            box-sizing: border-box;
+        }
+
+        /* === Mode Bar === */
+        .de-hub-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fdf9f0;
+            border: 1.5px solid #d4aa52;
+            border-radius: 7px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+        }
+        .de-hub-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .de-hub-tab {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 5px;
+            padding: 7px 14px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .de-hub-tab:hover { background: #f1e3c4; }
+        .de-hub-tab.active {
+            background: #3c0811;
+            color: #f7e7c1;
+            border-color: #3c0811;
+        }
+
+        .de-btn-light {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-family: system-ui, -apple-system, sans-serif;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .de-btn-light:hover:not(:disabled) { background: #f2e4c6; }
+        .de-btn-light:disabled { opacity: 0.45; cursor: not-allowed; }
+        .de-btn-dark {
+            background: #3c0811;
+            color: #f7e7c1;
+            border: 1px solid #26040a;
+            border-radius: 6px;
+            padding: 7px 15px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: system-ui, -apple-system, sans-serif;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .de-btn-dark:hover:not(:disabled) { background: #550d1a; }
+        .de-btn-dark:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .de-select, .de-input {
+            background: #fffdf8;
+            border: 1.5px solid #c99a3e;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-size: 13.5px;
+            color: #3c0811;
+            font-family: system-ui, -apple-system, sans-serif;
+            outline: none;
+        }
+        .de-select:focus, .de-input:focus { border-color: #3c0811; }
+
+        /* === Panels (Strict div, 100% width) === */
+        .de-panel {
+            display: none;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .de-panel.active { display: block; }
+
+        .de-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fdf9f0;
+            border: 1.5px solid #d4aa52;
+            border-radius: 7px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+        .de-ctrl-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .de-stat-pill {
+            background: #f5ecd6;
+            border: 1px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-family: system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .de-stage-card {
+            background: #faf4e6;
+            border: 1.5px solid #d4aa52;
+            border-radius: 8px;
+            padding: 22px 24px;
+            max-width: 860px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            box-shadow: 0 3px 10px rgba(60, 8, 17, 0.08);
+        }
+
+        /* === 1. FLASHCARDS (SRS) === */
+        .de-fc-card {
+            background: #fdf9f0;
+            border: 2px solid #c99a3e;
+            border-radius: 8px;
+            min-height: 245px;
+            padding: 24px 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .de-fc-card:hover {
+            border-color: #3c0811;
+            box-shadow: 0 4px 14px rgba(60, 8, 17, 0.12);
+        }
+        .de-fc-badge {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            background: #f2e6cb;
+            border: 1px solid #c99a3e;
+            color: #6b4e24;
+            font-family: system-ui, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .de-fc-side-tag {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-family: system-ui, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #7a6238;
+        }
+        .de-fc-front {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #3c0811;
+            line-height: 1.4;
+            margin: 12px 0 8px;
+        }
+        .de-fc-sub {
+            font-family: system-ui, sans-serif;
+            font-size: 13.5px;
+            color: #6b4e24;
+        }
+        .de-fc-back-wrap {
+            width: 100%;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1.5px dashed #c99a3e;
+            display: none;
+        }
+        .de-fc-back-wrap.shown { display: block; }
+        .de-fc-answer {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #2c1412;
+            margin: 0 0 6px;
+        }
+        .de-fc-extra {
+            font-family: system-ui, sans-serif;
+            font-size: 13.5px;
+            color: #5c492c;
+            line-height: 1.5;
+        }
+        .de-srs-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .de-srs-btn {
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-family: system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            min-width: 118px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .de-srs-btn small { font-size: 11px; font-weight: 500; opacity: 0.85; }
+        .srs-again { background: #8c2335; color: #fff; border-color: #631320; }
+        .srs-hard  { background: #d68c2e; color: #fff; border-color: #a6691b; }
+        .srs-good  { background: #2e5b34; color: #fff; border-color: #1f4124; }
+        .srs-easy  { background: #1f4b6e; color: #fff; border-color: #15344d; }
+        .de-srs-btn:hover { filter: brightness(1.08); }
+
+        /* === 2. DIKTAT (AUDIO DICTATION) === */
+        .de-diktat-audio-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .de-char-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 8px 0 12px;
+        }
+        .de-char-btn {
+            background: #fdf9f0;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 5px;
+            width: 36px;
+            height: 32px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .de-char-btn:hover { background: #3c0811; color: #f7e7c1; border-color: #3c0811; }
+        .de-diktat-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: #fffdf8;
+            border: 2px solid #c99a3e;
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            color: #2c1412;
+            outline: none;
+        }
+        .de-diktat-input:focus { border-color: #3c0811; }
+        .de-feedback-box {
+            margin-top: 14px;
+            background: #fdf9f0;
+            border: 1.5px solid #c99a3e;
+            border-radius: 6px;
+            padding: 13px 15px;
+            font-family: system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            display: none;
+        }
+        .de-feedback-box.shown { display: block; }
+        .de-diff-ok { color: #1f5c2a; font-weight: 700; }
+        .de-diff-cap { color: #a6691b; background: #fff0c7; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+        .de-diff-err { color: #a31628; background: #fde2e6; padding: 0 3px; border-radius: 3px; text-decoration: underline; font-weight: 700; }
+
+        /* === 3. SATZBAU DRILL === */
+        .de-satz-en {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #3c0811;
+            margin: 4px 0 14px;
+        }
+        .de-satz-zone {
+            min-height: 68px;
+            background: #fdf9f0;
+            border: 2px dashed #c99a3e;
+            border-radius: 7px;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .de-satz-bank {
+            min-height: 60px;
+            background: #f5ecd6;
+            border: 1.5px solid #d4aa52;
+            border-radius: 7px;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .de-word-tile {
+            background: #fffdf8;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 6px;
+            padding: 7px 13px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(60, 8, 17, 0.08);
+            transition: transform 0.1s ease, background 0.12s ease;
+        }
+        .de-word-tile:hover { background: #f2e4c6; transform: translateY(-1px); }
+        .de-word-tile.placed {
+            background: #3c0811;
+            color: #f7e7c1;
+            border-color: #26040a;
+        }
+        .de-word-tile.used {
+            opacity: 0.28;
+            pointer-events: none;
+        }
+
+        /* === 4. QUICK QUIZ === */
+        .de-quiz-prog-track {
+            width: 100%;
+            height: 8px;
+            background: #eadbc0;
+            border: 1px solid #c99a3e;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .de-quiz-prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6e1020, #3c0811);
+            transition: width 0.25s ease;
+        }
+        .de-quiz-prompt {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .de-quiz-tag {
+            display: inline-block;
+            background: #f2e6cb;
+            border: 1px solid #c99a3e;
+            color: #6b4e24;
+            font-family: system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .de-quiz-q {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #3c0811;
+            margin: 4px 0;
+        }
+        .de-quiz-sub {
+            font-family: system-ui, sans-serif;
+            font-size: 13.5px;
+            color: #6b4e24;
+        }
+        .de-quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .de-quiz-options.cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .de-quiz-opt {
+            background: #fdf9f0;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 7px;
+            padding: 13px 14px;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.12s ease, border-color 0.12s ease;
+        }
+        .de-quiz-opt:hover:not(:disabled) {
+            background: #f1e3c4;
+            border-color: #3c0811;
+        }
+        .de-quiz-opt.correct {
+            background: #2e5b34 !important;
+            border-color: #1f4124 !important;
+            color: #fff !important;
+        }
+        .de-quiz-opt.wrong {
+            background: #8c2335 !important;
+            border-color: #631320 !important;
+            color: #fff !important;
+        }
+        .de-quiz-opt:disabled { cursor: default; }
+
+        @media (max-width: 680px) {
+            body.de-practice-page main > section,
+            body.de-practice-page .archive-box {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            .de-stage-card { padding: 16px 14px; }
+            .de-quiz-options, .de-quiz-options.cols-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    
+
+/* === SINGLE_ROW_NAV_FIX_START === */
+header nav {
+    max-width: 1180px !important;
+    width: 94% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+header nav a {
+    position: relative !important;
+    display: inline-block !important;
+    padding: 4px 6px 6px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: 15px !important;
+}
+header nav span {
+    margin: 0 7px !important;
+    flex-shrink: 0 !important;
+}
+@media (max-width: 780px) {
+    header nav {
+        flex-wrap: wrap !important;
+        row-gap: 6px !important;
+    }
+}
+/* === SINGLE_ROW_NAV_FIX_END === */
+
+</style>
+</head>
+<body class="de-practice-page">
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="../index.html">Home</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="resources.html">Resources</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="sentences.html">Sentences</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="study.html">Study</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="practice.html" class="de-nav-active">Practice</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="exam.html">Exam</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="javascript:void(0)" onclick="openGlobalSearch()" title="Global Search (Cmd+K)">Search</a> <span style="color:rgba(212,170,82,0.55);margin:0 7px;">|</span> <a href="javascript:void(0)" onclick="openMissionModal()" title="Daily Mission & MAMP Backup (Cmd+M)">Daily</a>
+                </nav>
+        </div>
+    </header>
+    <main class="royal-stage">
+        <section>
+            <img src="../images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-br" alt="">
+            
+            <h1 style="text-align:center;margin-bottom:2px;">Practice Lab &mdash; Active A1 Drills</h1>
+            <svg class="de-flourish" viewBox="0 0 220 24" fill="none" aria-hidden="true">
+                <line x1="10" y1="12" x2="88" y2="12" stroke="#c99a3e" stroke-width="1.4"/>
+                <line x1="132" y1="12" x2="210" y2="12" stroke="#c99a3e" stroke-width="1.4"/>
+                <path d="M96 12 L110 4 L124 12 L110 20 Z" fill="#faf4e6" stroke="#c99a3e" stroke-width="1.5"/>
+                <circle cx="110" cy="12" r="2.6" fill="#3c0811"/>
+            </svg>
+            <p class="de-subtitle">Spaced-repetition flashcards, native audio dictation, sentence building &amp; 10-question rapid quizzes</p>
+
+            <div class="de-prac-shell">
+                <div class="de-hub-bar">
+                    <div class="de-hub-tabs" role="tablist">
+                        <button type="button" class="de-hub-tab active" onclick="switchPracPanel('panelFlashcards', this)">1. Flashcards (SRS)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelDiktat', this)">2. Diktat (Audio)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelSatzbau', this)">3. Satzbau Drill</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelQuiz', this)">4. Quick Quiz (10Q)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelLueckentext', this)">5. Lückentext</button>
+                        <button type="button" class="de-hub-tab" id="deTabMistakesBtn" onclick="switchPracPanel('panelMistakes', this)">6. Mistakes (<span id="deMistakesTabCnt">0</span>)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelCommute', this)">7. Commute (Pimsleur)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelZahlen', this)">8. Zahlen-Diktat</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelBlitz', this)">9. 60s Article Blitz</button>
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelA2Drills', this)">10. A2 Drills</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelMinimal', this)">11. Minimal Pairs</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelFluency', this)">12. 60s Fluency</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelAlltagVisuals', this)">13. Alltag Visuals</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchPracPanel('panelCognates', this)">14. Cognates &amp; Traps</button>
+                    </div>
+                    <div class="de-ctrl-group">
+                        <span style="font-size:12px;color:#7a6238;font-family:system-ui,sans-serif;font-weight:700;">Voice Speed:</span>
+                        <button type="button" class="de-btn-light" id="dePracSpeedBtn" onclick="cyclePracSpeed()">0.7x</button>
+                        <button type="button" class="de-btn-light" onclick="stopPracAudio()">&#9632; Stop</button>
+                        <button type="button" class="de-btn-light" onclick="dePrintCheatSheet()" title="Print active tab">&#128424; Print</button>
+                    </div>
+                </div>
+
+                <!-- ==================== 1. FLASHCARDS (SRS) ==================== -->
+                <div id="panelFlashcards" class="de-panel active">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <select id="fcDeckSelect" class="de-select" onchange="loadFcDeck()">
+                                <option value="saved">My Saved Words &amp; Sentences</option>
+                                <option value="custom">My Custom Dictionary</option>
+                                <option value="vocab" selected>A1 Vocabulary Bank (118)</option>
+                                <option value="sentences">250 Core A1 Sentences</option>
+                                <option value="verbs">50 Core A1 Verbs</option>
+                            </select>
+                            <button type="button" class="de-btn-light" id="fcDirBtn" onclick="toggleFcDir()">Direction: DE &rarr; EN</button>
+                            <button type="button" class="de-btn-light" onclick="resetFcProgress()">Reset Deck SRS</button>
+                        </div>
+                        <div class="de-ctrl-group">
+                            <span class="de-stat-pill" id="fcDueStat">Due: 0</span>
+                            <span class="de-stat-pill" id="fcTodayStat">Reviewed Today: 0</span>
+                            <span class="de-stat-pill" id="fcMasteredStat">Mastered: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="de-stage-card">
+                        <div id="fcEmptyBox" style="display:none;text-align:center;padding:24px 10px;">
+                            <p id="fcEmptyMsg" style="font-family:Georgia,serif;font-size:17px;color:#3c0811;margin:0 0 12px;"></p>
+                            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="de-btn-dark" onclick="fcReviewAllAnyway()">Practice Full Deck Anyway</button>
+                                <button type="button" class="de-btn-light" onclick="document.getElementById('fcDeckSelect').value='vocab';loadFcDeck();">Switch to A1 Vocabulary</button>
+                            </div>
+                        </div>
+
+                        <div id="fcActiveBox">
+                            <div class="de-fc-card" id="fcCardEl" onclick="flipFcCard()">
+                                <span class="de-fc-badge" id="fcBadge">Category</span>
+                                <span class="de-fc-side-tag" id="fcSideTag">Click or press Space to reveal</span>
+                                <div class="de-fc-front" id="fcFrontText">—</div>
+                                <div class="de-fc-sub" id="fcFrontHint"></div>
+
+                                <div class="de-fc-back-wrap" id="fcBackWrap">
+                                    <div class="de-fc-answer" id="fcBackAnswer">—</div>
+                                    <div class="de-fc-extra" id="fcBackExtra"></div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                                <button type="button" class="de-btn-dark" onclick="speakCurrentFc()">&#9654; Listen German (R)</button>
+                                <button type="button" class="de-btn-light" id="fcRevealBtn" onclick="flipFcCard()">Show Answer (Space)</button>
+                            </div>
+
+                            <div class="de-srs-actions" id="fcRateBtns" style="display:none;">
+                                <button type="button" class="de-srs-btn srs-again" onclick="rateFcCard('again')">1 · Again <small>&lt; 10 min</small></button>
+                                <button type="button" class="de-srs-btn srs-hard" onclick="rateFcCard('hard')">2 · Hard <small>1 day</small></button>
+                                <button type="button" class="de-srs-btn srs-good" onclick="rateFcCard('good')">3 · Good <small>3 days</small></button>
+                                <button type="button" class="de-srs-btn srs-easy" onclick="rateFcCard('easy')">4 · Easy <small>7 days</small></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 2. DIKTAT (AUDIO DICTATION) ==================== -->
+                <div id="panelDiktat" class="de-panel">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <select id="dikCatSelect" class="de-select" onchange="nextDiktat(true)">
+                                <option value="ALL">All 250 Sentences</option>
+                                <option value="SAVED">My Saved Sentences</option>
+                                                                    <option value="Intro &amp; Work">Intro &amp; Work</option>
+                                                                    <option value="Time &amp; Routine">Time &amp; Routine</option>
+                                                                    <option value="Food &amp; Shopping">Food &amp; Shopping</option>
+                                                                    <option value="Places &amp; Travel">Places &amp; Travel</option>
+                                                                    <option value="Home &amp; Family">Home &amp; Family</option>
+                                                                    <option value="Daily &amp; Rescue">Daily &amp; Rescue</option>
+                                                            </select>
+                            <button type="button" class="de-btn-light" onclick="toggleDiktatHint()" id="dikHintBtn">Show English Hint</button>
+                        </div>
+                        <div class="de-ctrl-group">
+                            <span class="de-stat-pill" id="dikScoreStat">Score: 0 / 0</span>
+                            <span class="de-stat-pill" id="dikAccStat">Avg Accuracy: 0%</span>
+                        </div>
+                    </div>
+
+                    <div class="de-stage-card">
+                        <div class="de-diktat-audio-box">
+                            <button type="button" class="de-btn-dark" style="padding:10px 20px;font-size:14.5px;" onclick="playDiktatAudio(pracRate)">&#9654; Play Sentence</button>
+                            <button type="button" class="de-btn-light" onclick="playDiktatAudio(0.4)">&#128034; Slow (0.4x)</button>
+                            <button type="button" class="de-btn-light" onclick="playDiktatAudio(0.1)">&#128269; Ultra Slow (0.1x)</button>
+                        </div>
+
+                        <p id="dikHintText" style="display:none;text-align:center;font-style:italic;color:#6b4e24;margin:0 0 10px;font-family:system-ui,sans-serif;font-size:14px;"></p>
+
+                        <input type="text" id="dikInput" class="de-diktat-input" placeholder="Type the German sentence you hear..." autocomplete="off" spellcheck="false">
+
+                        <div class="de-char-bar">
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('ä')">ä</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('ö')">ö</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('ü')">ü</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('ß')">ß</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('Ä')">Ä</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('Ö')">Ö</button>
+                            <button type="button" class="de-char-btn" onclick="insertGermanChar('Ü')">Ü</button>
+                        </div>
+
+                        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                            <button type="button" class="de-btn-dark" onclick="checkDiktat()">&#10003; Check Answer</button>
+                            <button type="button" class="de-btn-light" onclick="revealDiktat()">Reveal Solution</button>
+                            <button type="button" class="de-btn-light" onclick="nextDiktat(false)">Next Sentence &rarr;</button>
+                        </div>
+
+                        <div id="dikFeedback" class="de-feedback-box"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== 3. SATZBAU DRILL ==================== -->
+                <div id="panelSatzbau" class="de-panel">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <select id="satzCatSelect" class="de-select" onchange="nextSatzbau()">
+                                <option value="ALL">All 250 Sentences</option>
+                                                                    <option value="Intro &amp; Work">Intro &amp; Work</option>
+                                                                    <option value="Time &amp; Routine">Time &amp; Routine</option>
+                                                                    <option value="Food &amp; Shopping">Food &amp; Shopping</option>
+                                                                    <option value="Places &amp; Travel">Places &amp; Travel</option>
+                                                                    <option value="Home &amp; Family">Home &amp; Family</option>
+                                                                    <option value="Daily &amp; Rescue">Daily &amp; Rescue</option>
+                                                            </select>
+                            <button type="button" class="de-btn-light" onclick="speakSatzbauHint()">&#9654; Audio Hint</button>
+                        </div>
+                        <div class="de-ctrl-group">
+                            <span class="de-stat-pill" id="satzStreakStat">Streak: 0</span>
+                            <span class="de-stat-pill" id="satzSolvedStat">Solved: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="de-stage-card">
+                        <div style="text-align:center;font-family:system-ui,sans-serif;font-size:12px;color:#7a6238;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;">Build the German sentence for:</div>
+                        <div class="de-satz-en" id="satzEnPrompt">—</div>
+
+                        <div class="de-satz-zone" id="satzDropZone"></div>
+                        <div class="de-satz-bank" id="satzWordBank"></div>
+
+                        <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;">
+                            <button type="button" class="de-btn-dark" onclick="checkSatzbau()">&#10003; Check Order</button>
+                            <button type="button" class="de-btn-light" onclick="clearSatzbau()">Clear</button>
+                            <button type="button" class="de-btn-light" onclick="showSatzbauAnswer()">Show Solution</button>
+                            <button type="button" class="de-btn-light" onclick="nextSatzbau()">Next &rarr;</button>
+                        </div>
+
+                        <div id="satzFeedback" class="de-feedback-box"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== 4. QUICK QUIZ (10Q) ==================== -->
+                <div id="panelQuiz" class="de-panel">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <select id="quizModeSelect" class="de-select" onchange="startQuizRound()">
+                                <option value="articles">der / die / das (Articles)</option>
+                                <option value="verbs">Verb Conjugation (50 Verbs)</option>
+                                <option value="vocab">Vocabulary Meaning (DE &rarr; EN)</option>
+                                <option value="mixed">Mixed A1 Sprint (All Types)</option>
+                            </select>
+                            <button type="button" class="de-btn-dark" onclick="startQuizRound()">&#8635; New 10Q Round</button>
+                        </div>
+                        <div class="de-ctrl-group">
+                            <span class="de-stat-pill" id="quizProgStat">Question 1 / 10</span>
+                            <span class="de-stat-pill" id="quizScoreStat">Score: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="de-stage-card">
+                        <div class="de-quiz-prog-track"><div class="de-quiz-prog-fill" id="quizProgFill"></div></div>
+
+                        <div id="quizBody">
+                            <div class="de-quiz-prompt">
+                                <div class="de-quiz-tag" id="quizTypeTag">Article Check</div>
+                                <div class="de-quiz-q" id="quizQuestionText">—</div>
+                                <div class="de-quiz-sub" id="quizSubText"></div>
+                            </div>
+
+                            <div class="de-quiz-options" id="quizOptionsBox"></div>
+
+                            <div id="quizFeedback" class="de-feedback-box"></div>
+
+                            <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+                                <button type="button" class="de-btn-light" onclick="speakQuizCurrent()">&#9654; Listen</button>
+                                <button type="button" class="de-btn-dark" id="quizNextBtn" onclick="nextQuizQuestion()" style="display:none;">Next Question &rarr;</button>
+                            </div>
+                        </div>
+
+                        <div id="quizSummary" style="display:none;text-align:center;padding:14px 8px;">
+                            <div style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:#3c0811;margin-bottom:6px;" id="quizFinalScore">Score: 0 / 10</div>
+                            <p id="quizFinalMsg" style="font-family:system-ui,sans-serif;font-size:14.5px;color:#5c492c;margin:0 0 16px;"></p>
+                            <button type="button" class="de-btn-dark" onclick="startQuizRound()">Start Another 10-Question Round</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <div id="panelLueckentext" class="de-panel"></div>
+                <div id="panelMistakes" class="de-panel"></div>
+                <div id="panelCommute" class="de-panel"></div>
+                <div id="panelZahlen" class="de-panel"></div>
+                <div id="panelBlitz" class="de-panel"></div>
+                <div id="panelA2Drills" class="de-panel"></div>
+            
+                <div id="panelMinimal" class="de-panel"></div>
+            
+                <div id="panelFluency" class="de-panel"></div>
+            
+                <div id="panelAlltagVisuals" class="de-panel"></div>
+            
+                <div id="panelCognates" class="de-panel"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+
+    <script>
+        var SENTENCES_DATA = [{"id":1,"cat":"Intro \u0026 Work","de":"Hallo, wie geht es dir?","en":"Hello, how are you?"},{"id":2,"cat":"Intro \u0026 Work","de":"Guten Tag, wie geht es Ihnen?","en":"Good day, how are you? (formal)"},{"id":3,"cat":"Intro \u0026 Work","de":"Danke, mir geht es sehr gut.","en":"Thanks, I am doing very well."},{"id":4,"cat":"Intro \u0026 Work","de":"Es geht so, ich bin ein bisschen müde.","en":"So-so, I am a little tired."},{"id":5,"cat":"Intro \u0026 Work","de":"Wie heißt du?","en":"What is your name?"},{"id":6,"cat":"Intro \u0026 Work","de":"Ich heiße Alex.","en":"My name is Alex."},{"id":7,"cat":"Intro \u0026 Work","de":"Mein Vorname ist Alex und mein Nachname ist Weber.","en":"My first name is Alex and my last name is Weber."},{"id":8,"cat":"Intro \u0026 Work","de":"Wie buchstabiert man das?","en":"How do you spell that?"},{"id":9,"cat":"Intro \u0026 Work","de":"Woher kommst du?","en":"Where are you from?"},{"id":10,"cat":"Intro \u0026 Work","de":"Ich komme aus Deutschland.","en":"I come from Germany."},{"id":11,"cat":"Intro \u0026 Work","de":"Wo wohnst du jetzt?","en":"Where do you live now?"},{"id":12,"cat":"Intro \u0026 Work","de":"Ich wohne in Berlin.","en":"I live in Berlin."},{"id":13,"cat":"Intro \u0026 Work","de":"Meine Adresse ist in Berlin.","en":"My address is in Berlin."},{"id":14,"cat":"Intro \u0026 Work","de":"Wie ist deine Telefonnummer?","en":"What is your phone number?"},{"id":15,"cat":"Intro \u0026 Work","de":"Wie ist deine E-Mail-Adresse?","en":"What is your email address?"},{"id":16,"cat":"Intro \u0026 Work","de":"Wie alt bist du?","en":"How old are you?"},{"id":17,"cat":"Intro \u0026 Work","de":"Ich bin dreißig Jahre alt.","en":"I am thirty years old."},{"id":18,"cat":"Intro \u0026 Work","de":"Wann hast du Geburtstag?","en":"When is your birthday?"},{"id":19,"cat":"Intro \u0026 Work","de":"Ich habe im Oktober Geburtstag.","en":"My birthday is in October."},{"id":20,"cat":"Intro \u0026 Work","de":"Welche Sprachen sprichst du?","en":"Which languages do you speak?"},{"id":21,"cat":"Intro \u0026 Work","de":"Ich spreche Arabisch und Englisch.","en":"I speak Arabic and English."},{"id":22,"cat":"Intro \u0026 Work","de":"Ich lerne jetzt Deutsch.","en":"I am learning German now."},{"id":23,"cat":"Intro \u0026 Work","de":"Ich spreche schon ein bisschen Deutsch.","en":"I already speak a little German."},{"id":24,"cat":"Intro \u0026 Work","de":"Deutsch ist interessant, aber nicht immer leicht.","en":"German is interesting, but not always easy."},{"id":25,"cat":"Intro \u0026 Work","de":"Was machst du beruflich?","en":"What do you do for a living?"},{"id":26,"cat":"Intro \u0026 Work","de":"Ich arbeite im Kundenservice.","en":"I work in customer service."},{"id":27,"cat":"Intro \u0026 Work","de":"Ich arbeite in der Nachtschicht.","en":"I work the night shift."},{"id":28,"cat":"Intro \u0026 Work","de":"Wo arbeitest du?","en":"Where do you work?"},{"id":29,"cat":"Intro \u0026 Work","de":"Ich arbeite bei einer großen Firma.","en":"I work at a large company."},{"id":30,"cat":"Intro \u0026 Work","de":"Ich studiere Informatik.","en":"I study computer science."},{"id":31,"cat":"Intro \u0026 Work","de":"Ich studiere online an der Universität.","en":"I study online at the university."},{"id":32,"cat":"Intro \u0026 Work","de":"Hast du heute frei?","en":"Do you have the day off today?"},{"id":33,"cat":"Intro \u0026 Work","de":"Nein, ich muss heute arbeiten.","en":"No, I have to work today."},{"id":34,"cat":"Intro \u0026 Work","de":"Am Wochenende habe ich frei.","en":"I am off on the weekend."},{"id":35,"cat":"Intro \u0026 Work","de":"Bist du verheiratet oder ledig?","en":"Are you married or single?"},{"id":36,"cat":"Intro \u0026 Work","de":"Ich bin ledig.","en":"I am single."},{"id":37,"cat":"Intro \u0026 Work","de":"Hast du Geschwister?","en":"Do you have siblings?"},{"id":38,"cat":"Intro \u0026 Work","de":"Ja, ich habe einen Bruder und eine Schwester.","en":"Yes, I have one brother and one sister."},{"id":39,"cat":"Intro \u0026 Work","de":"Das ist mein Freund.","en":"This is my friend."},{"id":40,"cat":"Intro \u0026 Work","de":"Das ist meine Kollegin.","en":"This is my colleague."},{"id":41,"cat":"Intro \u0026 Work","de":"Freut mich, dich kennenzulernen.","en":"Nice to meet you."},{"id":42,"cat":"Intro \u0026 Work","de":"Schön, Sie kennenzulernen.","en":"Pleased to meet you. (formal)"},{"id":43,"cat":"Intro \u0026 Work","de":"Bis morgen!","en":"See you tomorrow!"},{"id":44,"cat":"Intro \u0026 Work","de":"Bis später!","en":"See you later!"},{"id":45,"cat":"Intro \u0026 Work","de":"Tschüss, mach\u0027s gut!","en":"Bye, take care!"},{"id":46,"cat":"Time \u0026 Routine","de":"Wie spät ist es?","en":"What time is it?"},{"id":47,"cat":"Time \u0026 Routine","de":"Es ist acht Uhr.","en":"It is eight o\u0027clock."},{"id":48,"cat":"Time \u0026 Routine","de":"Es ist halb neun.","en":"It is half past eight (8:30)."},{"id":49,"cat":"Time \u0026 Routine","de":"Es ist Viertel nach zehn.","en":"It is a quarter past ten (10:15)."},{"id":50,"cat":"Time \u0026 Routine","de":"Es ist Viertel vor zwölf.","en":"It is a quarter to twelve (11:45)."},{"id":51,"cat":"Time \u0026 Routine","de":"Wann beginnt der Kurs?","en":"When does the course start?"},{"id":52,"cat":"Time \u0026 Routine","de":"Der Kurs beginnt um neun Uhr.","en":"The course starts at nine o\u0027clock."},{"id":53,"cat":"Time \u0026 Routine","de":"Wie lange dauert der Film?","en":"How long does the movie last?"},{"id":54,"cat":"Time \u0026 Routine","de":"Der Film dauert zwei Stunden.","en":"The movie lasts two hours."},{"id":55,"cat":"Time \u0026 Routine","de":"Welcher Tag ist heute?","en":"What day is today?"},{"id":56,"cat":"Time \u0026 Routine","de":"Heute ist Mittwoch.","en":"Today is Wednesday."},{"id":57,"cat":"Time \u0026 Routine","de":"Morgen ist Donnerstag.","en":"Tomorrow is Thursday."},{"id":58,"cat":"Time \u0026 Routine","de":"Gestern war Dienstag.","en":"Yesterday was Tuesday."},{"id":59,"cat":"Time \u0026 Routine","de":"Wann hast du Zeit?","en":"When do you have time?"},{"id":60,"cat":"Time \u0026 Routine","de":"Am Freitag habe ich Zeit.","en":"I have time on Friday."},{"id":61,"cat":"Time \u0026 Routine","de":"Am Montag habe ich einen Termin.","en":"I have an appointment on Monday."},{"id":62,"cat":"Time \u0026 Routine","de":"Wann stehst du morgens auf?","en":"When do you get up in the morning?"},{"id":63,"cat":"Time \u0026 Routine","de":"Ich stehe um sieben Uhr auf.","en":"I get up at seven o\u0027clock."},{"id":64,"cat":"Time \u0026 Routine","de":"Zuerst dusche ich und putze mir die Zähne.","en":"First I shower and brush my teeth."},{"id":65,"cat":"Time \u0026 Routine","de":"Danach frühstücke ich zu Hause.","en":"Afterward I have breakfast at home."},{"id":66,"cat":"Time \u0026 Routine","de":"Zum Frühstück trinke ich Tee oder Kaffee.","en":"For breakfast I drink tea or coffee."},{"id":67,"cat":"Time \u0026 Routine","de":"Ich fahre mit dem Auto zur Arbeit.","en":"I drive to work by car."},{"id":68,"cat":"Time \u0026 Routine","de":"Die Arbeit fängt um zwölf Uhr nachts an.","en":"Work starts at twelve midnight."},{"id":69,"cat":"Time \u0026 Routine","de":"Um acht Uhr morgens komme ich nach Hause.","en":"At eight in the morning I come home."},{"id":70,"cat":"Time \u0026 Routine","de":"Mittags esse ich etwas Gesundes.","en":"At noon I eat something healthy."},{"id":71,"cat":"Time \u0026 Routine","de":"Nachmittags lerne ich dreißig Minuten Deutsch.","en":"In the afternoon I study German for thirty minutes."},{"id":72,"cat":"Time \u0026 Routine","de":"Ich mache jeden Tag meine Hausaufgaben.","en":"I do my homework every day."},{"id":73,"cat":"Time \u0026 Routine","de":"Abends gehe ich eine Stunde spazieren.","en":"In the evening I go for a walk for an hour."},{"id":74,"cat":"Time \u0026 Routine","de":"Ich mache dreimal pro Woche Sport.","en":"I exercise three times a week."},{"id":75,"cat":"Time \u0026 Routine","de":"Ich trinke jeden Tag viel Wasser.","en":"I drink a lot of water every day."},{"id":76,"cat":"Time \u0026 Routine","de":"Am Abend lese ich ein Buch oder schaue einen Film.","en":"In the evening I read a book or watch a movie."},{"id":77,"cat":"Time \u0026 Routine","de":"Wann gehst du schlafen?","en":"When do you go to sleep?"},{"id":78,"cat":"Time \u0026 Routine","de":"Ich gehe um elf Uhr ins Bett.","en":"I go to bed at eleven o\u0027clock."},{"id":79,"cat":"Time \u0026 Routine","de":"Ich schlafe meistens sieben Stunden.","en":"I usually sleep seven hours."},{"id":80,"cat":"Time \u0026 Routine","de":"Am Wochenende kaufe ich im Supermarkt ein.","en":"On the weekend I shop at the supermarket."},{"id":81,"cat":"Time \u0026 Routine","de":"Manchmal treffe ich meine Freunde.","en":"Sometimes I meet my friends."},{"id":82,"cat":"Time \u0026 Routine","de":"Oft höre ich im Auto Musik.","en":"I often listen to music in the car."},{"id":83,"cat":"Time \u0026 Routine","de":"Ich bin immer pünktlich.","en":"I am always on time."},{"id":84,"cat":"Time \u0026 Routine","de":"Entschuldigung, ich bin zu spät.","en":"Excuse me, I am late."},{"id":85,"cat":"Time \u0026 Routine","de":"Kein Problem, wir fangen jetzt an.","en":"No problem, we are starting now."},{"id":86,"cat":"Time \u0026 Routine","de":"Kannst du bitte kurz warten?","en":"Can you please wait a moment?"},{"id":87,"cat":"Time \u0026 Routine","de":"Ich bin in fünf Minuten fertig.","en":"I will be ready in five minutes."},{"id":88,"cat":"Time \u0026 Routine","de":"Wir sehen uns nächste Woche.","en":"See you next week."},{"id":89,"cat":"Time \u0026 Routine","de":"Ich wünsche dir einen schönen Tag!","en":"I wish you a nice day!"},{"id":90,"cat":"Time \u0026 Routine","de":"Ich wünsche dir ein schönes Wochenende!","en":"I wish you a nice weekend!"},{"id":91,"cat":"Food \u0026 Shopping","de":"Ich habe Hunger.","en":"I am hungry."},{"id":92,"cat":"Food \u0026 Shopping","de":"Ich habe Durst.","en":"I am thirsty."},{"id":93,"cat":"Food \u0026 Shopping","de":"Was möchtest du essen?","en":"What would you like to eat?"},{"id":94,"cat":"Food \u0026 Shopping","de":"Was möchtest du trinken?","en":"What would you like to drink?"},{"id":95,"cat":"Food \u0026 Shopping","de":"Ich möchte bitte ein Glas Wasser.","en":"I would like a glass of water, please."},{"id":96,"cat":"Food \u0026 Shopping","de":"Ich hätte gern einen Kaffee ohne Zucker.","en":"I would like a coffee without sugar."},{"id":97,"cat":"Food \u0026 Shopping","de":"Ich trinke meinen Tee gern heiß.","en":"I like to drink my tea hot."},{"id":98,"cat":"Food \u0026 Shopping","de":"Die Speisekarte, bitte.","en":"The menu, please."},{"id":99,"cat":"Food \u0026 Shopping","de":"Was empfehlen Sie heute?","en":"What do you recommend today?"},{"id":100,"cat":"Food \u0026 Shopping","de":"Ich nehme das Hähnchen mit Reis.","en":"I will take the chicken with rice."},{"id":101,"cat":"Food \u0026 Shopping","de":"Ich esse gern Obst und Gemüse.","en":"I like to eat fruit and vegetables."},{"id":102,"cat":"Food \u0026 Shopping","de":"Ich esse kein Schweinefleisch.","en":"I do not eat pork."},{"id":103,"cat":"Food \u0026 Shopping","de":"Das Essen schmeckt sehr lecker!","en":"The food tastes very delicious!"},{"id":104,"cat":"Food \u0026 Shopping","de":"Guten Appetit!","en":"Enjoy your meal!"},{"id":105,"cat":"Food \u0026 Shopping","de":"Zahlen, bitte!","en":"The bill, please!"},{"id":106,"cat":"Food \u0026 Shopping","de":"Zusammen oder getrennt?","en":"Together or separate?"},{"id":107,"cat":"Food \u0026 Shopping","de":"Getrennt, bitte.","en":"Separate, please."},{"id":108,"cat":"Food \u0026 Shopping","de":"Kann ich mit Karte bezahlen?","en":"Can I pay by card?"},{"id":109,"cat":"Food \u0026 Shopping","de":"Ich bezahle bar.","en":"I am paying in cash."},{"id":110,"cat":"Food \u0026 Shopping","de":"Stimmt so, danke.","en":"Keep the change, thanks."},{"id":111,"cat":"Food \u0026 Shopping","de":"Kann ich Ihnen helfen?","en":"Can I help you? (formal)"},{"id":112,"cat":"Food \u0026 Shopping","de":"Danke, ich schaue nur.","en":"Thanks, I am just looking."},{"id":113,"cat":"Food \u0026 Shopping","de":"Ich suche eine schwarze Jacke.","en":"I am looking for a black jacket."},{"id":114,"cat":"Food \u0026 Shopping","de":"Haben Sie das auch in einer anderen Größe?","en":"Do you also have this in another size?"},{"id":115,"cat":"Food \u0026 Shopping","de":"Diese Größe passt mir gut.","en":"This size fits me well."},{"id":116,"cat":"Food \u0026 Shopping","de":"Das ist mir leider zu groß.","en":"Unfortunately, this is too big for me."},{"id":117,"cat":"Food \u0026 Shopping","de":"Das ist mir zu klein.","en":"This is too small for me."},{"id":118,"cat":"Food \u0026 Shopping","de":"Wo kann ich das anprobieren?","en":"Where can I try this on?"},{"id":119,"cat":"Food \u0026 Shopping","de":"Wie viel kostet das?","en":"How much does this cost?"},{"id":120,"cat":"Food \u0026 Shopping","de":"Was kosten die Äpfel?","en":"How much do the apples cost?"},{"id":121,"cat":"Food \u0026 Shopping","de":"Das kostet zwanzig Euro.","en":"That costs twenty euros."},{"id":122,"cat":"Food \u0026 Shopping","de":"Das ist sehr teuer.","en":"That is very expensive."},{"id":123,"cat":"Food \u0026 Shopping","de":"Das ist wirklich billig.","en":"That is really cheap."},{"id":124,"cat":"Food \u0026 Shopping","de":"Ich nehme das.","en":"I will take this."},{"id":125,"cat":"Food \u0026 Shopping","de":"Brauchen Sie eine Tüte?","en":"Do you need a bag?"},{"id":126,"cat":"Food \u0026 Shopping","de":"Nein danke, ich habe eine Tasche dabei.","en":"No thanks, I have a bag with me."},{"id":127,"cat":"Food \u0026 Shopping","de":"Die Quittung, bitte.","en":"The receipt, please."},{"id":128,"cat":"Food \u0026 Shopping","de":"Wo finde ich Brot und Butter?","en":"Where can I find bread and butter?"},{"id":129,"cat":"Food \u0026 Shopping","de":"Die Milch steht dort links.","en":"The milk is over there on the left."},{"id":130,"cat":"Food \u0026 Shopping","de":"Wir brauchen noch Eier und Käse.","en":"We still need eggs and cheese."},{"id":131,"cat":"Food \u0026 Shopping","de":"Haben Sie frisches Brot?","en":"Do you have fresh bread?"},{"id":132,"cat":"Food \u0026 Shopping","de":"Ein Kilo Tomaten, bitte.","en":"One kilo of tomatoes, please."},{"id":133,"cat":"Food \u0026 Shopping","de":"Sonst noch etwas?","en":"Anything else?"},{"id":134,"cat":"Food \u0026 Shopping","de":"Nein danke, das ist alles.","en":"No thanks, that is all."},{"id":135,"cat":"Food \u0026 Shopping","de":"Wann macht der Supermarkt auf?","en":"When does the supermarket open?"},{"id":136,"cat":"Places \u0026 Travel","de":"Entschuldigung, wo ist der Bahnhof?","en":"Excuse me, where is the train station?"},{"id":137,"cat":"Places \u0026 Travel","de":"Wo ist die nächste U-Bahn-Station?","en":"Where is the nearest subway station?"},{"id":138,"cat":"Places \u0026 Travel","de":"Wie komme ich zum Flughafen?","en":"How do I get to the airport?"},{"id":139,"cat":"Places \u0026 Travel","de":"Gehen Sie immer geradeaus.","en":"Go straight ahead."},{"id":140,"cat":"Places \u0026 Travel","de":"Dann gehen Sie an der Ampel links.","en":"Then turn left at the traffic light."},{"id":141,"cat":"Places \u0026 Travel","de":"Danach biegen Sie rechts ab.","en":"Afterward turn right."},{"id":142,"cat":"Places \u0026 Travel","de":"Die Bank ist neben der Post.","en":"The bank is next to the post office."},{"id":143,"cat":"Places \u0026 Travel","de":"Die Apotheke ist gegenüber dem Hotel.","en":"The pharmacy is across from the hotel."},{"id":144,"cat":"Places \u0026 Travel","de":"Das Café ist zwischen dem Kino und dem Park.","en":"The café is between the cinema and the park."},{"id":145,"cat":"Places \u0026 Travel","de":"Ist es weit bis dorthin?","en":"Is it far to get there?"},{"id":146,"cat":"Places \u0026 Travel","de":"Nein, zu Fuß sind es nur fünf Minuten.","en":"No, on foot it is only five minutes."},{"id":147,"cat":"Places \u0026 Travel","de":"Ich nehme lieber den Bus.","en":"I prefer to take the bus."},{"id":148,"cat":"Places \u0026 Travel","de":"Welcher Bus fährt ins Zentrum?","en":"Which bus goes to the city center?"},{"id":149,"cat":"Places \u0026 Travel","de":"Wann fährt der nächste Zug nach Berlin?","en":"When does the next train to Berlin leave?"},{"id":150,"cat":"Places \u0026 Travel","de":"Von welchem Gleis fährt der Zug ab?","en":"From which platform does the train depart?"},{"id":151,"cat":"Places \u0026 Travel","de":"Der Zug fährt von Gleis vier ab.","en":"The train departs from platform four."},{"id":152,"cat":"Places \u0026 Travel","de":"Muss ich umsteigen?","en":"Do I have to transfer?"},{"id":153,"cat":"Places \u0026 Travel","de":"Nein, das ist eine direkte Verbindung.","en":"No, that is a direct connection."},{"id":154,"cat":"Places \u0026 Travel","de":"Eine Fahrkarte nach München, bitte.","en":"One ticket to Munich, please."},{"id":155,"cat":"Places \u0026 Travel","de":"Einfach oder hin und zurück?","en":"One-way or round trip?"},{"id":156,"cat":"Places \u0026 Travel","de":"Hin und zurück, bitte.","en":"Round trip, please."},{"id":157,"cat":"Places \u0026 Travel","de":"Der Zug hat zehn Minuten Verspätung.","en":"The train is ten minutes delayed."},{"id":158,"cat":"Places \u0026 Travel","de":"Wo kann ich hier parken?","en":"Where can I park here?"},{"id":159,"cat":"Places \u0026 Travel","de":"Dort drüben ist ein Parkplatz.","en":"Over there is a parking lot."},{"id":160,"cat":"Places \u0026 Travel","de":"Ich habe mich verfahren.","en":"I took a wrong turn \/ got lost driving."},{"id":161,"cat":"Places \u0026 Travel","de":"Können Sie mir das auf der Karte zeigen?","en":"Can you show me that on the map?"},{"id":162,"cat":"Places \u0026 Travel","de":"Wo ist hier eine Toilette?","en":"Where is a restroom here?"},{"id":163,"cat":"Places \u0026 Travel","de":"Die Toilette ist im ersten Stock.","en":"The restroom is on the first floor."},{"id":164,"cat":"Places \u0026 Travel","de":"Der Eingang ist vorne.","en":"The entrance is in the front."},{"id":165,"cat":"Places \u0026 Travel","de":"Der Ausgang ist hinten rechts.","en":"The exit is in the back on the right."},{"id":166,"cat":"Places \u0026 Travel","de":"Ich bin im Hotel.","en":"I am at the hotel."},{"id":167,"cat":"Places \u0026 Travel","de":"Ich gehe jetzt nach Hause.","en":"I am going home now."},{"id":168,"cat":"Places \u0026 Travel","de":"Am Abend bleibe ich zu Hause.","en":"In the evening I stay at home."},{"id":169,"cat":"Places \u0026 Travel","de":"Wir fahren im Sommer ans Meer.","en":"In summer we go to the sea."},{"id":170,"cat":"Places \u0026 Travel","de":"Ich bin neu hier in der Stadt.","en":"I am new here in the city."},{"id":171,"cat":"Places \u0026 Travel","de":"Die Stadt ist groß und modern.","en":"The city is big and modern."},{"id":172,"cat":"Places \u0026 Travel","de":"Hier gibt es viele Restaurants.","en":"There are many restaurants here."},{"id":173,"cat":"Places \u0026 Travel","de":"Die Straßen sind abends sehr ruhig.","en":"The streets are very quiet in the evenings."},{"id":174,"cat":"Places \u0026 Travel","de":"Ich brauche ein Taxi zum Bahnhof.","en":"I need a taxi to the train station."},{"id":175,"cat":"Places \u0026 Travel","de":"Gute Reise!","en":"Have a good trip!"},{"id":176,"cat":"Home \u0026 Family","de":"Ich wohne in einer Wohnung.","en":"I live in an apartment."},{"id":177,"cat":"Home \u0026 Family","de":"Die Wohnung hat drei Zimmer.","en":"The apartment has three rooms."},{"id":178,"cat":"Home \u0026 Family","de":"Mein Zimmer ist hell und gemütlich.","en":"My room is bright and cozy."},{"id":179,"cat":"Home \u0026 Family","de":"Im Zimmer stehen ein Bett, ein Tisch und ein Stuhl.","en":"In the room there is a bed, a table, and a chair."},{"id":180,"cat":"Home \u0026 Family","de":"Mein Laptop liegt auf dem Schreibtisch.","en":"My laptop is on the desk."},{"id":181,"cat":"Home \u0026 Family","de":"Die Bücher stehen im Regal.","en":"The books are on the shelf."},{"id":182,"cat":"Home \u0026 Family","de":"Die Küche ist klein, aber praktisch.","en":"The kitchen is small, but practical."},{"id":183,"cat":"Home \u0026 Family","de":"Das Bad ist sauber und modern.","en":"The bathroom is clean and modern."},{"id":184,"cat":"Home \u0026 Family","de":"Die Miete ist nicht zu hoch.","en":"The rent is not too high."},{"id":185,"cat":"Home \u0026 Family","de":"Ich wohne allein.","en":"I live alone."},{"id":186,"cat":"Home \u0026 Family","de":"Meine Familie wohnt auch in der Stadt.","en":"My family also lives in the city."},{"id":187,"cat":"Home \u0026 Family","de":"Meine Eltern besuchen mich am Wochenende.","en":"My parents visit me on the weekend."},{"id":188,"cat":"Home \u0026 Family","de":"Mein Vater arbeitet als Ingenieur.","en":"My father works as an engineer."},{"id":189,"cat":"Home \u0026 Family","de":"Meine Mutter kocht sehr gut.","en":"My mother cooks very well."},{"id":190,"cat":"Home \u0026 Family","de":"Mein Onkel wohnt nicht weit von hier.","en":"My uncle lives not far from here."},{"id":191,"cat":"Home \u0026 Family","de":"Ich habe ein neues Handy.","en":"I have a new mobile phone."},{"id":192,"cat":"Home \u0026 Family","de":"Mein Schlüssel ist in der Tasche.","en":"My key is in the bag."},{"id":193,"cat":"Home \u0026 Family","de":"Ich finde meine Brille nicht.","en":"I cannot find my glasses."},{"id":194,"cat":"Home \u0026 Family","de":"Kannst du bitte das Fenster öffnen?","en":"Can you please open the window?"},{"id":195,"cat":"Home \u0026 Family","de":"Es ist kalt, mach bitte die Tür zu.","en":"It is cold, please close the door."},{"id":196,"cat":"Home \u0026 Family","de":"Mach bitte das Licht an.","en":"Please turn on the light."},{"id":197,"cat":"Home \u0026 Family","de":"Wie ist das WLAN-Passwort?","en":"What is the Wi-Fi password?"},{"id":198,"cat":"Home \u0026 Family","de":"Das Internet ist heute sehr schnell.","en":"The internet is very fast today."},{"id":199,"cat":"Home \u0026 Family","de":"Mein Akku ist fast leer.","en":"My battery is almost empty."},{"id":200,"cat":"Home \u0026 Family","de":"Hast du ein Ladekabel für mich?","en":"Do you have a charging cable for me?"},{"id":201,"cat":"Home \u0026 Family","de":"Die Waschmaschine ist kaputt.","en":"The washing machine is broken."},{"id":202,"cat":"Home \u0026 Family","de":"Ich muss heute mein Zimmer aufräumen.","en":"I have to tidy my room today."},{"id":203,"cat":"Home \u0026 Family","de":"Am Samstag putze ich die Wohnung.","en":"On Saturday I clean the apartment."},{"id":204,"cat":"Home \u0026 Family","de":"Diese Farbe gefällt mir sehr.","en":"I really like this color."},{"id":205,"cat":"Home \u0026 Family","de":"Mein Auto ist weiß.","en":"My car is white."},{"id":206,"cat":"Home \u0026 Family","de":"Ich mag ruhige Musik am Abend.","en":"I like calm music in the evening."},{"id":207,"cat":"Home \u0026 Family","de":"Mein Lieblingsessen ist gegrilltes Hähnchen.","en":"My favorite food is grilled chicken."},{"id":208,"cat":"Home \u0026 Family","de":"Hast du ein Haustier?","en":"Do you have a pet?"},{"id":209,"cat":"Home \u0026 Family","de":"Nein, ich habe kein Haustier.","en":"No, I do not have a pet."},{"id":210,"cat":"Home \u0026 Family","de":"Fühl dich wie zu Hause!","en":"Make yourself at home!"},{"id":211,"cat":"Daily \u0026 Rescue","de":"Entschuldigung, ich habe eine Frage.","en":"Excuse me, I have a question."},{"id":212,"cat":"Daily \u0026 Rescue","de":"Können Sie mir bitte helfen?","en":"Can you please help me? (formal)"},{"id":213,"cat":"Daily \u0026 Rescue","de":"Ich verstehe das leider nicht.","en":"Unfortunately, I do not understand that."},{"id":214,"cat":"Daily \u0026 Rescue","de":"Können Sie das bitte wiederholen?","en":"Could you please repeat that?"},{"id":215,"cat":"Daily \u0026 Rescue","de":"Sprechen Sie bitte etwas langsamer.","en":"Please speak a little slower."},{"id":216,"cat":"Daily \u0026 Rescue","de":"Was bedeutet dieses Wort?","en":"What does this word mean?"},{"id":217,"cat":"Daily \u0026 Rescue","de":"Wie sagt man das auf Deutsch?","en":"How do you say that in German?"},{"id":218,"cat":"Daily \u0026 Rescue","de":"Einen Moment, bitte.","en":"One moment, please."},{"id":219,"cat":"Daily \u0026 Rescue","de":"Kein Problem, gern geschehen!","en":"No problem, you are welcome!"},{"id":220,"cat":"Daily \u0026 Rescue","de":"Vielen Dank für Ihre Hilfe!","en":"Thank you very much for your help!"},{"id":221,"cat":"Daily \u0026 Rescue","de":"Es tut mir sehr leid.","en":"I am very sorry."},{"id":222,"cat":"Daily \u0026 Rescue","de":"Alles klar, ich habe verstanden.","en":"All clear, I understood."},{"id":223,"cat":"Daily \u0026 Rescue","de":"Ich weiß es nicht genau.","en":"I do not know for sure."},{"id":224,"cat":"Daily \u0026 Rescue","de":"Das ist eine gute Idee!","en":"That is a good idea!"},{"id":225,"cat":"Daily \u0026 Rescue","de":"Ich bin einverstanden.","en":"I agree."},{"id":226,"cat":"Daily \u0026 Rescue","de":"Ich habe leider keine Zeit.","en":"Unfortunately, I have no time."},{"id":227,"cat":"Daily \u0026 Rescue","de":"Mir geht es heute nicht so gut.","en":"I am not feeling very well today."},{"id":228,"cat":"Daily \u0026 Rescue","de":"Ich bin krank und habe Fieber.","en":"I am sick and have a fever."},{"id":229,"cat":"Daily \u0026 Rescue","de":"Ich habe Kopfschmerzen.","en":"I have a headache."},{"id":230,"cat":"Daily \u0026 Rescue","de":"Ich muss zum Arzt gehen.","en":"I have to go to the doctor."},{"id":231,"cat":"Daily \u0026 Rescue","de":"Ich brauche einen Termin beim Arzt.","en":"I need an appointment with the doctor."},{"id":232,"cat":"Daily \u0026 Rescue","de":"Gute Besserung!","en":"Get well soon!"},{"id":233,"cat":"Daily \u0026 Rescue","de":"Wie ist das Wetter heute?","en":"How is the weather today?"},{"id":234,"cat":"Daily \u0026 Rescue","de":"Heute scheint die Sonne und es ist warm.","en":"Today the sun is shining and it is warm."},{"id":235,"cat":"Daily \u0026 Rescue","de":"Heute ist es sehr heiß.","en":"Today it is very hot."},{"id":236,"cat":"Daily \u0026 Rescue","de":"Es regnet und es ist windig.","en":"It is raining and windy."},{"id":237,"cat":"Daily \u0026 Rescue","de":"Im Winter ist es in Deutschland kalt.","en":"In winter it is cold in Germany."},{"id":238,"cat":"Daily \u0026 Rescue","de":"Herzlichen Glückwunsch zum Geburtstag!","en":"Happy birthday!"},{"id":239,"cat":"Daily \u0026 Rescue","de":"Viel Erfolg bei der Prüfung!","en":"Good luck on the exam!"},{"id":240,"cat":"Daily \u0026 Rescue","de":"Viel Spaß!","en":"Have fun!"},{"id":241,"cat":"Daily \u0026 Rescue","de":"Darf ich hier sitzen?","en":"May I sit here?"},{"id":242,"cat":"Daily \u0026 Rescue","de":"Ja natürlich, hier ist frei.","en":"Yes of course, this seat is free."},{"id":243,"cat":"Daily \u0026 Rescue","de":"Ich möchte ein Konto eröffnen.","en":"I would like to open a bank account."},{"id":244,"cat":"Daily \u0026 Rescue","de":"Ich muss dieses Formular ausfüllen.","en":"I have to fill out this form."},{"id":245,"cat":"Daily \u0026 Rescue","de":"Wo muss ich unterschreiben?","en":"Where do I have to sign?"},{"id":246,"cat":"Daily \u0026 Rescue","de":"Ich rufe dich heute Abend an.","en":"I will call you this evening."},{"id":247,"cat":"Daily \u0026 Rescue","de":"Schreib mir bitte eine Nachricht.","en":"Please write me a message."},{"id":248,"cat":"Daily \u0026 Rescue","de":"Ich freue mich auf morgen.","en":"I am looking forward to tomorrow."},{"id":249,"cat":"Daily \u0026 Rescue","de":"Das Leben ist schön.","en":"Life is beautiful."},{"id":250,"cat":"Daily \u0026 Rescue","de":"Übung macht den Meister!","en":"Practice makes perfect!"}];
+        var VOCAB_DATA = [{"art":"der","word":"Mann","pl":"die Männer","en":"man \/ husband","cat":"People \u0026 Family","ex":"Der Mann arbeitet im Büro."},{"art":"die","word":"Frau","pl":"die Frauen","en":"woman \/ wife","cat":"People \u0026 Family","ex":"Die Frau spricht sehr gut Deutsch."},{"art":"das","word":"Kind","pl":"die Kinder","en":"child","cat":"People \u0026 Family","ex":"Das Kind spielt im Park."},{"art":"die","word":"Familie","pl":"die Familien","en":"family","cat":"People \u0026 Family","ex":"Meine Familie wohnt in der Stadt."},{"art":"der","word":"Vater","pl":"die Väter","en":"father","cat":"People \u0026 Family","ex":"Mein Vater trinkt morgens Kaffee."},{"art":"die","word":"Mutter","pl":"die Mütter","en":"mother","cat":"People \u0026 Family","ex":"Meine Mutter kocht sehr lecker."},{"art":"der","word":"Bruder","pl":"die Brüder","en":"brother","cat":"People \u0026 Family","ex":"Ich habe einen Bruder."},{"art":"die","word":"Schwester","pl":"die Schwestern","en":"sister","cat":"People \u0026 Family","ex":"Meine Schwester studiert Medizin."},{"art":"die","word":"Eltern","pl":"Plural only","en":"parents","cat":"People \u0026 Family","ex":"Meine Eltern besuchen mich heute."},{"art":"der","word":"Freund","pl":"die Freunde","en":"friend (male)","cat":"People \u0026 Family","ex":"Ich treffe meinen Freund im Café."},{"art":"die","word":"Freundin","pl":"die Freundinnen","en":"friend (female)","cat":"People \u0026 Family","ex":"Meine Freundin lernt auch Deutsch."},{"art":"der","word":"Onkel","pl":"die Onkel","en":"uncle","cat":"People \u0026 Family","ex":"Mein Onkel wohnt in der Nähe."},{"art":"der","word":"Name","pl":"die Namen","en":"name","cat":"People \u0026 Family","ex":"Wie ist Ihr Name, bitte?"},{"art":"der","word":"Nachbar","pl":"die Nachbarn","en":"neighbor","cat":"People \u0026 Family","ex":"Unser Nachbar ist sehr freundlich."},{"art":"die","word":"Wohnung","pl":"die Wohnungen","en":"apartment","cat":"Home \u0026 Objects","ex":"Die Wohnung ist hell und ruhig."},{"art":"das","word":"Haus","pl":"die Häuser","en":"house","cat":"Home \u0026 Objects","ex":"Das Haus hat einen kleinen Garten."},{"art":"das","word":"Zimmer","pl":"die Zimmer","en":"room","cat":"Home \u0026 Objects","ex":"Mein Zimmer ist sehr gemütlich."},{"art":"die","word":"Küche","pl":"die Küchen","en":"kitchen","cat":"Home \u0026 Objects","ex":"Die Küche ist klein, aber modern."},{"art":"das","word":"Bad","pl":"die Bäder","en":"bathroom","cat":"Home \u0026 Objects","ex":"Das Bad ist sauber."},{"art":"das","word":"Bett","pl":"die Betten","en":"bed","cat":"Home \u0026 Objects","ex":"Das Bett steht links an der Wand."},{"art":"der","word":"Tisch","pl":"die Tische","en":"table","cat":"Home \u0026 Objects","ex":"Der Laptop liegt auf dem Tisch."},{"art":"der","word":"Stuhl","pl":"die Stühle","en":"chair","cat":"Home \u0026 Objects","ex":"Dieser Stuhl ist sehr bequem."},{"art":"das","word":"Fenster","pl":"die Fenster","en":"window","cat":"Home \u0026 Objects","ex":"Mach bitte das Fenster auf."},{"art":"die","word":"Tür","pl":"die Türen","en":"door","cat":"Home \u0026 Objects","ex":"Die Tür ist offen."},{"art":"der","word":"Schlüssel","pl":"die Schlüssel","en":"key","cat":"Home \u0026 Objects","ex":"Wo ist mein Schlüssel?"},{"art":"das","word":"Handy","pl":"die Handys","en":"mobile phone","cat":"Home \u0026 Objects","ex":"Mein Handy liegt auf dem Schreibtisch."},{"art":"die","word":"Lampe","pl":"die Lampen","en":"lamp","cat":"Home \u0026 Objects","ex":"Die Lampe gibt warmes Licht."},{"art":"die","word":"Tasche","pl":"die Taschen","en":"bag","cat":"Home \u0026 Objects","ex":"Mein Buch ist in der Tasche."},{"art":"die","word":"Miete","pl":"die Mieten","en":"rent","cat":"Home \u0026 Objects","ex":"Die Miete ist nicht zu hoch."},{"art":"das","word":"Wasser","pl":"—","en":"water","cat":"Food \u0026 Drink","ex":"Ich trinke jeden Tag viel Wasser."},{"art":"der","word":"Kaffee","pl":"—","en":"coffee","cat":"Food \u0026 Drink","ex":"Einen Kaffee ohne Zucker, bitte."},{"art":"der","word":"Tee","pl":"die Tees","en":"tea","cat":"Food \u0026 Drink","ex":"Ich trinke gern heißen Tee."},{"art":"die","word":"Milch","pl":"—","en":"milk","cat":"Food \u0026 Drink","ex":"Wir brauchen noch frische Milch."},{"art":"das","word":"Brot","pl":"die Brote","en":"bread","cat":"Food \u0026 Drink","ex":"Das Brot ist noch warm."},{"art":"die","word":"Butter","pl":"—","en":"butter","cat":"Food \u0026 Drink","ex":"Wo steht die Butter?"},{"art":"der","word":"Käse","pl":"—","en":"cheese","cat":"Food \u0026 Drink","ex":"Ich esse Brot mit Käse."},{"art":"das","word":"Ei","pl":"die Eier","en":"egg","cat":"Food \u0026 Drink","ex":"Zum Frühstück esse ich zwei Eier."},{"art":"das","word":"Hähnchen","pl":"die Hähnchen","en":"chicken","cat":"Food \u0026 Drink","ex":"Ich nehme das Hähnchen mit Reis."},{"art":"der","word":"Reis","pl":"—","en":"rice","cat":"Food \u0026 Drink","ex":"Der Reis schmeckt sehr gut."},{"art":"der","word":"Apfel","pl":"die Äpfel","en":"apple","cat":"Food \u0026 Drink","ex":"Ein Kilo Äpfel, bitte."},{"art":"das","word":"Obst","pl":"—","en":"fruit","cat":"Food \u0026 Drink","ex":"Frisches Obst ist sehr gesund."},{"art":"das","word":"Gemüse","pl":"—","en":"vegetables","cat":"Food \u0026 Drink","ex":"Ich kaufe Gemüse im Supermarkt."},{"art":"das","word":"Frühstück","pl":"—","en":"breakfast","cat":"Food \u0026 Drink","ex":"Das Frühstück beginnt um sieben Uhr."},{"art":"die","word":"Rechnung","pl":"die Rechnungen","en":"bill \/ invoice","cat":"Food \u0026 Drink","ex":"Die Rechnung, bitte!"},{"art":"die","word":"Stadt","pl":"die Städte","en":"city","cat":"City \u0026 Travel","ex":"Die Stadt ist groß und modern."},{"art":"die","word":"Straße","pl":"die Straßen","en":"street","cat":"City \u0026 Travel","ex":"Die Straße ist abends sehr ruhig."},{"art":"der","word":"Bahnhof","pl":"die Bahnhöfe","en":"train station","cat":"City \u0026 Travel","ex":"Wo ist der Bahnhof, bitte?"},{"art":"der","word":"Flughafen","pl":"die Flughäfen","en":"airport","cat":"City \u0026 Travel","ex":"Das Taxi fährt zum Flughafen."},{"art":"der","word":"Zug","pl":"die Züge","en":"train","cat":"City \u0026 Travel","ex":"Der Zug fährt um neun Uhr ab."},{"art":"der","word":"Bus","pl":"die Busse","en":"bus","cat":"City \u0026 Travel","ex":"Welcher Bus fährt ins Zentrum?"},{"art":"das","word":"Auto","pl":"die Autos","en":"car","cat":"City \u0026 Travel","ex":"Ich fahre mit dem Auto zur Arbeit."},{"art":"die","word":"Fahrkarte","pl":"die Fahrkarten","en":"ticket","cat":"City \u0026 Travel","ex":"Ich brauche eine Fahrkarte nach Berlin."},{"art":"das","word":"Hotel","pl":"die Hotels","en":"hotel","cat":"City \u0026 Travel","ex":"Das Hotel liegt direkt am Park."},{"art":"der","word":"Supermarkt","pl":"die Supermärkte","en":"supermarket","cat":"City \u0026 Travel","ex":"Der Supermarkt öffnet um acht Uhr."},{"art":"die","word":"Apotheke","pl":"die Apotheken","en":"pharmacy","cat":"City \u0026 Travel","ex":"Die Apotheke ist neben der Bank."},{"art":"die","word":"Bank","pl":"die Banken","en":"bank","cat":"City \u0026 Travel","ex":"Die Bank schließt um siebzehn Uhr."},{"art":"die","word":"Ampel","pl":"die Ampeln","en":"traffic light","cat":"City \u0026 Travel","ex":"An der Ampel gehen Sie links."},{"art":"der","word":"Parkplatz","pl":"die Parkplätze","en":"parking spot \/ lot","cat":"City \u0026 Travel","ex":"Dort drüben ist ein freier Parkplatz."},{"art":"der","word":"Pass","pl":"die Pässe","en":"passport","cat":"City \u0026 Travel","ex":"Hier ist mein Pass."},{"art":"die","word":"Arbeit","pl":"die Arbeiten","en":"work \/ job","cat":"Work \u0026 Study","ex":"Die Arbeit macht mir Spaß."},{"art":"der","word":"Beruf","pl":"die Berufe","en":"profession","cat":"Work \u0026 Study","ex":"Was sind Sie von Beruf?"},{"art":"die","word":"Firma","pl":"die Firmen","en":"company","cat":"Work \u0026 Study","ex":"Ich arbeite bei einer großen Firma."},{"art":"das","word":"Büro","pl":"die Büros","en":"office","cat":"Work \u0026 Study","ex":"Das Büro ist im dritten Stock."},{"art":"der","word":"Kollege","pl":"die Kollegen","en":"colleague (male)","cat":"Work \u0026 Study","ex":"Mein Kollege hilft mir oft."},{"art":"die","word":"Universität","pl":"die Universitäten","en":"university","cat":"Work \u0026 Study","ex":"Ich studiere Informatik an der Universität."},{"art":"der","word":"Kurs","pl":"die Kurse","en":"course","cat":"Work \u0026 Study","ex":"Der Deutschkurs dauert zwei Stunden."},{"art":"die","word":"Sprache","pl":"die Sprachen","en":"language","cat":"Work \u0026 Study","ex":"Deutsch ist eine interessante Sprache."},{"art":"das","word":"Buch","pl":"die Bücher","en":"book","cat":"Work \u0026 Study","ex":"Ich lese jeden Abend ein Buch."},{"art":"das","word":"Wort","pl":"die Wörter","en":"word","cat":"Work \u0026 Study","ex":"Was bedeutet dieses Wort?"},{"art":"die","word":"Frage","pl":"die Fragen","en":"question","cat":"Work \u0026 Study","ex":"Ich habe eine kurze Frage."},{"art":"die","word":"Antwort","pl":"die Antworten","en":"answer","cat":"Work \u0026 Study","ex":"Danke für die schnelle Antwort."},{"art":"die","word":"Prüfung","pl":"die Prüfungen","en":"exam","cat":"Work \u0026 Study","ex":"Viel Erfolg bei der Prüfung!"},{"art":"der","word":"Computer","pl":"die Computer","en":"computer","cat":"Work \u0026 Study","ex":"Ich lerne am Computer."},{"art":"das","word":"Formular","pl":"die Formulare","en":"form","cat":"Work \u0026 Study","ex":"Bitte füllen Sie das Formular aus."},{"art":"der","word":"Arzt","pl":"die Ärzte","en":"doctor","cat":"Body \u0026 Health","ex":"Ich brauche einen Termin beim Arzt."},{"art":"der","word":"Termin","pl":"die Termine","en":"appointment","cat":"Body \u0026 Health","ex":"Am Montag habe ich einen Termin."},{"art":"der","word":"Kopf","pl":"die Köpfe","en":"head","cat":"Body \u0026 Health","ex":"Mein Kopf tut weh."},{"art":"das","word":"Auge","pl":"die Augen","en":"eye","cat":"Body \u0026 Health","ex":"Meine Augen sind müde."},{"art":"die","word":"Hand","pl":"die Hände","en":"hand","cat":"Body \u0026 Health","ex":"Ich wasche mir die Hände."},{"art":"der","word":"Fuß","pl":"die Füße","en":"foot","cat":"Body \u0026 Health","ex":"Zu Fuß dauert es fünf Minuten."},{"art":"das","word":"Fieber","pl":"—","en":"fever","cat":"Body \u0026 Health","ex":"Er ist krank und hat Fieber."},{"art":"die","word":"Medizin","pl":"—","en":"medicine","cat":"Body \u0026 Health","ex":"Die Medizin hilft schnell."},{"art":"das","word":"Krankenhaus","pl":"die Krankenhäuser","en":"hospital","cat":"Body \u0026 Health","ex":"Das Krankenhaus ist nicht weit."},{"art":"die","word":"Gesundheit","pl":"—","en":"health \/ bless you!","cat":"Body \u0026 Health","ex":"Gesundheit ist sehr wichtig."},{"art":"die","word":"Zeit","pl":"die Zeiten","en":"time","cat":"Time \u0026 Weather","ex":"Hast du morgen Zeit?"},{"art":"die","word":"Uhr","pl":"die Uhren","en":"clock \/ o\u0027clock","cat":"Time \u0026 Weather","ex":"Es ist genau acht Uhr."},{"art":"die","word":"Stunde","pl":"die Stunden","en":"hour","cat":"Time \u0026 Weather","ex":"Ich gehe eine Stunde spazieren."},{"art":"die","word":"Minute","pl":"die Minuten","en":"minute","cat":"Time \u0026 Weather","ex":"Ich bin in zehn Minuten fertig."},{"art":"der","word":"Tag","pl":"die Tage","en":"day","cat":"Time \u0026 Weather","ex":"Guten Tag! Wie geht es Ihnen?"},{"art":"die","word":"Woche","pl":"die Wochen","en":"week","cat":"Time \u0026 Weather","ex":"Wir sehen uns nächste Woche."},{"art":"das","word":"Wochenende","pl":"die Wochenenden","en":"weekend","cat":"Time \u0026 Weather","ex":"Am Wochenende habe ich frei."},{"art":"der","word":"Monat","pl":"die Monate","en":"month","cat":"Time \u0026 Weather","ex":"Ein Jahr hat zwölf Monate."},{"art":"das","word":"Jahr","pl":"die Jahre","en":"year","cat":"Time \u0026 Weather","ex":"Ich bin dreißig Jahre alt."},{"art":"das","word":"Wetter","pl":"—","en":"weather","cat":"Time \u0026 Weather","ex":"Wie ist das Wetter heute?"},{"art":"die","word":"Sonne","pl":"—","en":"sun","cat":"Time \u0026 Weather","ex":"Heute scheint die Sonne."},{"art":"der","word":"Regen","pl":"—","en":"rain","cat":"Time \u0026 Weather","ex":"Bei Regen bleibe ich zu Hause."},{"art":"das","word":"Geld","pl":"—","en":"money","cat":"Shopping \u0026 Money","ex":"Ich habe genug Geld dabei."},{"art":"der","word":"Preis","pl":"die Preise","en":"price","cat":"Shopping \u0026 Money","ex":"Der Preis ist wirklich fair."},{"art":"die","word":"Karte","pl":"die Karten","en":"card \/ map","cat":"Shopping \u0026 Money","ex":"Kann ich mit Karte bezahlen?"},{"art":"die","word":"Quittung","pl":"die Quittungen","en":"receipt","cat":"Shopping \u0026 Money","ex":"Die Quittung, bitte."},{"art":"die","word":"Größe","pl":"die Größen","en":"size","cat":"Shopping \u0026 Money","ex":"Diese Größe passt mir perfekt."},{"art":"die","word":"Jacke","pl":"die Jacken","en":"jacket","cat":"Shopping \u0026 Money","ex":"Ich suche eine schwarze Jacke."},{"art":"der","word":"Schuh","pl":"die Schuhe","en":"shoe","cat":"Shopping \u0026 Money","ex":"Die Schuhe sind sehr bequem."},{"art":"das","word":"Geschenk","pl":"die Geschenke","en":"gift","cat":"Shopping \u0026 Money","ex":"Ich kaufe ein Geschenk zum Geburtstag."},{"art":"das","word":"Konto","pl":"die Konten","en":"bank account","cat":"Shopping \u0026 Money","ex":"Ich möchte ein Konto eröffnen."},{"art":"die","word":"Farbe","pl":"die Farben","en":"color","cat":"Shopping \u0026 Money","ex":"Diese Farbe gefällt mir sehr."},{"art":"adj","word":"groß \/ klein","pl":"antonyms","en":"big \/ small","cat":"Adjectives","ex":"Die Wohnung ist groß, aber die Küche ist klein."},{"art":"adj","word":"neu \/ alt","pl":"antonyms","en":"new \/ old","cat":"Adjectives","ex":"Das Handy ist neu, der Laptop ist alt."},{"art":"adj","word":"teuer \/ billig","pl":"antonyms","en":"expensive \/ cheap","cat":"Adjectives","ex":"Die Jacke ist nicht teuer, sie ist billig."},{"art":"adj","word":"schnell \/ langsam","pl":"antonyms","en":"fast \/ slow","cat":"Adjectives","ex":"Sprechen Sie bitte etwas langsamer."},{"art":"adj","word":"heiß \/ kalt","pl":"antonyms","en":"hot \/ cold","cat":"Adjectives","ex":"Im Sommer ist es heiß, im Winter kalt."},{"art":"adj","word":"leicht \/ schwer","pl":"antonyms","en":"easy \/ difficult (heavy)","cat":"Adjectives","ex":"Die Aufgabe ist heute sehr leicht."},{"art":"adj","word":"wichtig","pl":"adjective","en":"important","cat":"Adjectives","ex":"Dieser Termin ist sehr wichtig."},{"art":"adj","word":"pünktlich","pl":"adjective","en":"punctual \/ on time","cat":"Adjectives","ex":"Der Zug ist heute pünktlich."},{"art":"adj","word":"gesund \/ krank","pl":"antonyms","en":"healthy \/ sick","cat":"Adjectives","ex":"Ich esse gern etwas Gesundes."},{"art":"adj","word":"ruhig \/ laut","pl":"antonyms","en":"quiet \/ loud","cat":"Adjectives","ex":"Abends ist die Straße sehr ruhig."},{"art":"adj","word":"hell \/ dunkel","pl":"antonyms","en":"bright \/ dark","cat":"Adjectives","ex":"Mein Zimmer ist schön hell."},{"art":"adj","word":"müde \/ wach","pl":"antonyms","en":"tired \/ awake","cat":"Adjectives","ex":"Nach der Schicht bin ich ein bisschen müde."}];
+        var VERBS_DATA = [{"inf":"sein","en":"to be","type":"Irregular","aux":"sein","perf":"ist gewesen","conj":["bin","bist","ist","sind","seid","sind"],"ex":"Ich bin heute zu Hause."},{"inf":"haben","en":"to have","type":"Irregular","aux":"haben","perf":"hat gehabt","conj":["habe","hast","hat","haben","habt","haben"],"ex":"Hast du heute Zeit?"},{"inf":"werden","en":"to become","type":"Irregular","aux":"sein","perf":"ist geworden","conj":["werde","wirst","wird","werden","werdet","werden"],"ex":"Es wird abends schnell dunkel."},{"inf":"sprechen","en":"to speak","type":"Irregular","aux":"haben","perf":"hat gesprochen","conj":["spreche","sprichst","spricht","sprechen","sprecht","sprechen"],"ex":"Ich spreche Arabisch, Englisch und Deutsch."},{"inf":"essen","en":"to eat","type":"Irregular","aux":"haben","perf":"hat gegessen","conj":["esse","isst","isst","essen","esst","essen"],"ex":"Was isst du mittags gern?"},{"inf":"fahren","en":"to drive \/ go","type":"Irregular","aux":"sein","perf":"ist gefahren","conj":["fahre","fährst","fährt","fahren","fahrt","fahren"],"ex":"Der Zug fährt um acht Uhr ab."},{"inf":"lesen","en":"to read","type":"Irregular","aux":"haben","perf":"hat gelesen","conj":["lese","liest","liest","lesen","lest","lesen"],"ex":"Abends liest er ein Buch."},{"inf":"sehen","en":"to see","type":"Irregular","aux":"haben","perf":"hat gesehen","conj":["sehe","siehst","sieht","sehen","seht","sehen"],"ex":"Wir sehen uns morgen."},{"inf":"schlafen","en":"to sleep","type":"Irregular","aux":"haben","perf":"hat geschlafen","conj":["schlafe","schläfst","schläft","schlafen","schlaft","schlafen"],"ex":"Ich schlafe meistens sieben Stunden."},{"inf":"nehmen","en":"to take","type":"Irregular","aux":"haben","perf":"hat genommen","conj":["nehme","nimmst","nimmt","nehmen","nehmt","nehmen"],"ex":"Ich nehme das Hähnchen mit Reis."},{"inf":"geben","en":"to give","type":"Irregular","aux":"haben","perf":"hat gegeben","conj":["gebe","gibst","gibt","geben","gebt","geben"],"ex":"Hier gibt es viele Cafés."},{"inf":"helfen","en":"to help","type":"Irregular","aux":"haben","perf":"hat geholfen","conj":["helfe","hilfst","hilft","helfen","helft","helfen"],"ex":"Kannst du mir bitte helfen?"},{"inf":"treffen","en":"to meet","type":"Irregular","aux":"haben","perf":"hat getroffen","conj":["treffe","triffst","trifft","treffen","trefft","treffen"],"ex":"Am Freitag treffe ich meine Freunde."},{"inf":"wissen","en":"to know (a fact)","type":"Irregular","aux":"haben","perf":"hat gewusst","conj":["weiß","weißt","weiß","wissen","wisst","wissen"],"ex":"Ich weiß es leider nicht genau."},{"inf":"gehen","en":"to go \/ walk","type":"Irregular","aux":"sein","perf":"ist gegangen","conj":["gehe","gehst","geht","gehen","geht","gehen"],"ex":"Ich gehe jeden Abend spazieren."},{"inf":"kommen","en":"to come","type":"Irregular","aux":"sein","perf":"ist gekommen","conj":["komme","kommst","kommt","kommen","kommt","kommen"],"ex":"Woher kommst du?"},{"inf":"trinken","en":"to drink","type":"Irregular","aux":"haben","perf":"hat getrunken","conj":["trinke","trinkst","trinkt","trinken","trinkt","trinken"],"ex":"Ich trinke morgens Tee."},{"inf":"schreiben","en":"to write","type":"Irregular","aux":"haben","perf":"hat geschrieben","conj":["schreibe","schreibst","schreibt","schreiben","schreibt","schreiben"],"ex":"Schreib mir bitte eine Nachricht."},{"inf":"bleiben","en":"to stay","type":"Irregular","aux":"sein","perf":"ist geblieben","conj":["bleibe","bleibst","bleibt","bleiben","bleibt","bleiben"],"ex":"Heute bleibe ich zu Hause."},{"inf":"finden","en":"to find","type":"Irregular","aux":"haben","perf":"hat gefunden","conj":["finde","findest","findet","finden","findet","finden"],"ex":"Ich finde meine Brille nicht."},{"inf":"verstehen","en":"to understand","type":"Irregular","aux":"haben","perf":"hat verstanden","conj":["verstehe","verstehst","versteht","verstehen","versteht","verstehen"],"ex":"Alles klar, ich habe verstanden."},{"inf":"fliegen","en":"to fly","type":"Irregular","aux":"sein","perf":"ist geflogen","conj":["fliege","fliegst","fliegt","fliegen","fliegt","fliegen"],"ex":"Wir fliegen im Sommer nach München."},{"inf":"heißen","en":"to be called","type":"Irregular","aux":"haben","perf":"hat geheißen","conj":["heiße","heißt","heißt","heißen","heißt","heißen"],"ex":"Wie heißt du?"},{"inf":"können","en":"can \/ to be able to","type":"Modal","aux":"haben","perf":"hat gekonnt","conj":["kann","kannst","kann","können","könnt","können"],"ex":"Kann ich mit Karte bezahlen?"},{"inf":"müssen","en":"must \/ have to","type":"Modal","aux":"haben","perf":"hat gemusst","conj":["muss","musst","muss","müssen","müsst","müssen"],"ex":"Ich muss heute arbeiten."},{"inf":"wollen","en":"to want to","type":"Modal","aux":"haben","perf":"hat gewollt","conj":["will","willst","will","wollen","wollt","wollen"],"ex":"Ich will gut Deutsch sprechen."},{"inf":"möchten","en":"would like to","type":"Modal","aux":"haben","perf":"— (polite form)","conj":["möchte","möchtest","möchte","möchten","möchtet","möchten"],"ex":"Ich möchte bitte ein Glas Wasser."},{"inf":"dürfen","en":"may \/ be allowed to","type":"Modal","aux":"haben","perf":"hat gedurft","conj":["darf","darfst","darf","dürfen","dürft","dürfen"],"ex":"Darf ich hier sitzen?"},{"inf":"sollen","en":"should \/ supposed to","type":"Modal","aux":"haben","perf":"hat gesollt","conj":["soll","sollst","soll","sollen","sollt","sollen"],"ex":"Der Arzt sagt, ich soll viel trinken."},{"inf":"machen","en":"to do \/ make","type":"Regular","aux":"haben","perf":"hat gemacht","conj":["mache","machst","macht","machen","macht","machen"],"ex":"Was machst du am Wochenende?"},{"inf":"lernen","en":"to learn \/ study","type":"Regular","aux":"haben","perf":"hat gelernt","conj":["lerne","lernst","lernt","lernen","lernt","lernen"],"ex":"Ich lerne jeden Tag dreißig Minuten Deutsch."},{"inf":"wohnen","en":"to live \/ reside","type":"Regular","aux":"haben","perf":"hat gewohnt","conj":["wohne","wohnst","wohnt","wohnen","wohnt","wohnen"],"ex":"Wo wohnst du jetzt?"},{"inf":"arbeiten","en":"to work","type":"Regular","aux":"haben","perf":"hat gearbeitet","conj":["arbeite","arbeitest","arbeitet","arbeiten","arbeitet","arbeiten"],"ex":"Ich arbeite in der Nachtschicht."},{"inf":"studieren","en":"to study (university)","type":"Regular","aux":"haben","perf":"hat studiert","conj":["studiere","studierst","studiert","studieren","studiert","studieren"],"ex":"Ich studiere Informatik."},{"inf":"kaufen","en":"to buy","type":"Regular","aux":"haben","perf":"hat gekauft","conj":["kaufe","kaufst","kauft","kaufen","kauft","kaufen"],"ex":"Ich kaufe frisches Brot."},{"inf":"bezahlen","en":"to pay","type":"Regular","aux":"haben","perf":"hat bezahlt","conj":["bezahle","bezahlst","bezahlt","bezahlen","bezahlt","bezahlen"],"ex":"Ich bezahle bar."},{"inf":"kosten","en":"to cost","type":"Regular","aux":"haben","perf":"hat gekostet","conj":["koste","kostest","kostet","kosten","kostet","kosten"],"ex":"Wie viel kostet das?"},{"inf":"suchen","en":"to look for","type":"Regular","aux":"haben","perf":"hat gesucht","conj":["suche","suchst","sucht","suchen","sucht","suchen"],"ex":"Ich suche eine schwarze Jacke."},{"inf":"brauchen","en":"to need","type":"Regular","aux":"haben","perf":"hat gebraucht","conj":["brauche","brauchst","braucht","brauchen","braucht","brauchen"],"ex":"Ich brauche ein Taxi zum Bahnhof."},{"inf":"fragen","en":"to ask","type":"Regular","aux":"haben","perf":"hat gefragt","conj":["frage","fragst","fragt","fragen","fragt","fragen"],"ex":"Darf ich Sie etwas fragen?"},{"inf":"hören","en":"to hear \/ listen","type":"Regular","aux":"haben","perf":"hat gehört","conj":["höre","hörst","hört","hören","hört","hören"],"ex":"Oft höre ich im Auto Musik."},{"inf":"kochen","en":"to cook","type":"Regular","aux":"haben","perf":"hat gekocht","conj":["koche","kochst","kocht","kochen","kocht","kochen"],"ex":"Am Abend koche ich etwas Gesundes."},{"inf":"warten","en":"to wait","type":"Regular","aux":"haben","perf":"hat gewartet","conj":["warte","wartest","wartet","warten","wartet","warten"],"ex":"Kannst du bitte kurz warten?"},{"inf":"öffnen","en":"to open","type":"Regular","aux":"haben","perf":"hat geöffnet","conj":["öffne","öffnest","öffnet","öffnen","öffnet","öffnen"],"ex":"Kannst du bitte das Fenster öffnen?"},{"inf":"auf|stehen","en":"to get up","type":"Separable","aux":"sein","perf":"ist aufgestanden","conj":["stehe ... auf","stehst ... auf","steht ... auf","stehen ... auf","steht ... auf","stehen ... auf"],"ex":"Ich stehe um sieben Uhr auf."},{"inf":"ein|kaufen","en":"to go shopping","type":"Separable","aux":"haben","perf":"hat eingekauft","conj":["kaufe ... ein","kaufst ... ein","kauft ... ein","kaufen ... ein","kauft ... ein","kaufen ... ein"],"ex":"Am Wochenende kaufe ich im Supermarkt ein."},{"inf":"an|fangen","en":"to start \/ begin","type":"Separable","aux":"haben","perf":"hat angefangen","conj":["fange ... an","fängst ... an","fängt ... an","fangen ... an","fangt ... an","fangen ... an"],"ex":"Die Arbeit fängt um zwölf Uhr an."},{"inf":"an|rufen","en":"to call (phone)","type":"Separable","aux":"haben","perf":"hat angerufen","conj":["rufe ... an","rufst ... an","ruft ... an","rufen ... an","ruft ... an","rufen ... an"],"ex":"Ich rufe dich heute Abend an."},{"inf":"auf|räumen","en":"to tidy up","type":"Separable","aux":"haben","perf":"hat aufgeräumt","conj":["räume ... auf","räumst ... auf","räumt ... auf","räumen ... auf","räumt ... auf","räumen ... auf"],"ex":"Ich muss heute mein Zimmer aufräumen."},{"inf":"aus|füllen","en":"to fill out (form)","type":"Separable","aux":"haben","perf":"hat ausgefüllt","conj":["fülle ... aus","füllst ... aus","füllt ... aus","füllen ... aus","füllt ... aus","füllen ... aus"],"ex":"Bitte füllen Sie dieses Formular aus."}];
+
+        var PRAC_RATES = [0.1, 0.4, 0.7, 1.0];
+        var pracRate = 0.7;
+        var pracAudio = null;
+        var pracAudioSeq = 0;
+        var pracUrlCache = {};
+        var activePanelId = "panelFlashcards";
+
+        function switchPracPanel(panelId, btn) {
+            stopPracAudio();
+            activePanelId = panelId;
+            document.querySelectorAll(".de-panel").forEach(function(p) { p.classList.remove("active"); });
+            document.querySelectorAll(".de-hub-tab").forEach(function(t) { t.classList.remove("active"); });
+            var el = document.getElementById(panelId);
+            if (el) el.classList.add("active");
+            if (btn) btn.classList.add("active");
+        }
+
+        function ensurePracAudio() {
+            if (!pracAudio) {
+                pracAudio = new Audio();
+                pracAudio.preload = "auto";
+            }
+            if (!pracAudio.__u) {
+                try {
+                    pracAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+                    var p = pracAudio.play();
+                    if (p && p.then) p.then(function() { pracAudio.pause(); pracAudio.__u = true; }).catch(function() {});
+                } catch (e) {}
+            }
+        }
+        function stopPracAudio() {
+            pracAudioSeq++;
+            if (pracAudio) { try { pracAudio.pause(); pracAudio.currentTime = 0; } catch (e) {} }
+        }
+        function cyclePracSpeed() {
+            pracRate = PRAC_RATES[(PRAC_RATES.indexOf(pracRate) + 1) % PRAC_RATES.length];
+            document.getElementById("dePracSpeedBtn").textContent = pracRate.toFixed(1) + "x";
+        }
+        function pracSpeak(text, customRate) {
+            ensurePracAudio();
+            pracAudioSeq++;
+            var seq = pracAudioSeq;
+            var clean = String(text || "").trim();
+            if (!clean) return;
+            var r = (typeof customRate === "number") ? customRate : pracRate;
+            var key = r.toFixed(1) + "|" + clean;
+            var pRate = (r <= 0.2) ? 0.82 : 1.0;
+
+            function playIt(u) {
+                if (seq !== pracAudioSeq || !u) return;
+                pracAudio.src = u;
+                pracAudio.load();
+                pracAudio.playbackRate = pRate;
+                var pr = pracAudio.play();
+                if (pr && pr.then) pr.then(function() { if (seq === pracAudioSeq) pracAudio.playbackRate = pRate; }).catch(function() {});
+            }
+            if (pracUrlCache[key]) { playIt(pracUrlCache[key]); return; }
+            fetch("speak.php?rate=" + encodeURIComponent(r.toFixed(1)) + "&text=" + encodeURIComponent(clean))
+                .then(function(res) { return res.json(); })
+                .then(function(d) {
+                    if (d && d.ok && d.audio_url) {
+                        pracUrlCache[key] = d.audio_url;
+                        playIt(d.audio_url);
+                    }
+                }).catch(function() {});
+        }
+
+        function readLS(key, fallback) {
+            try {
+                var raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function writeLS(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+        function shuffleArr(arr) {
+            var a = arr.slice();
+            for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+            return a;
+        }
+        function escHtml(s) {
+            return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // ============================================================
+        // 1. FLASHCARDS (SRS) ENGINE
+        // ============================================================
+        var SRS_KEY = "de_srs_progress_v1";
+        var SRS_TODAY_KEY = "de_srs_today_v1";
+        var fcReverse = false;
+        var fcFullCards = [];
+        var fcQueue = [];
+        var fcCurrent = null;
+        var fcRevealed = false;
+
+        function getTodayStr() {
+            var d = new Date();
+            return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        }
+        function getReviewedToday() {
+            var obj = readLS(SRS_TODAY_KEY, { date: getTodayStr(), count: 0 });
+            if (obj.date !== getTodayStr()) return 0;
+            return obj.count || 0;
+        }
+        function incReviewedToday() {
+            var c = getReviewedToday() + 1;
+            writeLS(SRS_TODAY_KEY, { date: getTodayStr(), count: c });
+        }
+
+        function buildDeckCards(deckType) {
+            var out = [];
+            if (deckType === "saved") {
+                var savedWords = readLS("de_saved_words_sentences_v1", []);
+                savedWords.forEach(function(w) {
+                    out.push({
+                        uid: "sw_" + (w.word || "").toLowerCase(),
+                        cat: "Saved Word",
+                        de: w.word || "",
+                        en: w.meaning || "",
+                        extra: (w.syl ? ("Syllables: " + w.syl + " · ") : "") + (w.pron || ""),
+                        audio: w.word || ""
+                    });
+                });
+                var savedIds = readLS("de_saved_sentences_v1", []);
+                var smap = {};
+                SENTENCES_DATA.forEach(function(s) { smap[s.id] = s; });
+                savedIds.forEach(function(id) {
+                    var s = smap[id];
+                    if (s) {
+                        out.push({
+                            uid: "ss_" + s.id,
+                            cat: "Saved Sentence · " + s.cat,
+                            de: s.de,
+                            en: s.en,
+                            extra: "Sentence #" + s.id,
+                            audio: s.de
+                        });
+                    }
+                });
+            } else if (deckType === "vocab") {
+                VOCAB_DATA.forEach(function(v, idx) {
+                    var deLabel = (v.art === "adj") ? v.word : (v.art + " " + v.word);
+                    var spk = (v.art === "adj") ? v.word.replace(" / ", ", ") : (v.art + " " + v.word);
+                    out.push({
+                        uid: "vb_" + idx + "_" + v.word,
+                        cat: v.cat,
+                        de: deLabel,
+                        en: v.en,
+                        extra: "Plural: " + v.pl + " · Example: " + v.ex,
+                        audio: spk
+                    });
+                });
+            } else if (deckType === "sentences") {
+                SENTENCES_DATA.forEach(function(s) {
+                    out.push({
+                        uid: "st_" + s.id,
+                        cat: s.cat,
+                        de: s.de,
+                        en: s.en,
+                        extra: "Core A1 Frame #" + s.id,
+                        audio: s.de
+                    });
+                });
+            } else if (deckType === "verbs") {
+                VERBS_DATA.forEach(function(vb) {
+                    var clean = vb.inf.replace("|", "");
+                    out.push({
+                        uid: "vr_" + clean,
+                        cat: "Verb · " + vb.type,
+                        de: vb.inf,
+                        en: vb.en,
+                        extra: "er/sie/es: " + (vb.conj[2] || "") + " · Perfekt: " + vb.perf + " · " + vb.ex,
+                        audio: clean
+                    });
+                });
+            }
+            return out;
+        }
+
+        function updateFcStats() {
+            var srs = readLS(SRS_KEY, {});
+            var now = Date.now();
+            var due = 0, mastered = 0;
+            fcFullCards.forEach(function(c) {
+                var st = srs[c.uid];
+                if (!st || st.due <= now) due++;
+                if (st && st.intervalDays >= 3) mastered++;
+            });
+            document.getElementById("fcDueStat").textContent = "Due: " + due;
+            document.getElementById("fcTodayStat").textContent = "Reviewed Today: " + getReviewedToday();
+            document.getElementById("fcMasteredStat").textContent = "Mastered: " + mastered + " / " + fcFullCards.length;
+        }
+
+        function loadFcDeck(ignoreDue) {
+            var deckType = document.getElementById("fcDeckSelect").value;
+            fcFullCards = buildDeckCards(deckType);
+            var srs = readLS(SRS_KEY, {});
+            var now = Date.now();
+
+            if (ignoreDue) {
+                fcQueue = shuffleArr(fcFullCards);
+            } else {
+                fcQueue = shuffleArr(fcFullCards.filter(function(c) {
+                    var st = srs[c.uid];
+                    return !st || st.due <= now;
+                }));
+            }
+            updateFcStats();
+            showNextFcCard();
+        }
+
+        function fcReviewAllAnyway() {
+            if (!fcFullCards.length) return;
+            loadFcDeck(true);
+        }
+
+        function showNextFcCard() {
+            fcRevealed = false;
+            var emptyBox = document.getElementById("fcEmptyBox");
+            var activeBox = document.getElementById("fcActiveBox");
+
+            if (!fcFullCards.length) {
+                emptyBox.style.display = "block";
+                activeBox.style.display = "none";
+                document.getElementById("fcEmptyMsg").textContent = "No saved words or sentences yet. Save items in Sentences or switch to the A1 Vocabulary Bank!";
+                fcCurrent = null;
+                return;
+            }
+            if (!fcQueue.length) {
+                emptyBox.style.display = "block";
+                activeBox.style.display = "none";
+                document.getElementById("fcEmptyMsg").textContent = "All due cards in this deck are finished for now! Great work.";
+                fcCurrent = null;
+                return;
+            }
+            emptyBox.style.display = "none";
+            activeBox.style.display = "block";
+            fcCurrent = fcQueue[0];
+
+            document.getElementById("fcBadge").textContent = fcCurrent.cat;
+            document.getElementById("fcSideTag").textContent = fcReverse ? "EN → DE · Click to flip" : "DE → EN · Click to flip";
+            document.getElementById("fcFrontText").textContent = fcReverse ? fcCurrent.en : fcCurrent.de;
+            document.getElementById("fcFrontHint").textContent = fcReverse ? "Say or recall the German phrase" : "Recall the meaning & listen";
+            document.getElementById("fcBackAnswer").textContent = fcReverse ? fcCurrent.de : fcCurrent.en;
+            document.getElementById("fcBackExtra").textContent = fcCurrent.extra || "";
+            document.getElementById("fcBackWrap").classList.remove("shown");
+            document.getElementById("fcRateBtns").style.display = "none";
+            document.getElementById("fcRevealBtn").style.display = "inline-flex";
+        }
+
+        function flipFcCard() {
+            if (!fcCurrent) return;
+            fcRevealed = !fcRevealed;
+            document.getElementById("fcBackWrap").classList.toggle("shown", fcRevealed);
+            document.getElementById("fcRateBtns").style.display = fcRevealed ? "flex" : "none";
+            document.getElementById("fcRevealBtn").style.display = fcRevealed ? "none" : "inline-flex";
+            if (fcRevealed) pracSpeak(fcCurrent.audio);
+        }
+
+        function speakCurrentFc() {
+            if (fcCurrent) pracSpeak(fcCurrent.audio);
+        }
+
+        function rateFcCard(rating) {
+            if (!fcCurrent) return;
+            var srs = readLS(SRS_KEY, {});
+            var now = Date.now();
+            var DAY = 24 * 60 * 60 * 1000;
+            var prev = srs[fcCurrent.uid] || { intervalDays: 0, reps: 0 };
+
+            if (rating === "again") {
+                srs[fcCurrent.uid] = { intervalDays: 0, reps: 0, due: now + 10 * 60 * 1000 };
+                // Re-insert shortly in current session
+                var item = fcQueue.shift();
+                fcQueue.splice(Math.min(2, fcQueue.length), 0, item);
+            } else {
+                var days = (rating === "hard") ? 1 : (rating === "good" ? Math.max(3, Math.round(prev.intervalDays * 2) || 3) : Math.max(7, Math.round(prev.intervalDays * 2.5) || 7));
+                srs[fcCurrent.uid] = { intervalDays: days, reps: (prev.reps || 0) + 1, due: now + days * DAY };
+                fcQueue.shift();
+            }
+            writeLS(SRS_KEY, srs);
+            incReviewedToday();
+            updateFcStats();
+            showNextFcCard();
+        }
+
+        function toggleFcDir() {
+            fcReverse = !fcReverse;
+            document.getElementById("fcDirBtn").textContent = fcReverse ? "Direction: EN → DE" : "Direction: DE → EN";
+            showNextFcCard();
+        }
+
+        function resetFcProgress() {
+            var srs = readLS(SRS_KEY, {});
+            fcFullCards.forEach(function(c) { delete srs[c.uid]; });
+            writeLS(SRS_KEY, srs);
+            loadFcDeck(false);
+        }
+
+        // ============================================================
+        // 2. DIKTAT (AUDIO DICTATION) ENGINE
+        // ============================================================
+        var dikCurrent = null;
+        var dikPool = [];
+        var dikDone = 0, dikCorrect = 0, dikAccSum = 0;
+        var dikCheckedThis = false;
+
+        function getDiktatPool() {
+            var cat = document.getElementById("dikCatSelect").value;
+            if (cat === "SAVED") {
+                var ids = readLS("de_saved_sentences_v1", []);
+                var filtered = SENTENCES_DATA.filter(function(s) { return ids.indexOf(s.id) !== -1; });
+                return filtered.length ? filtered : SENTENCES_DATA;
+            }
+            if (cat === "ALL") return SENTENCES_DATA;
+            return SENTENCES_DATA.filter(function(s) { return s.cat === cat; });
+        }
+
+        function nextDiktat(resetPool) {
+            if (resetPool || !dikPool.length) dikPool = shuffleArr(getDiktatPool());
+            dikCurrent = dikPool.pop();
+            dikCheckedThis = false;
+            var inp = document.getElementById("dikInput");
+            inp.value = "";
+            document.getElementById("dikHintText").style.display = "none";
+            document.getElementById("dikHintText").textContent = "English meaning: " + (dikCurrent ? dikCurrent.en : "");
+            document.getElementById("dikHintBtn").textContent = "Show English Hint";
+            var fb = document.getElementById("dikFeedback");
+            fb.classList.remove("shown");
+            fb.innerHTML = "";
+        }
+
+        function playDiktatAudio(r) {
+            if (!dikCurrent) nextDiktat(true);
+            if (dikCurrent) pracSpeak(dikCurrent.de, r);
+        }
+
+        function toggleDiktatHint() {
+            var el = document.getElementById("dikHintText");
+            var showing = el.style.display === "block";
+            el.style.display = showing ? "none" : "block";
+            document.getElementById("dikHintBtn").textContent = showing ? "Show English Hint" : "Hide English Hint";
+        }
+
+        function insertGermanChar(ch) {
+            var inp = document.getElementById("dikInput");
+            var start = inp.selectionStart || inp.value.length;
+            var end = inp.selectionEnd || inp.value.length;
+            inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+            inp.focus();
+            inp.selectionStart = inp.selectionEnd = start + ch.length;
+        }
+
+        function cleanWordForCmp(w) {
+            return w.replace(/[.,!?;:„“"()]/g, "");
+        }
+
+        function checkDiktat() {
+            if (!dikCurrent) return;
+            var userRaw = (document.getElementById("dikInput").value || "").trim();
+            var targetWords = dikCurrent.de.trim().split(/\s+/);
+            var userWords = userRaw ? userRaw.split(/\s+/) : [];
+
+            var matched = 0, capWarnings = 0;
+            var diffHtml = [];
+
+            for (var i = 0; i < targetWords.length; i++) {
+                var tw = cleanWordForCmp(targetWords[i]);
+                var uw = cleanWordForCmp(userWords[i] || "");
+                if (uw === tw) {
+                    matched++;
+                    diffHtml.push('<span class="de-diff-ok">' + escHtml(targetWords[i]) + '</span>');
+                } else if (uw.toLowerCase() === tw.toLowerCase()) {
+                    matched += 0.85;
+                    capWarnings++;
+                    diffHtml.push('<span class="de-diff-cap" title="Capitalization check">' + escHtml(targetWords[i]) + '</span>');
+                } else {
+                    diffHtml.push('<span class="de-diff-err">' + escHtml(targetWords[i]) + '</span>');
+                }
+            }
+
+            var acc = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+            var perfect = (acc === 100 && userWords.length === targetWords.length);
+
+            if (!dikCheckedThis) {
+                dikCheckedThis = true;
+                dikDone++;
+                if (acc >= 90) dikCorrect++;
+                dikAccSum += acc;
+                document.getElementById("dikScoreStat").textContent = "Score: " + dikCorrect + " / " + dikDone;
+                document.getElementById("dikAccStat").textContent = "Avg Accuracy: " + Math.round(dikAccSum / dikDone) + "%";
+            }
+
+            var statusLine = perfect
+                ? '<strong style="color:#1f5c2a;">&#10003; Perfect! (100%)</strong>'
+                : (acc >= 85
+                    ? '<strong style="color:#a6691b;">Almost perfect (' + acc + '%)' + (capWarnings ? ' &mdash; watch German noun capitalization!' : '') + '</strong>'
+                    : '<strong style="color:#a31628;">Accuracy: ' + acc + '% &mdash; review highlighted words below:</strong>');
+
+            var fb = document.getElementById("dikFeedback");
+            fb.innerHTML =
+                '<div style="margin-bottom:6px;">' + statusLine + '</div>' +
+                '<div style="font-family:Georgia,serif;font-size:17px;margin-bottom:5px;">' + diffHtml.join(" ") + '</div>' +
+                '<div style="font-size:13px;color:#5c492c;"><strong>English:</strong> ' + escHtml(dikCurrent.en) + '</div>';
+            fb.classList.add("shown");
+        }
+
+        function revealDiktat() {
+            if (!dikCurrent) return;
+            var fb = document.getElementById("dikFeedback");
+            fb.innerHTML =
+                '<div style="font-family:Georgia,serif;font-size:17px;color:#3c0811;font-weight:700;">' + escHtml(dikCurrent.de) + '</div>' +
+                '<div style="font-size:13px;color:#5c492c;margin-top:4px;"><strong>English:</strong> ' + escHtml(dikCurrent.en) + '</div>';
+            fb.classList.add("shown");
+            pracSpeak(dikCurrent.de);
+        }
+
+        document.getElementById("dikInput").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") { e.preventDefault(); checkDiktat(); }
+        });
+
+        // ============================================================
+        // 3. SATZBAU DRILL ENGINE
+        // ============================================================
+        var satzCurrent = null;
+        var satzTokens = [];
+        var satzShuffled = [];
+        var satzPlaced = [];
+        var satzStreak = 0, satzSolved = 0, satzScoredThis = false;
+
+        function nextSatzbau() {
+            var cat = document.getElementById("satzCatSelect").value;
+            var pool = (cat === "ALL") ? SENTENCES_DATA : SENTENCES_DATA.filter(function(s) { return s.cat === cat; });
+            // Prefer sentences with 4..10 words for great Satzbau practice
+            var good = pool.filter(function(s) {
+                var wc = s.de.trim().split(/\s+/).length;
+                return wc >= 4 && wc <= 10;
+            });
+            var usePool = good.length ? good : pool;
+            satzCurrent = usePool[Math.floor(Math.random() * usePool.length)];
+            satzScoredThis = false;
+
+            var rawWords = satzCurrent.de.trim().split(/\s+/).map(function(w) { return w.replace(/[.!?]+$/, ""); });
+            satzTokens = rawWords;
+            satzShuffled = shuffleArr(rawWords.map(function(w, i) { return { id: i, text: w }; }));
+            // Ensure it is actually scrambled when length > 1
+            if (satzShuffled.length > 1 && satzShuffled.every(function(t, idx) { return t.text === satzTokens[idx]; })) {
+                satzShuffled.reverse();
+            }
+            satzPlaced = [];
+
+            document.getElementById("satzEnPrompt").textContent = satzCurrent.en;
+            var fb = document.getElementById("satzFeedback");
+            fb.classList.remove("shown");
+            fb.innerHTML = "";
+            renderSatzbau();
+        }
+
+        function renderSatzbau() {
+            var zone = document.getElementById("satzDropZone");
+            var bank = document.getElementById("satzWordBank");
+            zone.innerHTML = "";
+            bank.innerHTML = "";
+
+            if (!satzPlaced.length) {
+                var ph = document.createElement("span");
+                ph.style.cssText = "color:#8f774d;font-family:system-ui,sans-serif;font-size:13.5px;font-style:italic;";
+                ph.textContent = "Click German word tiles below in the correct order...";
+                zone.appendChild(ph);
+            } else {
+                satzPlaced.forEach(function(tileId, pos) {
+                    var tok = satzShuffled.find(function(t) { return t.id === tileId; });
+                    if (!tok) return;
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "de-word-tile placed";
+                    b.textContent = tok.text;
+                    b.onclick = function() {
+                        satzPlaced.splice(pos, 1);
+                        renderSatzbau();
+                    };
+                    zone.appendChild(b);
+                });
+            }
+
+            satzShuffled.forEach(function(tok) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "de-word-tile" + (satzPlaced.indexOf(tok.id) !== -1 ? " used" : "");
+                b.textContent = tok.text;
+                b.onclick = function() {
+                    if (satzPlaced.indexOf(tok.id) === -1) {
+                        satzPlaced.push(tok.id);
+                        renderSatzbau();
+                    }
+                };
+                bank.appendChild(b);
+            });
+        }
+
+        function clearSatzbau() {
+            satzPlaced = [];
+            renderSatzbau();
+        }
+        function speakSatzbauHint() {
+            if (satzCurrent) pracSpeak(satzCurrent.de);
+        }
+        function checkSatzbau() {
+            if (!satzCurrent) return;
+            var built = satzPlaced.map(function(id) {
+                var t = satzShuffled.find(function(x) { return x.id === id; });
+                return t ? t.text : "";
+            }).join(" ");
+            var target = satzTokens.join(" ");
+            var ok = (built === target);
+            var fb = document.getElementById("satzFeedback");
+
+            if (ok) {
+                if (!satzScoredThis) {
+                    satzScoredThis = true;
+                    satzStreak++;
+                    satzSolved++;
+                }
+                fb.innerHTML = '<strong style="color:#1f5c2a;">&#10003; Richtig!</strong> <span style="font-family:Georgia,serif;font-size:16.5px;margin-left:6px;">' + escHtml(satzCurrent.de) + '</span>';
+                pracSpeak(satzCurrent.de);
+            } else {
+                satzStreak = 0;
+                fb.innerHTML = '<strong style="color:#a31628;">Not quite yet.</strong> Remember: the conjugated verb goes in <strong>Position 2</strong> in statements (or Position 1 in Yes/No questions). Try adjusting the tiles!';
+            }
+            document.getElementById("satzStreakStat").textContent = "Streak: " + satzStreak;
+            document.getElementById("satzSolvedStat").textContent = "Solved: " + satzSolved;
+            fb.classList.add("shown");
+        }
+        function showSatzbauAnswer() {
+            if (!satzCurrent) return;
+            satzStreak = 0;
+            document.getElementById("satzStreakStat").textContent = "Streak: 0";
+            var fb = document.getElementById("satzFeedback");
+            fb.innerHTML = '<strong>Correct order:</strong> <span style="font-family:Georgia,serif;font-size:17px;color:#3c0811;font-weight:700;">' + escHtml(satzCurrent.de) + '</span>';
+            fb.classList.add("shown");
+            pracSpeak(satzCurrent.de);
+        }
+
+        // ============================================================
+        // 4. QUICK QUIZ (10-QUESTION ROUNDS)
+        // ============================================================
+        var QUIZ_PROS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+        var quizItems = [];
+        var quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+        function makeArticleQuestion(v) {
+            return {
+                tag: "Article Check (der / die / das)",
+                q: "___ " + v.word,
+                sub: "Meaning: " + v.en + " · Category: " + v.cat,
+                options: ["der", "die", "das"],
+                cols3: true,
+                answer: v.art,
+                explain: v.art + " " + v.word + " (Plural: " + v.pl + ") — " + v.ex,
+                audio: v.art + " " + v.word
+            };
+        }
+
+        function makeVerbQuestion(vb) {
+            var pIdx = Math.floor(Math.random() * 6);
+            var pro = QUIZ_PROS[pIdx];
+            var ans = vb.conj[pIdx];
+            var distractors = [];
+            vb.conj.forEach(function(c) {
+                if (c !== ans && distractors.indexOf(c) === -1) distractors.push(c);
+            });
+            var guard = 0;
+            while (distractors.length < 3 && guard < 40) {
+                guard++;
+                var rv = VERBS_DATA[Math.floor(Math.random() * VERBS_DATA.length)];
+                var rc = rv.conj[Math.floor(Math.random() * 6)];
+                if (rc !== ans && distractors.indexOf(rc) === -1) distractors.push(rc);
+            }
+            var opts = shuffleArr([ans].concat(distractors.slice(0, 3)));
+            var cleanInf = vb.inf.replace("|", "");
+            return {
+                tag: "Verb Conjugation (" + vb.type + ")",
+                q: pro + " + (" + vb.inf + ")",
+                sub: "Meaning: " + vb.en,
+                options: opts,
+                cols3: false,
+                answer: ans,
+                explain: pro + " " + ans + " · Perfekt: " + vb.perf + " · Example: " + vb.ex,
+                audio: vb.ex
+            };
+        }
+
+        function makeVocabQuestion(v) {
+            var distractors = [];
+            var pool = shuffleArr(VOCAB_DATA);
+            for (var i = 0; i < pool.length && distractors.length < 3; i++) {
+                if (pool[i].en !== v.en && distractors.indexOf(pool[i].en) === -1) {
+                    distractors.push(pool[i].en);
+                }
+            }
+            var label = (v.art === "adj") ? v.word : (v.art + " " + v.word);
+            var spk = (v.art === "adj") ? v.word.replace(" / ", ", ") : label;
+            return {
+                tag: "A1 Vocabulary (" + v.cat + ")",
+                q: label,
+                sub: "Choose the English meaning",
+                options: shuffleArr([v.en].concat(distractors)),
+                cols3: false,
+                answer: v.en,
+                explain: label + " = " + v.en + " · " + v.ex,
+                audio: spk
+            };
+        }
+
+        function startQuizRound() {
+            var mode = document.getElementById("quizModeSelect").value;
+            var nouns = shuffleArr(VOCAB_DATA.filter(function(v) { return v.art === "der" || v.art === "die" || v.art === "das"; }));
+            var verbs = shuffleArr(VERBS_DATA);
+            var allVoc = shuffleArr(VOCAB_DATA);
+            quizItems = [];
+
+            for (var i = 0; i < 10; i++) {
+                if (mode === "articles" && nouns[i]) quizItems.push(makeArticleQuestion(nouns[i]));
+                else if (mode === "verbs" && verbs[i]) quizItems.push(makeVerbQuestion(verbs[i]));
+                else if (mode === "vocab" && allVoc[i]) quizItems.push(makeVocabQuestion(allVoc[i]));
+                else {
+                    var pick = i % 3;
+                    if (pick === 0 && nouns[i]) quizItems.push(makeArticleQuestion(nouns[i]));
+                    else if (pick === 1 && verbs[i]) quizItems.push(makeVerbQuestion(verbs[i]));
+                    else if (allVoc[i]) quizItems.push(makeVocabQuestion(allVoc[i]));
+                }
+            }
+            quizIdx = 0;
+            quizScore = 0;
+            document.getElementById("quizBody").style.display = "block";
+            document.getElementById("quizSummary").style.display = "none";
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            var item = quizItems[quizIdx];
+            if (!item) return;
+            quizAnswered = false;
+
+            document.getElementById("quizProgStat").textContent = "Question " + (quizIdx + 1) + " / " + quizItems.length;
+            document.getElementById("quizScoreStat").textContent = "Score: " + quizScore;
+            document.getElementById("quizProgFill").style.width = ((quizIdx / quizItems.length) * 100) + "%";
+
+            document.getElementById("quizTypeTag").textContent = item.tag;
+            document.getElementById("quizQuestionText").textContent = item.q;
+            document.getElementById("quizSubText").textContent = item.sub;
+
+            var box = document.getElementById("quizOptionsBox");
+            box.className = "de-quiz-options" + (item.cols3 ? " cols-3" : "");
+            box.innerHTML = "";
+
+            item.options.forEach(function(opt) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "de-quiz-opt";
+                btn.textContent = opt;
+                btn.onclick = function() { answerQuiz(opt, btn); };
+                box.appendChild(btn);
+            });
+
+            var fb = document.getElementById("quizFeedback");
+            fb.classList.remove("shown");
+            fb.innerHTML = "";
+            document.getElementById("quizNextBtn").style.display = "none";
+        }
+
+        function answerQuiz(chosen, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            var item = quizItems[quizIdx];
+            var ok = (chosen === item.answer);
+            if (ok) quizScore++;
+
+            document.querySelectorAll("#quizOptionsBox .de-quiz-opt").forEach(function(b) {
+                b.disabled = true;
+                if (b.textContent === item.answer) b.classList.add("correct");
+                else if (b === btnEl && !ok) b.classList.add("wrong");
+            });
+
+            document.getElementById("quizScoreStat").textContent = "Score: " + quizScore;
+            var fb = document.getElementById("quizFeedback");
+            fb.innerHTML = (ok ? '<strong style="color:#1f5c2a;">&#10003; Correct!</strong> ' : '<strong style="color:#a31628;">&#10007; Answer: ' + escHtml(item.answer) + '</strong> &mdash; ') + escHtml(item.explain);
+            fb.classList.add("shown");
+
+            var nb = document.getElementById("quizNextBtn");
+            nb.textContent = (quizIdx + 1 >= quizItems.length) ? "View Final Score →" : "Next Question →";
+            nb.style.display = "inline-flex";
+            pracSpeak(item.audio);
+        }
+
+        function speakQuizCurrent() {
+            var item = quizItems[quizIdx];
+            if (item) pracSpeak(item.audio);
+        }
+
+        function nextQuizQuestion() {
+            quizIdx++;
+            if (quizIdx >= quizItems.length) {
+                document.getElementById("quizProgFill").style.width = "100%";
+                document.getElementById("quizBody").style.display = "none";
+                document.getElementById("quizSummary").style.display = "block";
+                document.getElementById("quizFinalScore").textContent = "Final Score: " + quizScore + " / " + quizItems.length;
+                var msg = quizScore >= 9 ? "Ausgezeichnet! Near-native A1 precision." : (quizScore >= 7 ? "Sehr gut! Solid mastery, keep the momentum going." : "Gute Übung! Run another round to lock these patterns in.");
+                document.getElementById("quizFinalMsg").textContent = msg;
+            } else {
+                renderQuizQuestion();
+            }
+        }
+
+        // Keyboard shortcuts for Flashcards
+        document.addEventListener("keydown", function(e) {
+            var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+            if (tag === "input" || tag === "textarea" || tag === "select") return;
+            if (activePanelId === "panelFlashcards" && fcCurrent) {
+                if (e.code === "Space") { e.preventDefault(); flipFcCard(); }
+                else if (e.key === "r" || e.key === "R") { speakCurrentFc(); }
+                else if (fcRevealed) {
+                    if (e.key === "1") rateFcCard("again");
+                    else if (e.key === "2") rateFcCard("hard");
+                    else if (e.key === "3") rateFcCard("good");
+                    else if (e.key === "4") rateFcCard("easy");
+                }
+            }
+        });
+
+        // Init all 4 labs
+        loadFcDeck(false);
+        nextDiktat(true);
+        nextSatzbau();
+        startQuizRound();
+    </script>
+
+    <script src="global_search_widget.js"></script>
+
+    <script>window.PRAC_EXTRAS_DATA = {"lueckentext":[{"cat":"Articles \u0026 Cases","q":"Ich trinke jeden Morgen ___ Kaffee.","opts":["einen","ein","einem","eine"],"ans":"einen","exp":"trinken + Akkusativ; Kaffee is masculine (der → einen).","full":"Ich trinke jeden Morgen einen Kaffee."},{"cat":"Articles \u0026 Cases","q":"Ich fahre mit ___ Auto zur Arbeit.","opts":["dem","das","den","der"],"ans":"dem","exp":"\u0022mit\u0022 always takes Dativ; Auto is neuter (das → dem).","full":"Ich fahre mit dem Auto zur Arbeit."},{"cat":"Articles \u0026 Cases","q":"Die Apotheke ist neben ___ Post.","opts":["der","die","dem","den"],"ans":"der","exp":"Location (Wo?) with \u0022neben\u0022 takes Dativ; Post is feminine (die → der).","full":"Die Apotheke ist neben der Post."},{"cat":"Articles \u0026 Cases","q":"Ich suche ___ schwarze Jacke.","opts":["eine","einen","ein","einer"],"ans":"eine","exp":"suchen + Akkusativ; Jacke is feminine (die → eine).","full":"Ich suche eine schwarze Jacke."},{"cat":"Articles \u0026 Cases","q":"Der Laptop liegt auf ___ Schreibtisch.","opts":["dem","den","der","das"],"ans":"dem","exp":"Static location (Wo?) takes Dativ; Schreibtisch is masculine (der → dem).","full":"Der Laptop liegt auf dem Schreibtisch."},{"cat":"Articles \u0026 Cases","q":"Ich habe ___ Bruder und eine Schwester.","opts":["einen","ein","einem","einer"],"ans":"einen","exp":"haben + Akkusativ; Bruder is masculine (der → einen).","full":"Ich habe einen Bruder und eine Schwester."},{"cat":"Articles \u0026 Cases","q":"Kannst du ___ bitte kurz helfen?","opts":["mir","mich","ich","mein"],"ans":"mir","exp":"helfen always takes Dativ (ich → mir).","full":"Kannst du mir bitte kurz helfen?"},{"cat":"Articles \u0026 Cases","q":"Ich rufe ___ heute Abend an.","opts":["dich","dir","du","dein"],"ans":"dich","exp":"anrufen takes Akkusativ (du → dich).","full":"Ich rufe dich heute Abend an."},{"cat":"Prepositions","q":"Der Kurs beginnt ___ neun Uhr.","opts":["um","am","im","bei"],"ans":"um","exp":"Clock times always use \u0022um\u0022 (um neun Uhr).","full":"Der Kurs beginnt um neun Uhr."},{"cat":"Prepositions","q":"___ Montag habe ich einen Termin.","opts":["Am","Im","Um","Zu"],"ans":"Am","exp":"Days of the week always use \u0022am\u0022 (am Montag).","full":"Am Montag habe ich einen Termin."},{"cat":"Prepositions","q":"Ich habe ___ Oktober Geburtstag.","opts":["im","am","um","auf"],"ans":"im","exp":"Months and seasons always use \u0022im\u0022 (im Oktober).","full":"Ich habe im Oktober Geburtstag."},{"cat":"Prepositions","q":"Ich komme ___ Deutschland.","opts":["aus","von","nach","zu"],"ans":"aus","exp":"Country of origin always uses \u0022aus\u0022 + Dativ.","full":"Ich komme aus Deutschland."},{"cat":"Prepositions","q":"Ich gehe jetzt ___ Hause.","opts":["nach","zu","in","bei"],"ans":"nach","exp":"Fixed phrase: \u0022nach Hause\u0022 (going home) vs \u0022zu Hause\u0022 (at home).","full":"Ich gehe jetzt nach Hause."},{"cat":"Prepositions","q":"Am Abend bleibe ich ___ Hause.","opts":["zu","nach","an","auf"],"ans":"zu","exp":"Fixed phrase for staying at home: \u0022zu Hause\u0022.","full":"Am Abend bleibe ich zu Hause."},{"cat":"Prepositions","q":"Ich hätte gern einen Kaffee ___ Zucker.","opts":["ohne","aus","nach","seit"],"ans":"ohne","exp":"\u0022ohne\u0022 means without (+ Akkusativ).","full":"Ich hätte gern einen Kaffee ohne Zucker."},{"cat":"Prepositions","q":"Vielen Dank ___ Ihre Hilfe!","opts":["für","mit","von","bei"],"ans":"für","exp":"\u0022Vielen Dank für ...\u0022 always uses \u0022für\u0022 (+ Akkusativ).","full":"Vielen Dank für Ihre Hilfe!"},{"cat":"Verbs \u0026 Modals","q":"Welche Sprachen ___ du?","opts":["sprichst","sprechst","spricht","sprechen"],"ans":"sprichst","exp":"sprechen changes vowel e → i for du\/er\/sie\/es (du sprichst).","full":"Welche Sprachen sprichst du?"},{"cat":"Verbs \u0026 Modals","q":"Wann ___ der nächste Zug nach Berlin?","opts":["fährt","fahrt","fährst","fahren"],"ans":"fährt","exp":"fahren takes umlaut a → ä for du\/er\/sie\/es (er fährt).","full":"Wann fährt der nächste Zug nach Berlin?"},{"cat":"Verbs \u0026 Modals","q":"Ich ___ um sieben Uhr auf.","opts":["stehe","aufstehe","stehst","steht"],"ans":"stehe","exp":"Separable verb \u0022aufstehen\u0022: stem in Pos 2, prefix \u0022auf\u0022 at the end.","full":"Ich stehe um sieben Uhr auf."},{"cat":"Verbs \u0026 Modals","q":"Ich muss heute mein Zimmer ___.","opts":["aufräumen","räume auf","aufgeräumt","räumen"],"ans":"aufräumen","exp":"With modal verb \u0022muss\u0022, the second verb stays infinitive at the end.","full":"Ich muss heute mein Zimmer aufräumen."},{"cat":"Verbs \u0026 Modals","q":"Er ___ gestern nach München gefahren.","opts":["ist","hat","war","wird"],"ans":"ist","exp":"Movement verb \u0022fahren\u0022 forms Perfekt with auxiliary \u0022sein\u0022 (ist gefahren).","full":"Er ist gestern nach München gefahren."},{"cat":"Verbs \u0026 Modals","q":"Wir ___ gestern im Restaurant gegessen.","opts":["haben","sind","werden","waren"],"ans":"haben","exp":"\u0022essen\u0022 forms Perfekt with auxiliary \u0022haben\u0022 (haben gegessen).","full":"Wir haben gestern im Restaurant gegessen."},{"cat":"Verbs \u0026 Modals","q":"___ ich hier sitzen?","opts":["Darf","Dürfe","Muss","Bin"],"ans":"Darf","exp":"Asking permission uses \u0022dürfen\u0022 (ich darf).","full":"Darf ich hier sitzen?"},{"cat":"Verbs \u0026 Modals","q":"Wie ___ du?","opts":["heißt","heiße","heißen","heißst"],"ans":"heißt","exp":"Because stem ends in ß, du-form adds only -t (du heißt).","full":"Wie heißt du?"},{"cat":"Negation \u0026 Everyday","q":"Ich habe leider ___ Zeit.","opts":["keine","nicht","kein","keinen"],"ans":"keine","exp":"Negating a noun uses \u0022kein\u0022; Zeit is feminine (die → keine).","full":"Ich habe leider keine Zeit."},{"cat":"Negation \u0026 Everyday","q":"Ich esse ___ Schweinefleisch.","opts":["kein","nicht","keine","keinen"],"ans":"kein","exp":"Schweinefleisch is neuter (das → kein).","full":"Ich esse kein Schweinefleisch."},{"cat":"Negation \u0026 Everyday","q":"Ich verstehe das leider ___.","opts":["nicht","kein","keine","nichts"],"ans":"nicht","exp":"Negating a verb or whole sentence uses \u0022nicht\u0022.","full":"Ich verstehe das leider nicht."},{"cat":"Negation \u0026 Everyday","q":"Die Miete ist ___ zu hoch.","opts":["nicht","keine","kein","nichts"],"ans":"nicht","exp":"Negating an adjective (\u0022zu hoch\u0022) uses \u0022nicht\u0022.","full":"Die Miete ist nicht zu hoch."},{"cat":"Negation \u0026 Everyday","q":"Nein, ich habe ___ Haustier.","opts":["kein","nicht","keine","keinen"],"ans":"kein","exp":"Haustier is neuter (das → kein).","full":"Nein, ich habe kein Haustier."},{"cat":"Negation \u0026 Everyday","q":"Heute ___ ich im Büro.","opts":["arbeite","ich arbeite","arbeiten","gearbeitet"],"ans":"arbeite","exp":"Inversion: when \u0022Heute\u0022 is Pos 1, the verb MUST be in Pos 2!","full":"Heute arbeite ich im Büro."},{"cat":"Negation \u0026 Everyday","q":"Es ist ___ neun (8:30).","opts":["halb","viertel","nach","vor"],"ans":"halb","exp":"In German, 8:30 is \u0022halb neun\u0022 (halfway to nine).","full":"Es ist halb neun."},{"cat":"Negation \u0026 Everyday","q":"___ kostet die Jacke?","opts":["Wie viel","Wer","Woher","Wann"],"ans":"Wie viel","exp":"Asking price uses \u0022Wie viel kostet ...?\u0022","full":"Wie viel kostet die Jacke?"}]};</script>
+    <script src="practice_extras.js"></script>
+
+    <script src="sync_engine.js"></script>
+
+    <script src="practice_power.js"></script>
+
+    <script src="powerups_ux.js?v=4"></script>
+
+    <script>window.GEN2_A2_DATA = {"komposita":[{"art":"der","word":"Handschuh","parts":["die Hand (hand)","der Schuh (shoe)"],"en":"glove","ex":"Im Winter trage ich warme Handschuhe."},{"art":"das","word":"Krankenhaus","parts":["krank (sick)","das Haus (house)"],"en":"hospital","ex":"Das Krankenhaus ist ganz in der Nähe."},{"art":"der","word":"Flughafen","parts":["der Flug (flight)","der Hafen (harbor)"],"en":"airport","ex":"Wir fahren mit dem Taxi zum Flughafen."},{"art":"der","word":"Kühlschrank","parts":["kühl (cool)","der Schrank (cabinet)"],"en":"refrigerator","ex":"Die Milch steht im Kühlschrank."},{"art":"das","word":"Wörterbuch","parts":["die Wörter (words)","das Buch (book)"],"en":"dictionary","ex":"Ein gutes Wörterbuch hilft beim Lernen."},{"art":"der","word":"Schreibtisch","parts":["schreiben (write)","der Tisch (table)"],"en":"desk","ex":"Mein Laptop steht auf dem Schreibtisch."},{"art":"der","word":"Führerschein","parts":["führen (drive\/lead)","der Schein (license)"],"en":"driver\u0027s license","ex":"Hast du deinen Führerschein dabei?"},{"art":"der","word":"Geburtstag","parts":["die Geburt (birth)","der Tag (day)"],"en":"birthday","ex":"Herzlichen Glückwunsch zum Geburtstag!"},{"art":"die","word":"Hausaufgabe","parts":["das Haus (house)","die Aufgabe (task)"],"en":"homework","ex":"Ich mache heute Abend meine Hausaufgaben."},{"art":"die","word":"Nachtschicht","parts":["die Nacht (night)","die Schicht (shift)"],"en":"night shift","ex":"Die Nachtschicht beginnt um zwölf Uhr."},{"art":"der","word":"Kundenservice","parts":["der Kunde (customer)","der Service (service)"],"en":"customer service","ex":"Er arbeitet im englischen Kundenservice."},{"art":"das","word":"Wochenende","parts":["die Woche (week)","das Ende (end)"],"en":"weekend","ex":"Am Wochenende schlafe ich länger."},{"art":"der","word":"Regenschirm","parts":["der Regen (rain)","der Schirm (screen\/shield)"],"en":"umbrella","ex":"Nimm bitte einen Regenschirm mit!"},{"art":"die","word":"Speisekarte","parts":["die Speise (dish)","die Karte (card)"],"en":"menu","ex":"Könnten Sie uns bitte die Speisekarte bringen?"},{"art":"der","word":"Parkplatz","parts":["parken (park)","der Platz (space\/spot)"],"en":"parking spot","ex":"Vor dem Haus gibt es einen freien Parkplatz."},{"art":"das","word":"Wohnzimmer","parts":["wohnen (live)","das Zimmer (room)"],"en":"living room","ex":"Das Wohnzimmer ist hell und gemütlich."},{"art":"die","word":"Zahnbürste","parts":["der Zahn (tooth)","die Bürste (brush)"],"en":"toothbrush","ex":"Ich habe meine Zahnbürste eingepackt."},{"art":"der","word":"Apfelsaft","parts":["der Apfel (apple)","der Saft (juice)"],"en":"apple juice","ex":"Ich hätte gern ein Glas Apfelsaft."}],"prefix_trees":{"stehen":{"root":"stehen (to stand)","items":[{"verb":"auf|stehen","kind":"Separable","en":"to get up","perf":"ist aufgestanden","ex":"Ich stehe morgens um sieben Uhr auf."},{"verb":"verstehen","kind":"Inseparable","en":"to understand","perf":"hat verstanden","ex":"Jetzt verstehe ich diese Regel perfekt!"},{"verb":"bestehen","kind":"Inseparable","en":"to pass (an exam)","perf":"hat bestanden","ex":"Ich möchte die Prüfung mit guter Note bestehen."},{"verb":"entstehen","kind":"Inseparable","en":"to arise \/ be created","perf":"ist entstanden","ex":"Aus kleinen Schritten entsteht großer Erfolg."},{"verb":"an|stehen","kind":"Separable","en":"to stand in line \/ be upcoming","perf":"hat angestanden","ex":"Am Schalter stehen heute viele Leute an."}]},"kommen":{"root":"kommen (to come)","items":[{"verb":"an|kommen","kind":"Separable","en":"to arrive","perf":"ist angekommen","ex":"Der Zug kommt pünktlich in München an."},{"verb":"bekommen","kind":"Inseparable","en":"to get \/ receive (NOT become!)","perf":"hat bekommen","ex":"Ich bekomme eine wichtige E-Mail."},{"verb":"mit|kommen","kind":"Separable","en":"to come along","perf":"ist mitgekommen","ex":"Kommst du heute Abend ins Kino mit?"},{"verb":"zurück|kommen","kind":"Separable","en":"to come back","perf":"ist zurückgekommen","ex":"Wann kommst du aus dem Urlaub zurück?"},{"verb":"vorbei|kommen","kind":"Separable","en":"to drop by \/ stop by","perf":"ist vorbeigekommen","ex":"Komm am Samstag gern kurz vorbei!"}]},"nehmen":{"root":"nehmen (to take)","items":[{"verb":"mit|nehmen","kind":"Separable","en":"to take along \/ takeaway","perf":"hat mitgenommen","ex":"Ich nehme den Kaffee zum Mitnehmen."},{"verb":"teil|nehmen","kind":"Separable","en":"to participate (an + Dat)","perf":"hat teilgenommen","ex":"Ich nehme am Deutschkurs teil."},{"verb":"ab|nehmen","kind":"Separable","en":"to lose weight \/ pick up phone","perf":"hat abgenommen","ex":"Durch Sport habe ich schon abgenommen."},{"verb":"zu|nehmen","kind":"Separable","en":"to gain weight \/ increase","perf":"hat zugenommen","ex":"Im Winter nimmt der Verkehr morgens zu."},{"verb":"an|nehmen","kind":"Separable","en":"to accept \/ assume","perf":"hat angenommen","ex":"Er nimmt das gute Angebot gern an."}]},"machen":{"root":"machen (to do \/ make)","items":[{"verb":"auf|machen","kind":"Separable","en":"to open (everyday)","perf":"hat aufgemacht","ex":"Mach bitte kurz das Fenster auf."},{"verb":"zu|machen","kind":"Separable","en":"to close (everyday)","perf":"hat zugemacht","ex":"Es ist kalt, mach bitte die Tür zu."},{"verb":"an|machen","kind":"Separable","en":"to turn on (light\/TV)","perf":"hat angemacht","ex":"Kannst du bitte das Licht anmachen?"},{"verb":"aus|machen","kind":"Separable","en":"to turn off \/ arrange","perf":"hat ausgemacht","ex":"Vergiss nicht, den Fernseher auszumachen."},{"verb":"mit|machen","kind":"Separable","en":"to join in","perf":"hat mitgemacht","ex":"Alle Studenten machen aktiv mit."}]},"fahren":{"root":"fahren (to drive \/ travel)","items":[{"verb":"ab|fahren","kind":"Separable","en":"to depart (train\/bus)","perf":"ist abgefahren","ex":"Der ICE fährt um neun Uhr ab."},{"verb":"los|fahren","kind":"Separable","en":"to set off \/ drive off","perf":"ist losgefahren","ex":"Wir fahren morgen ganz früh los."},{"verb":"mit|fahren","kind":"Separable","en":"to ride along","perf":"ist mitgefahren","ex":"Wenn du willst, kannst du bei mir mitfahren."},{"verb":"erfahren","kind":"Inseparable","en":"to find out \/ learn news","perf":"hat erfahren","ex":"Ich habe es gerade erst erfahren."},{"verb":"zurück|fahren","kind":"Separable","en":"to drive\/travel back","perf":"ist zurückgefahren","ex":"Am Sonntag fahren wir wieder zurück."}]},"gehen":{"root":"gehen (to go \/ walk)","items":[{"verb":"aus|gehen","kind":"Separable","en":"to go out (evening)","perf":"ist ausgegangen","ex":"Am Freitag gehen wir zusammen aus."},{"verb":"weiter|gehen","kind":"Separable","en":"to continue \/ go on","perf":"ist weitergegangen","ex":"Nach der Pause geht der Kurs weiter."},{"verb":"los|gehen","kind":"Separable","en":"to start \/ head out","perf":"ist losgegangen","ex":"Der Film geht gleich los!"},{"verb":"vergehen","kind":"Inseparable","en":"to pass (time)","perf":"ist vergangen","ex":"Die Zeit vergeht beim Lernen sehr schnell."},{"verb":"um|gehen","kind":"Separable","en":"to handle \/ deal with (mit)","perf":"ist umgegangen","ex":"Er kann gut mit Stress umgehen."}]}},"wo_wohin_preps":[{"prep":"in","en":"in \/ into","akk":"in den \/ ins","dat":"in dem (im)"},{"prep":"an","en":"at \/ onto (vertical)","akk":"an den \/ ans","dat":"an dem (am)"},{"prep":"auf","en":"on \/ onto (horizontal)","akk":"auf den \/ auf das","dat":"auf dem \/ auf der"},{"prep":"über","en":"over \/ above","akk":"über den \/ das","dat":"über dem \/ der"},{"prep":"unter","en":"under","akk":"unter den \/ das","dat":"unter dem \/ der"},{"prep":"vor","en":"in front of","akk":"vor den \/ das","dat":"vor dem \/ der"},{"prep":"hinter","en":"behind","akk":"hinter den \/ das","dat":"hinter dem \/ der"},{"prep":"neben","en":"next to","akk":"neben den \/ das","dat":"neben dem \/ der"},{"prep":"zwischen","en":"between","akk":"zwischen den \/ das","dat":"zwischen dem \/ der"}],"wo_wohin_quiz":[{"q":"Ich stelle die Lampe auf ___ Tisch. (Wohin?)","opts":["den","dem","der","das"],"ans":"den","exp":"stellen = movement (Wohin?) → Akkusativ; der Tisch → den Tisch.","full":"Ich stelle die Lampe auf den Tisch."},{"q":"Die Lampe steht auf ___ Tisch. (Wo?)","opts":["dem","den","der","das"],"ans":"dem","exp":"stehen = static position (Wo?) → Dativ; der Tisch → dem Tisch.","full":"Die Lampe steht auf dem Tisch."},{"q":"Er legt das Buch in ___ Tasche. (Wohin?)","opts":["die","der","dem","den"],"ans":"die","exp":"legen = movement (Wohin?) → Akkusativ; die Tasche stays die.","full":"Er legt das Buch in die Tasche."},{"q":"Das Buch liegt in ___ Tasche. (Wo?)","opts":["der","die","dem","den"],"ans":"der","exp":"liegen = static location (Wo?) → Dativ; die Tasche → der Tasche.","full":"Das Buch liegt in der Tasche."},{"q":"Wir gehen heute Abend ___ Kino. (Wohin?)","opts":["ins","im","in den","in der"],"ans":"ins","exp":"gehen = movement (Wohin?) → in + das Kino = ins Kino.","full":"Wir gehen heute Abend ins Kino."},{"q":"Wir sitzen gerade ___ Kino. (Wo?)","opts":["im","ins","in den","in das"],"ans":"im","exp":"sitzen = static location (Wo?) → in + dem Kino = im Kino.","full":"Wir sitzen gerade im Kino."},{"q":"Ich hänge die Jacke an ___ Wand. (Wohin?)","opts":["die","der","dem","den"],"ans":"die","exp":"Active hanging (Wohin?) → Akkusativ; die Wand stays die.","full":"Ich hänge die Jacke an die Wand."},{"q":"Die Jacke hängt an ___ Wand. (Wo?)","opts":["der","die","dem","den"],"ans":"der","exp":"Static hanging (Wo?) → Dativ; die Wand → der Wand.","full":"Die Jacke hängt an der Wand."},{"q":"Ich setze mich neben ___ Fenster. (Wohin?)","opts":["das","dem","den","der"],"ans":"das","exp":"sich setzen = movement (Wohin?) → Akkusativ; das Fenster stays das.","full":"Ich setze mich neben das Fenster."},{"q":"Ich sitze gern neben ___ Fenster. (Wo?)","opts":["dem","das","den","der"],"ans":"dem","exp":"sitzen = static position (Wo?) → Dativ; das Fenster → dem Fenster.","full":"Ich sitze gern neben dem Fenster."},{"q":"Das Auto parkt vor ___ Haus. (Wo?)","opts":["dem","das","den","der"],"ans":"dem","exp":"parken (static location, Wo?) → Dativ; das Haus → dem Haus.","full":"Das Auto parkt vor dem Haus."},{"q":"Ich stelle meine Schuhe unter ___ Bett. (Wohin?)","opts":["das","dem","den","der"],"ans":"das","exp":"stellen = movement (Wohin?) → Akkusativ; das Bett stays das.","full":"Ich stelle meine Schuhe unter das Bett."}],"verb_preps":[{"verb":"warten","prep":"auf","kase":"Akk","en":"to wait for","ex":"Ich warte auf den Bus."},{"verb":"denken","prep":"an","kase":"Akk","en":"to think of\/about","ex":"Ich denke oft an meine Zukunft."},{"verb":"sich interessieren","prep":"für","kase":"Akk","en":"to be interested in","ex":"Ich interessiere mich für Informatik."},{"verb":"sich freuen (future)","prep":"auf","kase":"Akk","en":"to look forward to","ex":"Ich freue mich auf den Urlaub!"},{"verb":"sich freuen (present\/past)","prep":"über","kase":"Akk","en":"to be happy about","ex":"Ich freue mich über das Geschenk."},{"verb":"sprechen","prep":"mit","kase":"Dat","en":"to speak with","ex":"Ich spreche mit meinem Kollegen."},{"verb":"sprechen","prep":"über","kase":"Akk","en":"to talk about","ex":"Wir sprechen über das Projekt."},{"verb":"träumen","prep":"von","kase":"Dat","en":"to dream of","ex":"Er träumt von einer Reise nach München."},{"verb":"bitten","prep":"um","kase":"Akk","en":"to ask for (a favor)","ex":"Ich bitte dich um Hilfe."},{"verb":"danken","prep":"für","kase":"Akk","en":"to thank for","ex":"Ich danke Ihnen für die schnelle Antwort."},{"verb":"fragen","prep":"nach","kase":"Dat","en":"to ask about\/for","ex":"Der Tourist fragt nach dem Weg."},{"verb":"teilnehmen","prep":"an","kase":"Dat","en":"to participate in","ex":"Ich nehme an dem Online-Kurs teil."},{"verb":"anfangen \/ beginnen","prep":"mit","kase":"Dat","en":"to start with","ex":"Wir fangen heute mit Lektion eins an."},{"verb":"aufhören","prep":"mit","kase":"Dat","en":"to stop doing","ex":"Er hört mit dem Rauchen auf."},{"verb":"helfen","prep":"bei","kase":"Dat","en":"to help with","ex":"Kannst du mir bei der Aufgabe helfen?"},{"verb":"sich erinnern","prep":"an","kase":"Akk","en":"to remember","ex":"Ich erinnere mich gut an diesen Tag."},{"verb":"sich kümmern","prep":"um","kase":"Akk","en":"to take care of","ex":"Ich kümmere mich um das Problem."},{"verb":"sich ärgern","prep":"über","kase":"Akk","en":"to get annoyed about","ex":"Ärgere dich nicht über den Stau!"},{"verb":"sich entschuldigen","prep":"für","kase":"Akk","en":"to apologize for","ex":"Ich entschuldige mich für die Verspätung."},{"verb":"sich entschuldigen","prep":"bei","kase":"Dat","en":"to apologize to (person)","ex":"Er entschuldigt sich bei seinem Chef."},{"verb":"achten","prep":"auf","kase":"Akk","en":"to pay attention to","ex":"Ich achte auf eine gesunde Ernährung."},{"verb":"abhängen","prep":"von","kase":"Dat","en":"to depend on","ex":"Das hängt vom Wetter ab."},{"verb":"einladen","prep":"zu","kase":"Dat","en":"to invite to","ex":"Ich lade dich zum Kaffee ein."},{"verb":"gehören","prep":"zu","kase":"Dat","en":"to belong to","ex":"Das gehört zu meinen Aufgaben."},{"verb":"suchen","prep":"nach","kase":"Dat","en":"to search for","ex":"Ich suche nach einer guten Lösung."},{"verb":"telefonieren","prep":"mit","kase":"Dat","en":"to talk on phone with","ex":"Ich telefoniere gerade mit einem Kunden."},{"verb":"schreiben","prep":"an","kase":"Akk","en":"to write to","ex":"Ich schreibe eine E-Mail an die Universität."},{"verb":"vergleichen","prep":"mit","kase":"Dat","en":"to compare with","ex":"Man kann die Preise gut miteinander vergleichen."}],"collocations":[{"de":"Bescheid geben \/ sagen","en":"to let someone know","ex":"Gib mir bitte kurz Bescheid, wenn du ankommst."},{"de":"Platz nehmen","en":"to take a seat (polite)","ex":"Bitte nehmen Sie Platz!"},{"de":"eine Frage stellen","en":"to ask a question","ex":"Darf ich Ihnen eine kurze Frage stellen?"},{"de":"eine Entscheidung treffen","en":"to make a decision","ex":"Wir müssen heute eine klare Entscheidung treffen."},{"de":"einen Termin vereinbaren","en":"to arrange an appointment","ex":"Ich möchte einen Termin beim Arzt vereinbaren."},{"de":"einen Vorschlag machen","en":"to make a suggestion","ex":"Darf ich einen anderen Vorschlag machen?"},{"de":"Lust haben auf (+ Akk)","en":"to feel like \/ be in the mood for","ex":"Hast du Lust auf einen Spaziergang?"},{"de":"Angst haben vor (+ Dat)","en":"to be afraid of","ex":"Hab keine Angst vor Fehlern beim Sprechen!"},{"de":"in Ordnung sein","en":"to be all right \/ okay","ex":"Alles ist in Ordnung, kein Problem."},{"de":"Recht haben","en":"to be right","ex":"Du hast völlig Recht, Übung ist am wichtigsten."},{"de":"Rücksicht nehmen auf (+ Akk)","en":"to be considerate of","ex":"Bitte nehmen Sie Rücksicht auf die Nachbarn."},{"de":"eine Rolle spielen","en":"to play a role \/ matter","ex":"Der Preis spielt hier eine wichtige Rolle."},{"de":"Zeit verbringen","en":"to spend time","ex":"Am Wochenende verbringe ich Zeit mit meiner Familie."},{"de":"in Frage kommen","en":"to be an option \/ considered","ex":"Für mich kommt nur eine ruhige Wohnung in Frage."}],"a2_sentences":[{"id":1,"tag":"weil","de":"Ich lerne jeden Tag Deutsch, weil ich bald das A2-Niveau erreichen möchte.","en":"I study German every day because I want to reach A2 level soon."},{"id":2,"tag":"dass","de":"Ich bin sicher, dass man mit dreißig Minuten täglich große Fortschritte macht.","en":"I am sure that with thirty minutes daily you make big progress."},{"id":3,"tag":"wenn","de":"Wenn ich nach der Schicht müde bin, höre ich einfach deutsche Sätze an.","en":"When I am tired after the shift, I simply listen to German sentences."},{"id":4,"tag":"obwohl","de":"Obwohl die Grammatik manchmal schwer ist, macht mir Deutsch viel Spaß.","en":"Although grammar is sometimes hard, I really enjoy German."},{"id":5,"tag":"Konjunktiv II","de":"Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?","en":"Could you please tell me where the nearest train station is?"},{"id":6,"tag":"Konjunktiv II","de":"Ich würde gern ein Zimmer mit Balkon für zwei Nächte buchen.","en":"I would like to book a room with a balcony for two nights."},{"id":7,"tag":"Präteritum","de":"Gestern musste ich lange arbeiten, deshalb konnte ich nicht kommen.","en":"Yesterday I had to work long, therefore I could not come."},{"id":8,"tag":"Präteritum","de":"Als ich jung war, wollte ich immer Informatiker werden.","en":"When I was young, I always wanted to become a computer scientist."},{"id":9,"tag":"Reflexiv","de":"Ich interessiere mich sehr für Technologie, Autos und gute Filme.","en":"I am very interested in technology, cars, and good movies."},{"id":10,"tag":"Reflexiv","de":"Ich freue mich schon auf das nächste Wochenende.","en":"I am already looking forward to next weekend."},{"id":11,"tag":"Vergleich","de":"Mit dem Zug ist man oft schneller als mit dem Auto.","en":"By train you are often faster than by car."},{"id":12,"tag":"Vergleich","de":"Mein Deutsch wird jede Woche ein bisschen besser und flüssiger.","en":"My German gets a little better and more fluent every week."},{"id":13,"tag":"Indirekte Frage","de":"Wissen Sie zufällig, wann der Laden heute schließt?","en":"Do you happen to know when the shop closes today?"},{"id":14,"tag":"Indirekte Frage","de":"Kannst du mir sagen, ob du morgen Abend Zeit hast?","en":"Can you tell me whether you have time tomorrow evening?"},{"id":15,"tag":"um...zu","de":"Ich mache regelmäßig Sport, um fit und gesund zu bleiben.","en":"I exercise regularly in order to stay fit and healthy."},{"id":16,"tag":"deshalb","de":"Es regnet heute stark, deshalb nehme ich meinen Regenschirm mit.","en":"It is raining heavily today, therefore I am taking my umbrella."},{"id":17,"tag":"trotzdem","de":"Der Weg war weit, trotzdem sind wir zu Fuß gegangen.","en":"The way was far, nevertheless we went on foot."},{"id":18,"tag":"Verb+Prep","de":"Ich warte seit zehn Minuten auf eine Antwort vom Kundenservice.","en":"I have been waiting ten minutes for a reply from customer service."},{"id":19,"tag":"Verb+Prep","de":"Vielen Dank, dass du mir bei diesem Problem geholfen hast!","en":"Thank you very much for helping me with this problem!"},{"id":20,"tag":"Alltag A2","de":"Meiner Meinung nach ist tägliches Hören die beste Lernmethode.","en":"In my opinion, daily listening is the best learning method."},{"id":21,"tag":"Alltag A2","de":"Es tut mir leid, da muss ein Missverständnis vorliegen.","en":"I am sorry, there must be a misunderstanding."},{"id":22,"tag":"Alltag A2","de":"Falls Sie noch Fragen haben, stehe ich Ihnen jederzeit gern zur Verfügung.","en":"In case you still have questions, I am gladly at your disposal anytime."},{"id":23,"tag":"Relativsatz","de":"Das ist das Buch, das ich gestern gekauft habe.","en":"That is the book that I bought yesterday."},{"id":24,"tag":"Relativsatz","de":"Der Kollege, mit dem ich arbeite, ist sehr hilfsbereit.","en":"The colleague with whom I work is very helpful."},{"id":25,"tag":"Passiv A2","de":"Das Formular muss vor dem Termin ausgefüllt werden.","en":"The form must be filled out before the appointment."},{"id":26,"tag":"Wo\/Wohin","de":"Ich lege meinen Schlüssel immer neben das Handy auf den Schreibtisch.","en":"I always put my key next to the phone on the desk."},{"id":27,"tag":"Wo\/Wohin","de":"Der Schlüssel liegt genau dort neben dem Handy auf dem Schreibtisch.","en":"The key is lying right there next to the phone on the desk."},{"id":28,"tag":"Beruf","de":"Ich habe das Ticket im System geprüft und an das Technikteam weitergeleitet.","en":"I checked the ticket in the system and forwarded it to the technical team."},{"id":29,"tag":"Beruf","de":"Könnten Sie mir bitte Ihre Kundennummer oder Referenznummer nennen?","en":"Could you please give me your customer number or reference number?"},{"id":30,"tag":"Ziel","de":"Schritt für Schritt werde ich sicher und selbstbewusst Deutsch sprechen.","en":"Step by step I will speak German accurately and confidently."}],"a2_emails":[{"id":"a2_complaint","title":"5. [A2] Beschwerde wegen Verspätung (Complaint)","tone":"Formal A2 (Sie)","task":"Sie haben online einen Schreibtisch bestellt, aber die Lieferung ist eine Woche zu spät und beschädigt. Schreiben Sie an den Kundenservice:","points":["Nennen Sie Ihre Bestellnummer und das Problem.","Erklären Sie, warum Sie unzufrieden sind.","Fordern Sie einen Umtausch oder eine Rückerstattung innerhalb von 5 Tagen."],"phrases":["Sehr geehrte Damen und Herren,","hiermit möchte ich mich über meine Bestellung (Nr. 4821) beschweren.","Leider kam das Paket eine Woche zu spät und der Tisch ist beschädigt.","Aus diesem Grund bitte ich Sie um einen kostenlosen Umtausch oder eine vollständige Rückerstattung.","Ich erwarte Ihre Rückmeldung bis spätestens Freitag.","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Damen und Herren,\nhiermit möchte ich mich über meine Bestellung Nr. 4821 beschweren. Obwohl ich pünktlich bezahlt habe, kam die Lieferung eine Woche zu spät an und der Schreibtisch war leider beschädigt. Deshalb bitte ich Sie um einen schnellen Umtausch oder eine Rückerstattung innerhalb von fünf Tagen.\nIch freue mich auf eine rasche Lösung.\nMit freundlichen Grüßen,\nFaisal Rakan"},{"id":"a2_apartment","title":"6. [A2] Wohnungsanfrage (Apartment Inquiry)","tone":"Formal A2 (Sie)","task":"Sie haben eine Anzeige für eine 2-Zimmer-Wohnung gesehen und möchten einen Besichtigungstermin vereinbaren:","points":["Stellen Sie sich kurz vor (Beruf, ruhiger Mieter).","Fragen Sie nach den Nebenkosten und ob ein Parkplatz frei ist.","Schlagen Sie zwei mögliche Termine für die Besichtigung vor."],"phrases":["Sehr geehrte Frau Becker,","mit großem Interesse habe ich Ihre Wohnungsanzeige gelesen.","Ich bin 30 Jahre alt, arbeite fest im Kundenservice und suche eine ruhige Wohnung.","Könnten Sie mir bitte mitteilen, wie hoch die Nebenkosten sind und ob ein Parkplatz verfügbar ist?","Hätten Sie am Donnerstag oder Samstag Zeit für eine Besichtigung?","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Frau Becker,\nmit großem Interesse habe ich Ihre Anzeige für die 2-Zimmer-Wohnung gelesen. Ich arbeite fest im Kundenservice, studiere Informatik und bin ein ruhiger, zuverlässiger Mieter. Könnten Sie mir bitte sagen, wie hoch die Nebenkosten sind und ob ein Parkplatz inklusive ist? Gern würde ich die Wohnung am Donnerstag oder Samstag besichtigen.\nVielen Dank im Voraus!\nMit freundlichen Grüßen,\nFaisal Rakan"},{"id":"a2_sick_work","title":"7. [A2] Krankmeldung beim Arbeitgeber (Sick Leave)","tone":"Formal A2 (Sie)","task":"Sie haben hohes Fieber und können heute Nacht nicht zur Schicht kommen. Informieren Sie Ihren Teamleiter:","points":["Entschuldigen Sie sich für die kurzfristige Absage.","Teilen Sie mit, dass Sie heute zum Arzt gehen und die Krankschreibung senden.","Sagen Sie, wann Sie voraussichtlich wieder arbeiten können."],"phrases":["Sehr geehrter Herr Hartmann,","leider muss ich mich heute krankmelden, weil ich starkes Fieber habe.","Ich gehe heute Vormittag zum Arzt und sende Ihnen sofort die Arbeitsunfähigkeitsbescheinigung.","Voraussichtlich bin ich ab Donnerstag wieder einsatzbereit.","Entschuldigen Sie bitte die Umstände.","Mit freundlichen Grüßen,"],"model":"Sehr geehrter Herr Hartmann,\nleider muss ich mich für die heutige Schicht krankmelden, weil ich seit gestern Abend starkes Fieber habe. Ich habe bereits einen Termin beim Arzt und schicke Ihnen die Krankschreibung direkt im Anschluss per E-Mail. Voraussichtlich kann ich ab Donnerstag wieder arbeiten.\nVielen Dank für Ihr Verständnis!\nMit freundlichen Grüßen,\nFaisal Rakan"}],"sample_lyrics":{"song":"Eins, hier kommt die Sonne!\nZwei, hier kommt die Sonne!\nSie ist der hellste Stern von allen,\nund wird nie vom Himmel fallen.\nDie Welt zählt laut bis zehn,\nund alle können das Licht jetzt sehen.","srt":"1\n00:00:01,200 --\u003E 00:00:04,100\nEntschuldigung, wissen Sie, wann der nächste Zug nach Berlin fährt?\n\n2\n00:00:04,500 --\u003E 00:00:07,800\nMoment, ich schaue kurz auf die Anzeige.\n\n3\n00:00:08,100 --\u003E 00:00:11,900\nDer Zug hat heute leider zehn Minuten Verspätung, aber er fährt direkt von Gleis vier ab.\n\n4\n00:00:12,400 --\u003E 00:00:15,000\nVielen Dank für Ihre schnelle Hilfe!"},"diary_prompts":["Was hast du heute gegessen, getrunken und gemacht?","Beschreibe kurz deine Arbeit oder dein Studium (3–5 Sätze).","Was möchtest du am nächsten Wochenende unternehmen?","Welchen Film oder welche Serie hast du zuletzt gesehen? Wie war es?","Beschreibe dein Zimmer oder deine Wohnung auf Deutsch.","Was ist dir beim Deutschlernen diese Woche leicht gefallen — und was war schwer?","Erzähle über deine Pläne für die nächsten sechs Monate (benutze „weil“!).","Wohin möchtest du gern einmal reisen und warum?","Wie sieht dein perfekter freier Tag aus?","Schreibe 4 Sätze im Perfekt über gestern (z. B. Ich habe ... \/ Ich bin ...)."]};</script>
+    <script src="practice_gen2.js?v=1"></script>
+
+    <script>window.GEN3_DATA = {"minimal_pairs":[{"a":"schon","a_en":"already","b":"schön","b_en":"beautiful","tip":"o (back rounded) vs ö (front rounded lips)"},{"a":"Staat","a_en":"state \/ country","b":"Stadt","b_en":"city","tip":"aa = long open ah vs a+dt = short crisp a"},{"a":"bieten","a_en":"to offer","b":"bitten","b_en":"to ask \/ request","tip":"ie = long ee vs i+tt = short crisp i"},{"a":"Mutter","a_en":"mother","b":"Mütter","b_en":"mothers","tip":"u vs ü (rounded ee)"},{"a":"liegen","a_en":"to lie \/ be located","b":"lügen","b_en":"to tell a lie","tip":"ie (long ee) vs ü (lips rounded)"},{"a":"Bruder","a_en":"brother","b":"Brüder","b_en":"brothers","tip":"u vs ü plural umlaut"},{"a":"Ofen","a_en":"oven","b":"offen","b_en":"open","tip":"Single f = long o; double ff = short o"},{"a":"zahlen","a_en":"to pay","b":"zählen","b_en":"to count","tip":"a vs ä"},{"a":"fordern","a_en":"to demand","b":"fördern","b_en":"to support \/ promote","tip":"o vs ö"},{"a":"Tier","a_en":"animal","b":"Tür","b_en":"door","tip":"ie vs ü"}],"confusables":[{"q":"Ich ___ diesen Film schon — er ist super!","opts":["kenne","weiß","kann"],"ans":"kenne","exp":"kennen = be familiar with a person\/place\/movie; wissen = know a fact.","full":"Ich kenne diesen Film schon — er ist super!"},{"q":"___ du, wann der Zug abfährt?","opts":["Weißt","Kennst","Kannst"],"ans":"Weißt","exp":"wissen is used for facts and clauses (wann \/ ob \/ dass).","full":"Weißt du, wann der Zug abfährt?"},{"q":"Ich ___ Informatik an der Universität.","opts":["studiere","lerne","kenne"],"ans":"studiere","exp":"studieren = university major; lernen = general learning.","full":"Ich studiere Informatik an der Universität."},{"q":"Ich ___ jeden Tag dreißig Minuten Deutsch.","opts":["lerne","studiere","wohne"],"ans":"lerne","exp":"Learning a language or skill uses lernen.","full":"Ich lerne jeden Tag dreißig Minuten Deutsch."},{"q":"Ich lerne ___ sechs Monaten Deutsch.","opts":["seit","vor","für"],"ans":"seit","exp":"seit = since\/for (still ongoing now); vor = ago (finished).","full":"Ich lerne seit sechs Monaten Deutsch."},{"q":"___ zwei Wochen habe ich ein neues Auto gekauft.","opts":["Vor","Seit","Nach"],"ans":"Vor","exp":"vor = ago (completed point in the past).","full":"Vor zwei Wochen habe ich ein neues Auto gekauft."},{"q":"Der Zug ist schneller ___ der Bus.","opts":["als","wie","so"],"ans":"als","exp":"Comparative difference uses \u0022als\u0022; equality uses \u0022so ... wie\u0022.","full":"Der Zug ist schneller als der Bus."},{"q":"Heute ist es genauso warm ___ gestern.","opts":["wie","als","dann"],"ans":"wie","exp":"Equal comparison (genauso ... wie) always takes \u0022wie\u0022.","full":"Heute ist es genauso warm wie gestern."}],"fluency_prompts":[{"title":"Mein typischer Alltag (My Daily Routine)","words":["aufstehen","Arbeit","Freizeit","weil"],"starter":"Mein Tag beginnt normalerweise um ... Danach ..."},{"title":"Online-Studium vs. Präsenz (Online vs. Campus)","words":["flexibel","Vorteil","Nachteil","Meiner Meinung nach"],"starter":"Einerseits ist Online-Studium sehr flexibel, andererseits ..."},{"title":"Sport und Gesundheit (Fitness \u0026 Health)","words":["gesund","spazieren gehen","Ernährung","weil"],"starter":"Ich achte auf meine Gesundheit, weil ..."},{"title":"Meine Traumreise (My Dream Trip)","words":["fliegen","Hotel","Stadt","möchte"],"starter":"Im Urlaub möchte ich gern nach ..."},{"title":"Ein guter Film oder eine Serie (Movie \/ Series)","words":["spannend","Geschichte","empfehlen","obwohl"],"starter":"Vor Kurzem habe ich eine tolle Serie gesehen ..."},{"title":"Sprachen lernen im Alltag","words":["Übung","Zukunft","Beruf","dass"],"starter":"Ich glaube, dass Fremdsprachen heute sehr wichtig sind ..."}]};</script>
+    <script src="practice_gen3.js?v=3"></script>
+
+    <script src="gen3_ux.js?v=6"></script>
+
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+
+    <script src="practice_alltag.js?v=1"></script>
+
+    <script src="practice_doctor.js?v=1"></script>
+
+    <script src="practice_cognates.js?v=1"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

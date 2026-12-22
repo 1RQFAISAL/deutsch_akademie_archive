@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <style>
+        .word-token { cursor: pointer; border-radius: 3px; padding: 0 2px; }
+        .word-token:hover { background-color: #f3e4bd; }
+        .de-toolbar { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+        .de-focus-mode .de-lesson-content { font-size: 18px !important; line-height: 1.9 !important; }
+        .de-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 999990; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .de-modal-box { width: 420px; max-width: 100%; max-height: 90vh; overflow-y: auto; background: #fffdf7; border: 2px solid #d4aa52; border-radius: 10px; box-shadow: 0 18px 45px rgba(0,0,0,0.52); padding: 18px 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; color: #1f1b18; }
+        .de-modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5cf9b; padding-bottom: 9px; margin-bottom: 12px; }
+        .de-modal-title { font-size: 17px; font-weight: 700; color: #3c0811; }
+        .de-modal-x { background: #f4ece0; color: #3c0811; border: 1px solid #d4aa52; border-radius: 5px; padding: 3px 9px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .de-modal-info { background: #faf4e6; border: 1px solid #ead7aa; border-radius: 7px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.65; }
+        .de-info-line { margin-bottom: 4px; }
+        .de-info-line:last-child { margin-bottom: 0; }
+        .de-example-box { background: #f5ede0; border-left: 3px solid #c99b3c; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
+        .de-pair-wrap { margin-bottom: 10px; }
+        .de-pair-label { font-size: 13px; font-weight: 700; color: #5c3a3f; margin-bottom: 4px; }
+        .de-pair-card { background: #fff; border: 1px solid #e6d3a5; border-radius: 7px; padding: 8px 10px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .de-syn-speak-btn { background: #f4ece0; color: #3c0811; border: 1px solid #d4aa52; border-radius: 5px; padding: 3px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .de-modal-btns { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+        .de-btn-dark { background: #3c0811; color: #fff; border: 1px solid #3c0811; border-radius: 6px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .de-btn-light { background: #f4ece0; color: #3c0811; border: 1px solid #d4aa52; border-radius: 6px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .de-saved-row { background: #fff; border: 1px solid #e6d3a5; border-radius: 7px; padding: 9px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+        .de-mastered { text-decoration: line-through; color: #7a6855; }
+        .de-lesson-audio-bar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    
+        /* === DeutschAkademie Reading & Card Polish === */
+        .de-saved-highlight {
+            background: rgba(180, 134, 38, 0.16);
+            border-bottom: 1.5px solid rgba(150, 106, 20, 0.55);
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+        body.de-focus-mode .de-lesson-content {
+            font-size: 1.08rem;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+        body.de-focus-mode .de-lesson-card,
+        body.de-focus-mode .lesson-card {
+            padding: 24px 28px;
+        }
+        .de-modal-btns .de-btn-saved {
+            background: #2f5d3a !important;
+            color: #fff8e7 !important;
+            border-color: #2f5d3a !important;
+        }
+
+    
+/* === Royal Masthead & Crest Alignment Fix === */
+.royal-masthead {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin: 0 auto !important;
+}
+.royal-masthead .royal-crest {
+    width: 46px !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+.royal-masthead .brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+}
+.royal-masthead .brand-text h1 {
+    margin: 0 !important;
+    line-height: 1.05 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.royal-masthead .royal-subtitle {
+    margin: 4px 0 0 0 !important;
+    color: #e3be68 !important;
+    opacity: 0.92 !important;
+    letter-spacing: 0.14em !important;
+}
+
+    
+/* === Keep Only DeutschAkademie Brand Title in Masthead === */
+.royal-masthead .royal-subtitle {
+    display: none !important;
+}
+
+    
+        /* === Two-Column Lesson Grid (1-Column in Focus Reading & Mobile) === */
+        #lessonsContainer,
+        .lessons-grid,
+        .de-lessons-list {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+            align-items: start !important;
+        }
+        #lessonsContainer > *,
+        .lessons-grid > *,
+        .de-lessons-list > * {
+            margin-bottom: 0 !important;
+            height: 100%;
+        }
+        body.de-focus-mode #lessonsContainer,
+        body.de-focus-mode .lessons-grid,
+        body.de-focus-mode .de-lessons-list {
+            grid-template-columns: 1fr !important;
+        }
+        @media (max-width: 820px) {
+            #lessonsContainer,
+            .lessons-grid,
+            .de-lessons-list {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+    
+        /* === Real PHP Lesson Cards Two-Column Grid === */
+        .de-lessons-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+            align-items: start !important;
+            margin-top: 12px;
+        }
+        body.de-focus-mode .de-lessons-grid {
+            grid-template-columns: 1fr !important;
+        }
+        @media (max-width: 820px) {
+            .de-lessons-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+    
+        /* === Word Modal Optional Image === */
+        #deModalImgWrap {
+            display: none;
+            margin: 10px 0 12px 0;
+            text-align: center;
+        }
+        #deModalImgWrap img {
+            max-width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 170, 82, 0.55);
+            background: #faf4e6;
+            padding: 4px;
+        }
+
+    
+        /* === Hide Unused Nav Links (Lessons & Members) === */
+        nav a[href*="lessons.php"],
+        nav a[href*="members.php"],
+        .nav-bar-wrap a[href*="lessons.php"],
+        .nav-bar-wrap a[href*="members.php"] {
+            display: none !important;
+        }
+
+    
+        /* === Separate Daily Story List & Controls === */
+        .de-story-list-wrap {
+            margin-top: 14px;
+        }
+        .de-story-list-heading {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .de-story-card-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .de-story-card-item {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            border-radius: 4px;
+            padding: 14px 16px;
+        }
+        .de-story-meta-box {
+            background: #f4ebd4;
+            border: 1px solid rgba(201, 154, 62, 0.45);
+            border-radius: 3px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #46351d;
+        }
+        .de-story-audio-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            background: #efe3c6;
+            border-radius: 3px;
+            border: 1px solid rgba(201, 154, 62, 0.5);
+        }
+        .de-story-rate-select {
+            background: #fdf9f0;
+            border: 1px solid #b8892e;
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-size: 12px;
+            color: #3b2a14;
+            cursor: pointer;
+        }
+        .de-story-lines {
+            margin: 0 0 10px 0;
+            padding-left: 18px;
+            font-weight: 500;
+            line-height: 1.85;
+        }
+        .de-story-lines li {
+            margin-bottom: 2px;
+        }
+
+    
+        /* === Clean Toolbar, Story Jump, Stop Button & Audio Icon === */
+        .de-toolbar {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 10px !important;
+        }
+        .de-audio-icon {
+            display: inline-block;
+            margin-right: 4px;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+    
+        /* === Force Hide A2, B1, B2 & Style Story Controls Like Modal Bar === */
+        a[href*="level=A2"], a[href*="level=B1"], a[href*="level=B2"],
+        button[data-level="A2"], button[data-level="B1"], button[data-level="B2"],
+        [data-level="A2"], [data-level="B1"], [data-level="B2"] {
+            display: none !important;
+        }
+        .de-story-control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            background: #f5ecd6;
+            border: 1px solid rgba(186, 142, 52, 0.55);
+            border-radius: 4px;
+        }
+        .de-story-speed-btn {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3b2a14;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            min-width: 54px;
+        }
+        .de-story-spk-btn {
+            background: #3d0d0d;
+            color: #f7e7c1;
+            border: 1px solid #260606;
+            border-radius: 4px;
+            padding: 6px 14px;
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .de-story-stop-btn {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3b2a14;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .de-story-save-btn {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3b2a14;
+            border-radius: 4px;
+            padding: 6px 14px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+    
+        /* === Clean Speaker SVG Icon & Story Word DblClick === */
+        .de-spk-svg {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            fill: currentColor;
+        }
+        .de-story-word {
+            cursor: pointer;
+            border-radius: 2px;
+            padding: 0 1px;
+            transition: background-color 0.15s ease;
+        }
+        .de-story-word:hover {
+            background-color: rgba(201, 154, 62, 0.22);
+        }
+        .de-story-word.de-word-spoken {
+            background-color: rgba(61, 13, 13, 0.18);
+            font-weight: 700;
+        }
+
+    
+        /* === Clean Story Shell & Modal-Matched Audio Bar === */
+        .de-story-shell {
+            position: relative;
+            z-index: 3;
+            background: #faf4e6;
+            border: 1.5px solid #d4aa52;
+            border-radius: 4px;
+            padding: 18px 20px;
+            margin-top: 8px;
+        }
+        .de-story-top-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 170, 82, 0.55);
+            margin-bottom: 12px;
+        }
+        .de-story-meta-box {
+            background: #f5ecd6;
+            border: 1px solid rgba(201, 154, 62, 0.5);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #46351d;
+        }
+        .de-story-modal-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            background: #fdf9f0;
+            border: 1px solid #d4aa52;
+            border-radius: 8px;
+        }
+        .de-story-pill-btn {
+            background: #faf4e6;
+            border: 1.5px solid #c99a3e;
+            color: #3c0811;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            min-width: 56px;
+        }
+        .de-story-pill-btn:hover {
+            background: #f3e6c8;
+        }
+        .de-story-spk-dark {
+            background: #3c0811;
+            color: #f7e7c1;
+            border: 1px solid #26040a;
+            border-radius: 6px;
+            padding: 7px 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .de-story-spk-dark:hover {
+            background: #520d19;
+        }
+        .de-story-card-box {
+            background: #fdf9f0;
+            border: 1px solid rgba(212, 170, 82, 0.6);
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+        .de-story-lines {
+            margin: 0 0 12px 0;
+            padding-left: 20px;
+            line-height: 1.95;
+            font-size: 16px;
+            color: #2c1b0e;
+        }
+        .de-story-en-box {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #5c492c;
+            border-top: 1px dashed rgba(201, 154, 62, 0.55);
+            padding-top: 10px;
+        }
+        .de-story-vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        .de-story-vocab-item {
+            background: #fdf9f0;
+            border: 1px solid rgba(212, 170, 82, 0.6);
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+
+    
+        /* === Clean Lining Numbers & Crisp Story Numbering === */
+        .de-story-shell,
+        .de-story-shell * {
+            font-variant-numeric: lining-nums tabular-nums !important;
+        }
+        .de-story-top-header .level-badge,
+        .de-story-pill-btn {
+            font-family: system-ui, -apple-system, sans-serif !important;
+            font-variant-numeric: lining-nums tabular-nums !important;
+        }
+        .de-story-lines {
+            list-style: none !important;
+            counter-reset: story-line;
+            padding-left: 0 !important;
+            margin: 0 0 14px 0;
+        }
+        .de-story-lines li {
+            counter-increment: story-line;
+            position: relative;
+            padding-left: 34px;
+            margin-bottom: 6px;
+        }
+        .de-story-lines li::before {
+            content: counter(story-line) ".";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 24px;
+            text-align: right;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #7a5c2e;
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+        .de-story-spk-dark {
+            min-width: 52px;
+            height: 34px;
+            padding: 0 14px !important;
+        }
+
+    
+        /* === Force Upright Crisp Numbers Across Archive & Story === */
+        body, .level-badge, .de-btn-light, .de-story-shell, .de-story-shell * {
+            font-variant-numeric: lining-nums tabular-nums !important;
+        }
+        .de-story-top-header .level-badge,
+        .de-story-meta-box strong,
+        .de-story-pill-btn {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+
+    
+    
+
+
+        /* === German Flag Active Navbar Indicator (Top Link Only) === */
+        header nav a {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        header nav a.de-nav-active {
+            color: #fff3d1 !important;
+            text-decoration: none !important;
+            border-bottom: none !important;
+            font-weight: 700 !important;
+        }
+        header nav a.de-nav-active::after {
+            content: "" !important;
+            position: absolute !important;
+            left: -4px !important;
+            right: -4px !important;
+            bottom: -3px !important;
+            height: 4px !important;
+            background: linear-gradient(90deg, #141414 0% 33.33%, #c81d25 33.33% 66.66%, #e6b333 66.66% 100%) !important;
+            border-radius: 1px !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+        }
+
+
+/* ===UNIFIED_LEVEL_LAYOUT_START=== */
+body.de-level-page main,
+        body.de-level-page .container,
+        body.de-level-page .main-container {
+            max-width: 1220px !important;
+            width: 92% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            box-sizing: border-box !important;
+        }
+        body.de-level-page main > section,
+        body.de-level-page .archive-box {
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-left: 34px !important;
+            padding-right: 34px !important;
+        }
+        body.de-level-page /* === Two-Column Lesson Grid (1-Column in Focus Reading & Mobile) === */
+        #lessonsContainer, body.de-level-page .lessons-grid, body.de-level-page .de-lessons-list, body.de-level-page body.de-focus-mode #lessonsContainer, body.de-level-page body.de-focus-mode .lessons-grid, body.de-level-page body.de-focus-mode .de-lessons-list, body.de-level-page #lessonsContainer, body.de-level-page /* === Real PHP Lesson Cards Two-Column Grid === */
+        .de-lessons-grid, body.de-level-page body.de-focus-mode .de-lessons-grid, body.de-level-page .de-lessons-grid, body.de-level-page .cefr-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+            align-items: stretch !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        body.de-level-page /* === Two-Column Lesson Grid (1-Column in Focus Reading & Mobile) === */
+        #lessonsContainer > *, body.de-level-page .lessons-grid > *, body.de-level-page .de-lessons-list > *, body.de-level-page body.de-focus-mode #lessonsContainer > *, body.de-level-page body.de-focus-mode .lessons-grid > *, body.de-level-page body.de-focus-mode .de-lessons-list > *, body.de-level-page #lessonsContainer > *, body.de-level-page /* === Real PHP Lesson Cards Two-Column Grid === */
+        .de-lessons-grid > *, body.de-level-page body.de-focus-mode .de-lessons-grid > *, body.de-level-page .de-lessons-grid > *, body.de-level-page .cefr-grid > * {
+            height: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            background: #faf4e6 !important;
+            border: 1.5px solid #d4aa52 !important;
+            border-radius: 6px !important;
+            padding: 16px 18px !important;
+            box-shadow: 0 2px 6px rgba(60, 8, 17, 0.06) !important;
+        }
+        @media (max-width: 780px) {
+            body.de-level-page main > section,
+            body.de-level-page .archive-box {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            body.de-level-page /* === Two-Column Lesson Grid (1-Column in Focus Reading & Mobile) === */
+        #lessonsContainer, body.de-level-page .lessons-grid, body.de-level-page .de-lessons-list, body.de-level-page body.de-focus-mode #lessonsContainer, body.de-level-page body.de-focus-mode .lessons-grid, body.de-level-page body.de-focus-mode .de-lessons-list, body.de-level-page #lessonsContainer, body.de-level-page /* === Real PHP Lesson Cards Two-Column Grid === */
+        .de-lessons-grid, body.de-level-page body.de-focus-mode .de-lessons-grid, body.de-level-page .de-lessons-grid, body.de-level-page .cefr-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+        }
+/* ===UNIFIED_LEVEL_LAYOUT_END=== */
+
+
+/* === SINGLE_ROW_NAV_FIX_START === */
+header nav {
+    max-width: 1180px !important;
+    width: 94% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+header nav a {
+    position: relative !important;
+    display: inline-block !important;
+    padding: 4px 6px 6px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: 15px !important;
+}
+header nav span {
+    margin: 0 7px !important;
+    flex-shrink: 0 !important;
+}
+@media (max-width: 780px) {
+    header nav {
+        flex-wrap: wrap !important;
+        row-gap: 6px !important;
+    }
+}
+/* === SINGLE_ROW_NAV_FIX_END === */
+
+</style>
+</head>
+<body class="page-lessons de-level-page">
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="../index.html">Home</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="resources.html">Resources</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="sentences.html">Sentences</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="study.html">Study</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="practice.html">Practice</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="exam.html">Exam</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="javascript:void(0)" onclick="openGlobalSearch()" title="Global Search (Cmd+K)">Search</a> <span style="color:rgba(212,170,82,0.55);margin:0 7px;">|</span> <a href="javascript:void(0)" onclick="openMissionModal()" title="Daily Mission & MAMP Backup (Cmd+M)">Daily</a>
+                </nav>
+        </div>
+    </header>
+    <main class="royal-stage">
+        <section>
+            <img src="../images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-br" alt="">
+            <h2>DeutschAkademie &mdash; Level <span id="da-level-heading">A1</span></h2>
+            <img src="../images/flourish.jpg" class="title-flourish" alt="">
+            <div class="de-toolbar" id="da-level-tabs"></div>
+            <div class="de-toolbar" id="da-cat-tabs" style="margin-top:-6px;"></div>
+            <div id="da-lessons-container">
+                <p style="text-align:center;color:#6a5337;padding:24px;">Loading lessons&hellip;</p>
+            </div>
+<script>
+(function() {
+    var allowedLevels = ["A1", "A2", "B1", "B2"];
+    var categories = [
+        ["ALL", "All"],
+        ["Alphabet", "Alphabet & Zahlen"],
+        ["Grammatik", "Grammatik"],
+        ["Lesen", "Lesen"],
+        ["Hören", "Hören"],
+        ["Schreiben", "Schreiben"],
+        ["Sprechen", "Sprechen"],
+        ["Story", "Story"]
+    ];
+    var params = new URLSearchParams(window.location.search);
+    var level = (params.get("level") || "A1").trim().toUpperCase();
+    if (allowedLevels.indexOf(level) === -1) level = "A1";
+    var cat = (params.get("cat") || "ALL").trim();
+    var validCat = categories.some(function(c) { return c[0] === cat; });
+    if (!validCat) cat = "ALL";
+
+    document.title = "DeutschAkademie - " + level;
+    var h = document.getElementById("da-level-heading");
+    if (h) h.textContent = level;
+    var lt = document.getElementById("da-level-title");
+    if (lt) lt.textContent = level;
+
+    // Render level switcher tabs
+    var levelTabs = document.getElementById("da-level-tabs");
+    if (levelTabs) {
+        levelTabs.innerHTML = allowedLevels.map(function(lvl) {
+            var active = (lvl === level) ? 'background-color:#3c0811;color:#fff;' : '';
+            return '<a href="level.html?level=' + encodeURIComponent(lvl) + '&cat=' + encodeURIComponent(cat) + '" class="button" style="' + active + '">' + lvl + '</a>';
+        }).join(" ");
+    }
+
+    // Render category switcher tabs
+    var catTabs = document.getElementById("da-cat-tabs");
+    if (catTabs) {
+        catTabs.innerHTML = categories.map(function(c) {
+            var key = c[0], label = c[1];
+            var active = (cat === key) ? 'background-color:#3c0811;color:#fff;' : '';
+            return '<a href="level.html?level=' + encodeURIComponent(level) + '&cat=' + encodeURIComponent(key) + '" class="button" style="font-size:13px;padding:5px 11px;' + active + '">' + label + '</a>';
+        }).join(" ");
+    }
+
+    // Set category for video modal script
+    window.CURRENT_CAT = cat;
+
+    function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
+            return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+        });
+    }
+    function nl2br(s) {
+        return esc(s).replace(/\n/g, "<br>");
+    }
+
+    var container = document.getElementById("da-lessons-container");
+    if (cat === "Story") {
+        fetch("../data/daily_stories.json").then(function(r){ return r.json(); }).then(function(packs) {
+            if (!Array.isArray(packs) || !packs.length) {
+                container.innerHTML = '<p style="text-align:center;">No stories available.</p>';
+                return;
+            }
+            var now = new Date();
+            var start = new Date(now.getFullYear(), 0, 0);
+            var dayOfYear = Math.floor((now - start) / 86400000);
+            var daySeed = dayOfYear + (now.getFullYear() * 366);
+            var pack = packs[daySeed % packs.length];
+            var fullDe = (pack.story_de || []).join(" ");
+            var html = '<section class="de-story-shell" aria-label="Daily A1 Story">'
+                + '<div class="de-story-top-header">'
+                + '<div class="de-story-kicker">DAILY GERMAN STORY &middot; ' + esc(level) + '</div>'
+                + '<h3 class="de-story-main-title">' + esc(pack.theme) + '</h3>'
+                + '<div class="de-story-book-meta"><span><strong>' + esc(pack.author || "") + '</strong> (' + esc(pack.year || "") + ')</span></div>'
+                + '<p style="margin:6px 0 0;font-size:14px;color:#4a3520;">' + esc(pack.about || "") + '</p>'
+                + (pack.fun_fact ? '<p style="margin:4px 0 0;font-size:13px;font-style:italic;color:#6e4b2a;">' + esc(pack.fun_fact) + '</p>' : '')
+                + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">'
+                + '<button type="button" class="de-btn-dark" id="da-story-listen-btn">🔊 Listen to Story</button>'
+                + '<select id="da-story-pick" style="padding:5px 8px;border:1px solid #d4aa52;border-radius:6px;background:#fffdf7;">'
+                + packs.map(function(p, i){ return '<option value="' + i + '"' + (p === pack ? ' selected' : '') + '>' + esc(p.theme) + '</option>'; }).join("")
+                + '</select></div></div>'
+                + '<div id="da-story-body"></div>'
+                + '</section>';
+            container.innerHTML = html;
+
+            function renderPack(p) {
+                var body = document.getElementById("da-story-body");
+                var linesDe = (p.story_de || []).map(function(ln) {
+                    return '<p style="margin:6px 0;font-size:16px;line-height:1.8;">' + esc(ln) + '</p>';
+                }).join("");
+                var words = (p.words || []).map(function(w) {
+                    return '<div class="de-story-word-card" style="background:#fff;border:1px solid #e6d3a5;border-radius:6px;padding:8px 10px;">'
+                        + '<div style="font-weight:700;color:#3c0811;">' + esc(w.de) + '</div>'
+                        + '<div style="font-size:12px;color:#8c6a3b;">' + esc(w.syl || "") + '</div>'
+                        + '<div style="font-size:13px;color:#2b2118;">' + esc(w.en) + '</div></div>';
+                }).join("");
+                body.innerHTML = '<div style="background:#faf4e6;border:1px solid #d4aa52;border-radius:8px;padding:14px 16px;margin-top:12px;">' + linesDe + '</div>'
+                    + '<div style="background:#f5ede0;border-left:3px solid #c99b3c;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:14px;line-height:1.65;">' + nl2br((p.story_en || []).join("\n")) + '</div>'
+                    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px;">' + words + '</div>';
+                var btn = document.getElementById("da-story-listen-btn");
+                if (btn) btn.onclick = function() {
+                    var txt = (p.story_de || []).join(" ");
+                    if (window.DA_resolveAudioUrl) {
+                        window.DA_resolveAudioUrl(txt, 0.85, "katja").then(function(info) {
+                            if (info && info.ok && info.audio_url) new Audio(info.audio_url).play();
+                            else if (window.DA_speakFallback) window.DA_speakFallback(txt, 0.85);
+                        });
+                    } else if (window.DA_speakFallback) window.DA_speakFallback(txt, 0.85);
+                };
+            }
+            renderPack(pack);
+            var sel = document.getElementById("da-story-pick");
+            if (sel) sel.addEventListener("change", function() {
+                renderPack(packs[parseInt(sel.value, 10) || 0]);
+            });
+        }).catch(function() {
+            container.innerHTML = '<p style="text-align:center;">Could not load daily stories.</p>';
+        });
+    } else {
+        fetch("../data/lessons.json").then(function(r){ return r.json(); }).then(function(baseLessons) {
+            var localAdded = [];
+            try { localAdded = JSON.parse(localStorage.getItem("da_custom_lessons_v1") || "[]"); } catch(e) {}
+            var all = (Array.isArray(baseLessons) ? baseLessons : []).concat(Array.isArray(localAdded) ? localAdded : []);
+            var filtered = all.filter(function(row) {
+                if (String(row.level || "").toUpperCase() !== level) return false;
+                if (cat !== "ALL" && String(row.category || "") !== cat) return false;
+                return true;
+            });
+            if (!filtered.length) {
+                container.innerHTML = '<div style="text-align:center;padding:28px;background:#faf4e6;border:1.5px dashed #d4aa52;border-radius:8px;position:relative;z-index:3;">'
+                    + '<p style="margin:0 0 10px;font-size:16px;color:#3c0811;">No lessons found for <strong>' + esc(level) + '</strong>' + (cat !== "ALL" ? ' &middot; ' + esc(cat) : '') + '.</p>'
+                    + '<a href="add_lesson.html?level=' + encodeURIComponent(level) + '" class="button">+ Add Lesson</a></div>';
+                return;
+            }
+            container.innerHTML = '<div class="de-lessons-grid">' + filtered.map(function(row) {
+                return '<div class="de-lesson-item" style="position:relative;z-index:3;background:#faf4e6;border:1.5px solid #d4aa52;padding:16px 18px;margin-bottom:0;border-radius:3px;">'
+                    + '<h3 style="margin-top:0;">' + esc(row.title)
+                    + ' <span class="level-badge" style="margin-left:8px;">' + esc(row.category || "General") + '</span>'
+                    + ' <span class="level-badge" style="margin-left:4px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:700;font-variant-numeric:lining-nums;">' + (parseInt(row.duration, 10) || 20) + ' min</span>'
+                    + '</h3>'
+                    + (row.content ? '<div class="de-lesson-content" style="white-space:normal;line-height:1.8;font-size:15.5px;color:#2b2118;margin-top:8px;">' + nl2br(row.content) + '</div>' : '')
+                    + (row.personal_notes ? '<div style="margin-top:10px;padding:8px 10px;background:#f5ede0;border-left:3px solid #c99b3c;font-size:13px;color:#4a3520;"><strong>Note:</strong> ' + nl2br(row.personal_notes) + '</div>' : '')
+                    + '</div>';
+            }).join("") + '</div>';
+        }).catch(function() {
+            container.innerHTML = '<p style="text-align:center;">Could not load lessons data.</p>';
+        });
+    }
+})();
+</script>
+
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+
+    <div id="deWordModal" class="de-modal-backdrop" onclick="closeWordModal()">
+        <div class="de-modal-box" onclick="event.stopPropagation()">
+            <div class="de-modal-head">
+                <span id="deModalWord" class="de-modal-title"></span>
+                <button type="button" class="de-modal-x" title="Close" aria-label="Close" onclick="closeWordModal()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3c0811" stroke-width="2.3" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/><path d="M4.5 7.5L7.5 4.5M16.5 4.5L19.5 7.5M4.5 16.5L7.5 19.5M16.5 19.5L19.5 16.5" stroke="#b8892d" stroke-width="1.6"/></svg>
+                </button>
+            </div>
+            <div id="deModalInfo" class="de-modal-info"></div>
+            <div id="deModalExample" class="de-example-box"></div>
+
+            <div id="deModalSynWrap" class="de-pair-wrap" style="display:none;">
+                <div class="de-pair-label">Synonym</div>
+                <div id="deModalSynBox" class="de-pair-card"></div>
+            </div>
+
+            <div id="deModalOppWrap" class="de-pair-wrap" style="display:none;">
+                <div class="de-pair-label">Opposite</div>
+                <div id="deModalOppBox" class="de-pair-card"></div>
+            </div>
+
+            <div id="deModalImgWrap"><img id="deModalImg" src="" alt=""></div>
+            <div class="de-modal-btns" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;">
+                <button type="button" id="deRateBtn" class="de-btn-light" title="Playback Speed" onclick="toggleRate()">0.1x</button>
+                <button type="button" id="deModalSpeakBtn" class="de-btn-dark" title="Speak Word" aria-label="Speak Word">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5d58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10H3z" fill="#d4aa52" fill-opacity="0.25"/><path d="M13 5c3.5 1.8 5.5 4.2 5.5 7s-2 5.2-5.5 7"/><path d="M16.5 8.5c1.5 1 2.3 2.2 2.3 3.5s-.8 2.5-2.3 3.5"/><line x1="5" y1="10" x2="5" y2="14"/></svg>
+                </button>
+                <button type="button" id="deModalSaveBtn" class="de-btn-light" onclick="saveCurrentWord()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deSavedModal" class="de-modal-backdrop" onclick="closeSavedModal()">
+        <div class="de-modal-box" onclick="event.stopPropagation()">
+            <div class="de-modal-head">
+                <span class="de-modal-title">Saved Words</span>
+                <button type="button" class="de-modal-x" title="Close" aria-label="Close" onclick="closeSavedModal()">✕</button>
+            </div>
+            <div id="deSavedList"></div>
+            <div class="de-modal-btns">
+                <button type="button" class="de-btn-light" onclick="exportSavedWords()">Export .txt</button>
+                <button type="button" class="de-btn-light" onclick="clearSavedWords()">Clear All</button>
+                <button type="button" class="de-btn-dark" onclick="closeSavedModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/de_dictionary.js"></script>
+    <script>
+        const RATES = [0.6, 0.8, 1.0];
+        let rateIdx = 2;
+        let speechRate = RATES[rateIdx];
+        let currentWordObj = null;
+        const DICT = window.DE_OFFLINE_DICT || {};
+        const CACHE_KEY = "de_lookup_cache_v1";
+
+        function loadLookupCache() {
+            try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch (e) { return {}; }
+        }
+
+        function saveToLookupCache(key, entry) {
+            try {
+                const c = loadLookupCache();
+                c[key] = entry;
+                localStorage.setItem(CACHE_KEY, JSON.stringify(c));
+            } catch (e) {}
+        }
+
+        function buildPronGuide(word) {
+            const l = word.toLowerCase();
+            const parts = [];
+            if (l.indexOf("ö") !== -1) parts.push("ö has rounded lips like 'e' with an 'o' shape");
+            if (l.indexOf("ü") !== -1) parts.push("ü has rounded lips like 'ee' with an 'oo' shape");
+            if (l.indexOf("ä") !== -1) parts.push("ä sounds like open 'e' in 'bed'");
+            if (l.indexOf("ch") !== -1) parts.push("ch is a soft breathy fricative");
+            if (l.indexOf("sch") !== -1) parts.push("sch sounds like 'sh'");
+            if (l.indexOf("ei") !== -1) parts.push("ei sounds like 'eye'");
+            if (l.indexOf("ie") !== -1) parts.push("ie sounds like long 'ee'");
+            if (l.indexOf("eu") !== -1 || l.indexOf("äu") !== -1) parts.push("eu/äu sounds like 'oy'");
+            if (l.indexOf("w") !== -1) parts.push("w sounds like 'v'");
+            if (l.indexOf("z") !== -1) parts.push("z sounds like 'ts'");
+            if (l.indexOf("ß") !== -1) parts.push("ß is a sharp 'ss'");
+            if (!parts.length) return "Check stress and vowel length.";
+            return parts.slice(0, 2).join("; ") + ".";
+        }
+
+        let deAudioPlayer = null;
+        let voiceEngineMode = localStorage.getItem("de_voice_engine") || "natural";
+
+        function setVoiceEngineMode(mode) {
+            voiceEngineMode = (mode === "device") ? "device" : "natural";
+            localStorage.setItem("de_voice_engine", voiceEngineMode);
+            const sel = document.getElementById("deVoiceEngineSel");
+            if (sel) sel.value = voiceEngineMode;
+        }
+
+                let deLessonQueueActive = false;
+
+        function stopSpeech() {
+            deLessonQueueActive = false;
+            if ("speechSynthesis" in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            document.querySelectorAll(".de-listen-full-btn").forEach(b => {
+                b.textContent = "Listen Full Text";
+            });
+        }
+
+        function speakDe(text) {
+            const cleanText = String(text || "").trim();
+            if (!cleanText || !("speechSynthesis" in window)) return;
+            stopSpeech();
+            const u = new SpeechSynthesisUtterance(cleanText);
+            u.lang = "de-DE";
+            u.rate = speechRate;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const deVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("de"));
+            if (deVoice) u.voice = deVoice;
+            window.speechSynthesis.speak(u);
+        }
+
+        function extractGermanFullText(rawText) {
+            const lines = String(rawText || "")
+                .split(/\r?\n|\|/)
+                .map(line => line
+                    .replace(/^[-•*\s]+/, "")
+                    .replace(/\([^)]*\)/g, " ")
+                    .replace(/\b(Greetings|Essential Survival Phrases|Dialogue Transcript|Kellner|Gast)\s*:?/gi, " ")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                )
+                .filter(line => line.length > 1 && /[A-Za-zÄÖÜäöüß]/.test(line));
+
+            return lines.join(". ").replace(/\.\s*\./g, ".");
+        }
+
+        function speakLessonCard(btnEl) {
+            const card = btnEl ? btnEl.closest("div") : null;
+            const contentEl = card ? card.querySelector(".de-lesson-content") : null;
+            const player = card ? card.querySelector(".de-lesson-player") : null;
+            if (!contentEl) return;
+
+            const clone = contentEl.cloneNode(true);
+            const strong = clone.querySelector("strong");
+            if (strong) strong.remove();
+
+            const lines = String(clone.textContent || "")
+                .split(/\r?\n|\|/)
+                .map(line => line
+                    .replace(/^[-•*\s]+/, "")
+                    .replace(/\([^)]*\)/g, " ")
+                    .replace(/\b(Greetings|Essential Survival Phrases|Dialogue Transcript|Kellner|Gast)\s*:?/gi, " ")
+                    .replace(/\s+/g, " ")
+                    .trim()
+                )
+                .filter(line => line.length > 1 && /[A-Za-zÄÖÜäöüß]/.test(line));
+
+            const fullText = lines.join(". ").replace(/\.\s*\./g, ".");
+            if (!fullText) return;
+
+            if (window.DA_resolveAudioUrl) {
+                window.DA_resolveAudioUrl(fullText, speechRate, "katja").then(function(info) {
+                    if (info && info.ok && info.audio_url) {
+                        var a = new Audio(info.audio_url);
+                        a.play().catch(function(){ window.DA_speakFallback && window.DA_speakFallback(fullText, speechRate); });
+                    } else if (window.DA_speakFallback) {
+                        window.DA_speakFallback(fullText, speechRate);
+                    }
+                });
+                return;
+            }
+            const streamUrl = "";
+            if (player) {
+                player.src = streamUrl;
+                player.load();
+                player.play().catch(() => {});
+            } else {
+                window.open(streamUrl, "_blank");
+            }
+        }
+
+        function toggleRate() {
+            const rates = [0.1, 0.4, 0.7, 1.0];
+            const idx = rates.findIndex(r => Math.abs(r - speechRate) < 0.05);
+            speechRate = rates[(idx + 1) % rates.length];
+            const btn = document.getElementById("deRateBtn");
+            if (btn) btn.textContent = speechRate.toFixed(1) + "x";
+        }
+
+        function toggleFocusMode() {
+            document.body.classList.toggle("de-focus-mode");
+        }
+
+        function closeWordModal() {
+            document.getElementById("deWordModal").style.display = "none";
+        }
+
+        function getSavedList() {
+            return JSON.parse(localStorage.getItem("de_saved") || "[]");
+        }
+
+        function setSavedList(arr) {
+            localStorage.setItem("de_saved", JSON.stringify(arr));
+            updateSavedCount();
+        }
+
+        function updateSavedCount() {
+            const el = document.getElementById("deSavedCount");
+            if (el) el.textContent = String(getSavedList().length);
+        }
+
+        function saveCurrentWord() {
+            if (!currentWordObj) return;
+            const list = getSavedList();
+            if (!list.some(i => i.w.toLowerCase() === currentWordObj.w.toLowerCase())) {
+                list.push({ ...currentWordObj, mastered: false });
+                setSavedList(list);
+            }
+            document.getElementById("deModalSaveBtn").textContent = "Saved (" + list.length + ")";
+        }
+
+        function openSavedModal() {
+            renderSavedList();
+            document.getElementById("deSavedModal").style.display = "flex";
+        }
+
+        function closeSavedModal() {
+            document.getElementById("deSavedModal").style.display = "none";
+        }
+
+        function toggleMastered(idx) {
+            const list = getSavedList();
+            if (!list[idx]) return;
+            list[idx].mastered = !list[idx].mastered;
+            setSavedList(list);
+            renderSavedList();
+        }
+
+        function removeSavedWord(idx) {
+            const list = getSavedList();
+            list.splice(idx, 1);
+            setSavedList(list);
+            renderSavedList();
+        }
+
+        function clearSavedWords() {
+            setSavedList([]);
+            renderSavedList();
+        }
+
+        function exportSavedWords() {
+            const list = getSavedList();
+            if (!list.length) return;
+            const lines = list.map(i => `${i.w} [${i.syl}] - ${i.en}${i.mastered ? " (Mastered)" : ""}`).join("\n");
+            const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "deutsch_akademie_saved_words.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderSavedList() {
+            const box = document.getElementById("deSavedList");
+            const list = getSavedList();
+            if (!list.length) {
+                box.innerHTML = "<p style='text-align:center;color:#5c3a3f;'>No saved words yet.</p>";
+                return;
+            }
+            box.innerHTML = "";
+            list.forEach((item, idx) => {
+                const row = document.createElement("div");
+                row.className = "de-saved-row";
+
+                const txt = document.createElement("div");
+                if (item.mastered) txt.className = "de-mastered";
+                txt.textContent = `${item.w} (${item.syl}) — ${item.en}`;
+
+                const actions = document.createElement("div");
+                actions.style.display = "flex";
+                actions.style.gap = "5px";
+
+                const speakBtn = document.createElement("button");
+                speakBtn.type = "button";
+                speakBtn.className = "de-syn-speak-btn";
+                speakBtn.textContent = "Listen";
+                speakBtn.onclick = () => speakDe(item.w);
+
+                const mastBtn = document.createElement("button");
+                mastBtn.type = "button";
+                mastBtn.className = "de-syn-speak-btn";
+                mastBtn.textContent = item.mastered ? "Unmark" : "Mastered";
+                mastBtn.onclick = () => toggleMastered(idx);
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "de-syn-speak-btn";
+                delBtn.textContent = "✕";
+                delBtn.onclick = () => removeSavedWord(idx);
+
+                actions.appendChild(speakBtn);
+                actions.appendChild(mastBtn);
+                actions.appendChild(delBtn);
+
+                row.appendChild(txt);
+                row.appendChild(actions);
+                box.appendChild(row);
+            });
+        }
+
+        function addInfoLine(parent, label, value) {
+            if (!value) return;
+            const d = document.createElement("div");
+            d.className = "de-info-line";
+            const b = document.createElement("strong");
+            b.textContent = label + ": ";
+            const t = document.createElement("span");
+            t.textContent = value;
+            d.appendChild(b);
+            d.appendChild(t);
+            parent.appendChild(d);
+        }
+
+        function setPairSection(wrapId, boxId, item) {
+            const wrap = document.getElementById(wrapId);
+            const box = document.getElementById(boxId);
+            if (!item || !item.w) {
+                wrap.style.display = "none";
+                box.innerHTML = "";
+                return;
+            }
+            wrap.style.display = "block";
+            box.innerHTML = "";
+            const span = document.createElement("span");
+            span.textContent = `${item.w} (${item.syl}) — ${item.en}`;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "de-syn-speak-btn";
+            btn.textContent = "Listen";
+            btn.onclick = () => speakDe(item.w);
+            box.appendChild(span);
+            box.appendChild(btn);
+        }
+
+        async function fetchFromDictionaries(word) {
+            let en = "";
+            let def = "";
+            try {
+                const r1 = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(word) + "&langpair=de|en");
+                if (r1.ok) {
+                    const d1 = await r1.json();
+                    if (d1 && d1.responseData && d1.responseData.translatedText) {
+                        en = d1.responseData.translatedText;
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const r2 = await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/" + encodeURIComponent(word));
+                if (r2.ok) {
+                    const d2 = await r2.json();
+                    const blocks = (d2 && (d2.de || d2.en)) || [];
+                    for (const b of blocks) {
+                        if (b.definitions && b.definitions.length) {
+                            const plain = b.definitions[0].definition.replace(/<[^>]+>/g, "").trim();
+                            if (plain) {
+                                def = plain;
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            return { en, def };
+        }
+
+        async function openWordCard(rawWord) {
+            speakDe(rawWord);
+            const clean = rawWord.replace(/^[.,!?;:„“"()'-]+|[.,!?;:„“"()'-]+$/g, "");
+            const key = clean.toLowerCase();
+            const cache = loadLookupCache();
+            let entry = DICT[key] || cache[key];
+
+            if (!entry) {
+                const remote = await fetchFromDictionaries(clean);
+                const meaning = remote.en || "Look up on Wiktionary";
+                const definition = remote.def || (remote.en ? `German term translating to "${remote.en}".` : "No external definition returned yet.");
+                entry = {
+                    pos: "word",
+                    article: "",
+                    en: meaning,
+                    def: definition,
+                    syl: clean,
+                    pron: buildPronGuide(clean),
+                    exDe: "",
+                    exEn: "",
+                    syn: null,
+                    opp: null
+                };
+                if (remote.en || remote.def) {
+                    saveToLookupCache(key, entry);
+                }
+            }
+
+            currentWordObj = { w: clean, en: entry.en, syl: entry.syl };
+            document.getElementById("deModalWord").textContent = `${clean} (${entry.pos}) — /${entry.syl}/`;
+
+            const infoEl = document.getElementById("deModalInfo");
+            infoEl.innerHTML = "";
+            addInfoLine(infoEl, "Article", entry.article);
+            addInfoLine(infoEl, "Meaning", entry.en);
+            addInfoLine(infoEl, "Definition", entry.def);
+            addInfoLine(infoEl, "Pronunciation", entry.pron);
+
+            const exBox = document.getElementById("deModalExample");
+            exBox.innerHTML = "";
+            if (entry.exDe) {
+                exBox.style.display = "block";
+                const exLine = document.createElement("div");
+                exLine.textContent = "Exampel: " + entry.exDe;
+                const exSub = document.createElement("div");
+                exSub.style.color = "#5c3a3f";
+                exSub.textContent = entry.exEn || "";
+                const exBtn = document.createElement("button");
+                exBtn.type = "button";
+                exBtn.className = "de-syn-speak-btn";
+                exBtn.style.marginTop = "6px";
+                exBtn.textContent = "Listen Exampel";
+                exBtn.onclick = () => speakDe(entry.exDe);
+                exBox.appendChild(exLine);
+                if (entry.exEn) exBox.appendChild(exSub);
+                exBox.appendChild(exBtn);
+            } else {
+                exBox.style.display = "none";
+            }
+
+            setPairSection("deModalSynWrap", "deModalSynBox", entry.syn);
+            setPairSection("deModalOppWrap", "deModalOppBox", entry.opp);
+
+            const wikiLink = document.getElementById("deModalWiktionaryLink");
+            if (wikiLink) {
+                wikiLink.href = "https://en.wiktionary.org/wiki/" + encodeURIComponent(clean);
+            }
+
+            document.getElementById("deModalSpeakBtn").onclick = () => speakDe(clean);
+            document.getElementById("deWordModal").style.display = "flex";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+        try {
+            Object.keys(localStorage).forEach(k => {
+                const raw = localStorage.getItem(k);
+                if (raw && raw.includes("Standard German pronunciation with clear syllable stress.")) {
+                    localStorage.setItem(k, raw.replaceAll("Standard German pronunciation with clear syllable stress.", "Check stress and vowel length."));
+                }
+            });
+        } catch (e) {}
+
+            updateSavedCount();
+            const voiceSel = document.getElementById("deVoiceEngineSel");
+            if (voiceSel) voiceSel.value = voiceEngineMode;
+            document.querySelectorAll(".de-lesson-content").forEach(el => {
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+                const nodes = [];
+                let n;
+                while ((n = walker.nextNode())) {
+                    if (n.nodeValue && n.nodeValue.trim()) nodes.push(n);
+                }
+                nodes.forEach(tn => {
+                    const frag = document.createDocumentFragment();
+                    tn.nodeValue.split(/(\s+)/).forEach(part => {
+                        if (!part.trim()) {
+                            frag.appendChild(document.createTextNode(part));
+                        } else if (/[A-Za-zÄÖÜäöüß]{2,}/.test(part)) {
+                            const sp = document.createElement("span");
+                            sp.className = "word-token";
+                            sp.textContent = part;
+                            sp.addEventListener("dblclick", e => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                openWordCard(part);
+                            });
+                            frag.appendChild(sp);
+                        } else {
+                            frag.appendChild(document.createTextNode(part));
+                        }
+                    });
+                    tn.parentNode.replaceChild(frag, tn);
+                });
+            });
+        });
+    
+        function refreshSavedHighlights() {
+            const cache = (typeof loadLookupCache === "function") ? loadLookupCache() : {};
+            const savedSet = new Set();
+            Object.keys(cache || {}).forEach(k => {
+                if (cache[k] && cache[k].saved) {
+                    savedSet.add(String(k).toLowerCase());
+                }
+            });
+            document.querySelectorAll(".de-lesson-content span, .de-word, [data-word]").forEach(el => {
+                const txt = (el.dataset.word || el.textContent || "").trim().toLowerCase().replace(/[^a-zäöüß]/gi, "");
+                if (txt && savedSet.has(txt)) {
+                    el.classList.add("de-saved-highlight");
+                } else {
+                    el.classList.remove("de-saved-highlight");
+                }
+            });
+        }
+
+        const _origUpdateSavedCount = typeof updateSavedCount === "function" ? updateSavedCount : null;
+        updateSavedCount = function() {
+            if (_origUpdateSavedCount) _origUpdateSavedCount();
+            refreshSavedHighlights();
+            const saveBtn = document.getElementById("deModalSaveBtn");
+            if (saveBtn) {
+                const isSaved = /saved/i.test(saveBtn.textContent || "");
+                saveBtn.classList.toggle("de-btn-saved", isSaved);
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            setTimeout(refreshSavedHighlights, 120);
+        });
+
+    
+        function updateModalWordImage(cleanWord) {
+            const wrap = document.getElementById("deModalImgWrap");
+            const img = document.getElementById("deModalImg");
+            if (!wrap || !img) return;
+            const base = String(cleanWord || "").trim().toLowerCase()
+                .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+                .replace(/[^a-z0-9_-]+/g, "");
+            if (!base) {
+                wrap.style.display = "none";
+                img.removeAttribute("src");
+                return;
+            }
+            const exts = ["jpg", "jpeg", "png", "webp"];
+            let idx = 0;
+            function tryNext() {
+                if (idx >= exts.length) {
+                    wrap.style.display = "none";
+                    img.removeAttribute("src");
+                    return;
+                }
+                const candidate = "../images/words/" + base + "." + exts[idx++];
+                const probe = new Image();
+                probe.onload = function() {
+                    img.src = candidate;
+                    img.alt = cleanWord;
+                    wrap.style.display = "block";
+                };
+                probe.onerror = tryNext;
+                probe.src = candidate;
+            }
+            tryNext();
+        }
+
+    
+        
+        // === Single Clean Human Neural German Audio Engine (Safari-safe) ===
+        var deHumanAudioEl = null;
+        var deCleanStoryRate = 0.1;
+        var deCleanStoryRates = [0.1, 0.4, 0.7, 1.0];
+        var deAudioReqSeq = 0;
+
+        function stopFullStoryClean() {
+            deAudioReqSeq++;
+            if (deHumanAudioEl) {
+                try { deHumanAudioEl.pause(); deHumanAudioEl.currentTime = 0; } catch (e) {}
+            }
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function playHumanGerman(text, rateVal, btnEl) {
+            var cleanText = String(text || "").trim();
+            if (!cleanText) return;
+            stopFullStoryClean();
+            var reqId = deAudioReqSeq;
+
+            if (!deHumanAudioEl) {
+                deHumanAudioEl = new Audio();
+                deHumanAudioEl.preload = "auto";
+            }
+
+            // تفعيل الصوت داخل نفس النقرة حتى لا يحجبه Safari أثناء انتظار الجلب
+            try {
+                deHumanAudioEl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+                deHumanAudioEl.play().catch(function() {});
+            } catch (e) {}
+
+            var r = (typeof rateVal === "number" && !isNaN(rateVal)) ? rateVal : 0.1;
+            var apiUrl = "speak.php?rate=" + encodeURIComponent(r.toFixed(1)) + "&text=" + encodeURIComponent(cleanText);
+
+            if (btnEl) btnEl.style.opacity = "0.6";
+            fetch(apiUrl)
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    if (reqId !== deAudioReqSeq) return;
+                    if (btnEl) btnEl.style.opacity = "1";
+                    if (data && data.ok && data.audio_url) {
+                        deHumanAudioEl.src = data.audio_url + "?v=" + Date.now();
+                        deHumanAudioEl.load();
+                        deHumanAudioEl.playbackRate = (r <= 0.2) ? 0.82 : 1.0;
+                        deHumanAudioEl.play().catch(function() {});
+                    }
+                })
+                .catch(function() {
+                    if (btnEl) btnEl.style.opacity = "1";
+                });
+        }
+
+        function cycleStorySpeedClean() {
+            var i = deCleanStoryRates.indexOf(deCleanStoryRate);
+            deCleanStoryRate = deCleanStoryRates[(i + 1) % deCleanStoryRates.length];
+            var btn = document.getElementById("deStorySpeedBtn");
+            if (btn) btn.textContent = deCleanStoryRate.toFixed(1) + "x";
+        }
+
+        function playFullStoryClean(btn) {
+            var txt = btn ? btn.getAttribute("data-story") : "";
+            playHumanGerman(txt, deCleanStoryRate, btn);
+        }
+
+        function saveStoryClean(btn) {
+            if (!btn) return;
+            var title = btn.getAttribute("data-title") || "Daily Story";
+            var text = btn.getAttribute("data-story") || "";
+            try {
+                var key = "de_saved_stories_v1";
+                var list = JSON.parse(localStorage.getItem(key) || "[]");
+                if (!list.some(function(item) { return item.title === title && item.text === text; })) {
+                    list.unshift({ title: title, text: text, savedAt: new Date().toISOString().slice(0, 10) });
+                    localStorage.setItem(key, JSON.stringify(list));
+                }
+                btn.textContent = "Saved ✓";
+            } catch (e) {}
+        }
+
+        function speakDe(text) {
+            var r = (typeof speechRate !== "undefined" && !isNaN(speechRate)) ? speechRate : 0.1;
+            playHumanGerman(text, r, null);
+        }
+
+        function stopSpeech() {
+            stopFullStoryClean();
+        }
+
+    
+        // === Smart German Pronunciation Guide Engine (replaces generic placeholder) ===
+        var DE_PRON_GUIDES = {
+            "der": "Long closed e + soft ending r (DEHR)",
+            "die": "Long 'ie' = 'ee' (DEE)",
+            "das": "Short open a + sharp s (DAHS)",
+            "dem": "Long closed e + crisp d & m (DEHM)",
+            "den": "Long closed e + n (DEHN)",
+            "des": "Short e + sharp s (DES)",
+            "ein": "'ei' = 'eye' + n (EYEN)",
+            "eine": "'ei' = 'eye' + soft final -e (EYE-neh)",
+            "einem": "'ei' = 'eye' + soft -em (EYE-nem)",
+            "einen": "'ei' = 'eye' + soft -en (EYE-nen)",
+            "einer": "'ei' = 'eye' + soft -er (EYE-nuh)",
+            "am": "Short open a + m (AHM)",
+            "im": "Short i + m (IM)",
+            "in": "Short i + n (IN)",
+            "ins": "Short i + crisp ns (INS)",
+            "auf": "'au' = 'ow' + f (OWF)",
+            "aus": "'au' = 'ow' + sharp s (OWS)",
+            "mit": "Short i + crisp t (MIT)",
+            "nach": "Long a + guttural 'ch' (NAHKH)",
+            "vor": "Initial 'v' = 'f' + long o + soft r (FOHR)",
+            "für": "Rounded 'ü' (say 'ee' with rounded lips) + soft r (FÜR)",
+            "über": "Long rounded 'ü' + soft -er (Ü-buh)",
+            "durch": "Short u + soft r + soft 'ch' (DOORKH)",
+            "unter": "Short u + soft -er (OON-tuh)",
+            "neben": "Long e + soft -en (NEH-ben)",
+            "gegen": "Long e + hard g + soft -en (GEH-gen)",
+            "und": "Short u + final d sounds like t (OONT)",
+            "oder": "Long o + soft -er (OH-duh)",
+            "aber": "Long a + soft -er (AH-buh)",
+            "dann": "Short a (double n) (DAHN)",
+            "dort": "Short o + soft r + t (DORT)",
+            "hier": "Long 'ie' = 'ee' + soft r (HEER)",
+            "er": "Long closed e + soft r (EHR)",
+            "sie": "Soft 's' = 'z' + long 'ie' = 'ee' (ZEE)",
+            "es": "Short e + sharp s (ES)",
+            "ich": "Short i + soft 'ch' (like 'h' in 'huge') (IKH)",
+            "du": "Long u (DOO)",
+            "wir": "Initial 'w' = 'v' + long i + soft r (VEER)",
+            "ihr": "Long i (silent h) + soft r (EER)",
+            "ihn": "Long i (silent h) + n (EEN)",
+            "ihm": "Long i (silent h) + m (EEM)",
+            "ist": "Short i + crisp st (IST)",
+            "sind": "Initial 's' = 'z' + final d sounds like t (ZINT)",
+            "hat": "Short a + crisp t (HAHT)",
+            "muss": "Short u + sharp ss (MOOS)",
+            "morgen": "Short o + hard g + soft -en (MOR-gen)",
+            "klingelt": "Short i + 'ng' + soft -elt (KLING-elt)",
+            "wecker": "Initial 'w' = 'v' + short e + soft -er (VEK-uh)",
+            "öffnet": "Short rounded 'ö' + soft -et (ÖF-net)",
+            "augen": "'au' = 'ow' + hard g + soft -en (OW-gen)",
+            "zimmer": "Initial 'z' = 'ts' + short i + soft -er (TSIM-uh)",
+            "steht": "'st' = 'sht' + long e (silent h) + t (SHTEHT)",
+            "geht": "Hard g + long e (silent h) + t (GEHT)",
+            "gehen": "Hard g + long e (silent h) + soft -en (GEH-en)",
+            "zieht": "Initial 'z' = 'ts' + long 'ie' (silent h) + t (TSEET)",
+            "mantel": "Short a + soft -el (MAHN-tel)",
+            "tisch": "Short i + 'sch' = 'sh' (TISH)",
+            "liegt": "Long 'ie' = 'ee' + final g sounds like k before t (LEEKT)",
+            "kleiner": "'ei' = 'eye' + soft -er (KLEYE-nuh)",
+            "brief": "Long 'ie' = 'ee' + crisp f (BREEF)",
+            "schaut": "'sch' = 'sh' + 'au' = 'ow' + t (SHOWT)",
+            "uhr": "Long u (silent h) + soft r (OOR)",
+            "wand": "Initial 'w' = 'v' + short a + final d sounds like t (VAHNT)",
+            "heute": "'eu' = 'oy' + soft final -e (HOY-teh)",
+            "früh": "Long rounded 'ü' (silent h) (FRÜ)",
+            "büro": "Rounded 'ü' + long stressed final o (bü-ROH)",
+            "flur": "Long u + soft r (FLOOR)",
+            "hört": "Long rounded 'ö' + soft r + t (HÖRT)",
+            "schritte": "'sch' = 'sh' + short i (double t) + soft -e (SHRIT-teh)",
+            "tür": "Long rounded 'ü' + soft r (TÜR)",
+            "sagt": "Initial 's' = 'z' + long a + g sounds like k before t (ZAHKT)",
+            "guten": "Long u + soft -en (GOO-ten)",
+            "mann": "Short a (double n) (MAHN)",
+            "mappe": "Short a (double p) + soft -e (MAH-peh)",
+            "sprechen": "'sp' = 'shp' + short e + soft 'ch' + -en (SHPREKH-en)",
+            "kurz": "Short u + soft r + 'z' = 'ts' (KOORTS)",
+            "termin": "Short e + stressed long i (tehr-MEEN)",
+            "spät": "'sp' = 'shp' + long 'ä' = 'eh' + t (SHPEHT)",
+            "dunkel": "Short u + 'nk' + soft -el (DOON-kel)",
+            "büchern": "Long rounded 'ü' + soft 'ch' + -ern (BÜ-khuhn)",
+            "lampe": "Short a + soft final -e (LAHM-peh)",
+            "brennt": "Short e (double n) + t (BRENT)",
+            "holz": "Short o + 'z' = 'ts' (HOLTS)",
+            "fenster": "Short e + soft -er (FEN-stuh)",
+            "nacht": "Short a + guttural 'ch' + t (NAHKHT)",
+            "haus": "'au' = 'ow' + sharp s (HOWS)",
+            "straße": "'st' = 'sht' + long a + sharp 'ß' + soft -e (SHTRAH-seh)",
+            "leer": "Double 'ee' = long e + soft r (LEHR)",
+            "nimmt": "Short i (double m) + t (NIMT)",
+            "buch": "Long u + guttural 'ch' (BOOKH)",
+            "liest": "Long 'ie' = 'ee' + crisp st (LEEST)",
+            "seite": "Initial 's' = 'z' + 'ei' = 'eye' + soft -e (ZEYE-teh)",
+            "schreibt": "'sch' = 'sh' + 'ei' = 'eye' + b sounds like p before t (SHREYEP-t)",
+            "worte": "Initial 'w' = 'v' + short o + soft -e (VOR-teh)",
+            "papier": "Short a + stressed long 'ie' (pah-PEER)",
+            "wind": "Initial 'w' = 'v' + short i + final d sounds like t (VINT)",
+            "weht": "Initial 'w' = 'v' + long e (silent h) + t (VEHT)",
+            "leise": "'ei' = 'eye' + soft 's' = 'z' + soft -e (LEYE-zeh)",
+            "glas": "Long a + sharp s (GLAHS)",
+            "denkt": "Short e + crisp nkt (DENKT)",
+            "leben": "Long e + soft -en (LEH-ben)",
+            "zug": "Initial 'z' = 'ts' + long u + final g sounds like k (TSOOK)",
+            "berlin": "Short e + stressed long i (behr-LEEN)",
+            "tasche": "Short a + 'sch' = 'sh' + soft -e (TAH-sheh)",
+            "geld": "Hard g + short e + final d sounds like t (GELT)",
+            "großmutter": "Long o + sharp 'ß' + short u + soft -er (GROHS-moo-tuh)",
+            "stadt": "'st' = 'sht' + short a + crisp t (SHTAHT)",
+            "steigt": "'st' = 'sht' + 'ei' = 'eye' + g sounds like k before t (SHTEYEKT)",
+            "sieht": "Initial 's' = 'z' + long 'ie' (silent h) + t (ZEET)",
+            "menschen": "Short e + 'sch' = 'sh' + soft -en (MEN-shen)",
+            "zusammen": "Initial 'z' = 'ts' + short u + stressed 'za' (tsoo-ZAH-men)",
+            "frühstück": "Long 'ü' (silent h) + 'st' = 'sht' + short 'ü' + ck (FRÜ-shtük)",
+            "familie": "Short a + stressed 'mee' + '-lyeh' (fah-MEE-lyeh)",
+            "fluss": "Short u + sharp ss (FLOOS)",
+            "wasser": "Initial 'w' = 'v' + short a + soft -er (VAH-suh)",
+            "baum": "'au' = 'ow' + m (BOWM)",
+            "sonne": "Initial 's' = 'z' + short o (double n) + soft -e (ZON-neh)",
+            "himmel": "Short i (double m) + soft -el (HIM-mel)",
+            "danach": "Short a + stressed long a + guttural 'ch' (dah-NAHKH)",
+            "langsam": "Short a + 'ng' + soft 's' = 'z' + long a (LAHNG-zahm)",
+            "ruhig": "Long u (silent h) + soft '-ikh' ending (ROO-ikh)",
+            "draußen": "'au' = 'ow' + sharp 'ß' + soft -en (DROW-sen)",
+            "vielen": "Initial 'v' = 'f' + long 'ie' = 'ee' + soft -en (FEE-len)",
+            "seiner": "Initial 's' = 'z' + 'ei' = 'eye' + soft -er (ZEYE-nuh)",
+            "seine": "Initial 's' = 'z' + 'ei' = 'eye' + soft -e (ZEYE-neh)",
+            "andere": "Stress on first 'an-' + soft -ere (AHN-deh-reh)",
+            "weiter": "Initial 'w' = 'v' + 'ei' = 'eye' + soft -er (VEYE-tuh)",
+            "tag": "Long a + final g sounds like k (TAHK)",
+            "noch": "Short o + guttural 'ch' (NOKH)",
+            "stunde": "'st' = 'sht' + short u + soft -e (SHTOON-deh)"
+        };
+
+        function deAutoPhoneticGuide(rawWord) {
+            var clean = String(rawWord || "").trim().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+            if (!clean) return "Clear German vowel + crisp consonants";
+            var lower = clean.toLowerCase();
+            if (DE_PRON_GUIDES[lower]) return DE_PRON_GUIDES[lower];
+
+            var hints = [];
+            if (/^sch/.test(lower) || /sch/.test(lower)) hints.push("'sch' = 'sh'");
+            else if (/^(sp|st)/.test(lower)) hints.push("initial '" + lower.slice(0, 2) + "' = 'sh" + lower[1] + "'");
+            if (/ie/.test(lower)) hints.push("long 'ie' = 'ee'");
+            if (/ei/.test(lower)) hints.push("'ei' = 'eye'");
+            if (/(eu|äu)/.test(lower)) hints.push("'eu/äu' = 'oy'");
+            if (/au/.test(lower)) hints.push("'au' = 'ow'");
+            if (/[aou]ch/.test(lower)) hints.push("guttural 'ch' (like 'kh')");
+            else if (/ch/.test(lower)) hints.push("soft 'ch' (like 'h' in 'huge')");
+            if (/ä/.test(lower)) hints.push("'ä' = open 'eh'");
+            if (/ö/.test(lower)) hints.push("rounded 'ö'");
+            if (/ü/.test(lower)) hints.push("rounded 'ü'");
+            if (/ß/.test(lower)) hints.push("sharp 'ß' = 'ss'");
+            if (/^z|tz/.test(lower)) hints.push("'z' = 'ts'");
+            if (/^v/.test(lower)) hints.push("initial 'v' = 'f'");
+            if (/^w/.test(lower)) hints.push("'w' = 'v'");
+            if (/^s[aeiouäöü]/.test(lower)) hints.push("initial 's' = soft 'z'");
+            if (/^j/.test(lower)) hints.push("'j' = 'y'");
+            if (/[aeiouäöü]h/.test(lower)) hints.push("silent 'h' lengthens vowel");
+            if (/([bcdfghklmnprst])\1/.test(lower)) hints.push("short vowel before double consonant");
+            if (/er$/.test(lower) && lower.length > 3) hints.push("soft '-er' ending ('-uh')");
+            else if (/e$/.test(lower) && lower.length > 2) hints.push("soft final '-e' ('-eh')");
+            if (/[bdg]$/.test(lower) && lower.length > 2) hints.push("final consonant devoiced (b→p, d→t, g→k)");
+
+            // بناء تهجئة صوتية تقريبية مقروءة
+            var resp = lower
+                .replace(/sch/g, "sh")
+                .replace(/^sp/g, "shp")
+                .replace(/^st/g, "sht")
+                .replace(/ie/g, "ee")
+                .replace(/ei/g, "eye")
+                .replace(/äu|eu/g, "oy")
+                .replace(/au/g, "ow")
+                .replace(/tz|z/g, "ts")
+                .replace(/ß/g, "ss")
+                .replace(/^v/g, "f")
+                .replace(/w/g, "v")
+                .replace(/j/g, "y")
+                .replace(/er$/g, "-uh")
+                .replace(/e$/g, "-eh");
+
+            var picked = hints.slice(0, 2);
+            if (picked.length === 0) picked.push("stress on first syllable, crisp consonants");
+            return picked.join(" + ") + " (" + resp.toUpperCase() + ")";
+        }
+
+        function dePatchModalPronunciation() {
+            var boxes = document.querySelectorAll(".de-modal-box");
+            boxes.forEach(function(box) {
+                if (box.textContent.indexOf("Check stress and vowel length.") === -1) return;
+                var titleEl = box.querySelector(".de-modal-title, h2, h3, strong");
+                var titleTxt = titleEl ? titleEl.textContent.trim() : "";
+                var wordCandidate = titleTxt.split(/[(\u2014\u2013—\-/]/)[0].trim();
+                var tokens = wordCandidate.split(/\s+/).filter(Boolean);
+                var lookupWord = tokens.length > 1 ? tokens[tokens.length - 1] : (tokens[0] || "");
+                var guide = deAutoPhoneticGuide(lookupWord);
+
+                var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
+                var node;
+                while ((node = walker.nextNode())) {
+                    if (node.nodeValue && node.nodeValue.indexOf("Check stress and vowel length.") !== -1) {
+                        node.nodeValue = node.nodeValue.replace(/Check stress and vowel length\./g, guide);
+                    }
+                }
+            });
+        }
+
+        (function initDePronObserver() {
+            if (window.__dePronObserverReady) return;
+            window.__dePronObserverReady = true;
+            var obs = new MutationObserver(function() {
+                dePatchModalPronunciation();
+            });
+            if (document.body) {
+                obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+                dePatchModalPronunciation();
+            } else {
+                document.addEventListener("DOMContentLoaded", function() {
+                    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+                    dePatchModalPronunciation();
+                });
+            }
+        })();
+
+    </script>
+
+    <style>
+    /* === Classic Archival Video Modal (Matches Word Modal Aesthetics) === */
+    #deCatVideoModal .de-modal-box {
+        max-width: 720px;
+        width: 94%;
+        padding: 16px 18px 16px;
+    }
+    .de-vid-cat-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        margin: 0 0 12px 0;
+    }
+    .de-vid-cat-pill {
+        background: #faf4e6;
+        border: 1px solid #d4aa52;
+        color: #3c0811;
+        border-radius: 5px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: Georgia, "Times New Roman", serif;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+    .de-vid-cat-pill:hover {
+        background: #f1e3c4;
+    }
+    .de-vid-cat-pill.active {
+        background: #3c0811;
+        color: #f7e7c1;
+        border-color: #3c0811;
+    }
+    .de-vid-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #2b050b;
+        border: 2px solid #c99a3e;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(60, 8, 17, 0.25);
+        cursor: pointer;
+    }
+    #deCatVideoCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .de-vid-timeline-wrap {
+        margin: 10px 0 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-variant-numeric: lining-nums tabular-nums;
+        font-size: 12px;
+        color: #5c3a3f;
+    }
+    .de-vid-progress-bar {
+        flex: 1;
+        height: 8px;
+        background: #eadbc0;
+        border: 1px solid #c99a3e;
+        border-radius: 999px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+    }
+    .de-vid-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #6e1020, #3c0811);
+        transition: width 0.12s linear;
+    }
+    .de-vid-chapters {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+    .de-vid-chap-dot {
+        background: #f5ecd6;
+        border: 1px solid rgba(201, 154, 62, 0.75);
+        color: #4a351c;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-variant-numeric: lining-nums tabular-nums;
+        cursor: pointer;
+    }
+    .de-vid-chap-dot.active {
+        background: #d4aa52;
+        color: #2b050b;
+        font-weight: 700;
+    }
+    .de-vid-caption-strip {
+        background: #fdf9f0;
+        border: 1px solid rgba(212, 170, 82, 0.65);
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #3c2614;
+        min-height: 38px;
+        text-align: center;
+    }
+    .de-vid-caption-strip strong {
+        color: #3c0811;
+    }
+    .de-vid-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+    }
+    .de-vid-center-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .de-vid-play-btn {
+        min-width: 58px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 16px;
+    }
+</style>
+
+<div id="deCatVideoModal" class="de-modal-backdrop" onclick="closeCategoryVideoModal()" style="display:none;">
+    <div class="de-modal-box" onclick="event.stopPropagation()">
+        <div class="de-modal-head">
+            <span class="de-modal-title" id="deCatVideoTitle">Video Guide</span>
+            <button type="button" class="de-modal-close" onclick="closeCategoryVideoModal()" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="de-vid-cat-strip" id="deVidCatStrip"></div>
+
+        <div class="de-vid-stage" onclick="deVidTogglePlay()" title="Click to Play / Pause">
+            <canvas id="deCatVideoCanvas"></canvas>
+        </div>
+
+        <div class="de-vid-timeline-wrap">
+            <span id="deVidSceneLabel">Scene 1/1</span>
+            <div class="de-vid-progress-bar" id="deVidProgressBar" onclick="deVidSeekClick(event)">
+                <div class="de-vid-progress-fill" id="deVidProgressFill"></div>
+            </div>
+            <span id="deVidTimeLabel">0:00</span>
+        </div>
+
+        <div class="de-vid-chapters" id="deVidChapters"></div>
+
+        <div class="de-vid-caption-strip" id="deVidCaption">
+            Press Play to watch the archival video guide with native German pronunciation.
+        </div>
+
+        <div class="de-vid-controls">
+            <button type="button" id="deVidSpeedBtn" class="de-btn-light" onclick="deVidCycleSpeed()">0.7x</button>
+            <div class="de-vid-center-btns">
+                <button type="button" class="de-btn-light" onclick="deVidStep(-1)" title="Previous Scene">&#9664;</button>
+                <button type="button" id="deVidPlayBtn" class="de-btn-dark de-vid-play-btn" onclick="deVidTogglePlay()" aria-label="Play or Pause">
+                    <span id="deVidPlayIcon">&#9654;</span>
+                </button>
+                <button type="button" class="de-btn-light" onclick="deVidStep(1)" title="Next Scene">&#9654;</button>
+            </div>
+            <button type="button" id="deVidReplayBtn" class="de-btn-light" onclick="deVidReplay()">Replay</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var DEFAULT_CAT = "Alphabet";
+
+    var VIDEO_LIBRARY = {
+        "Alphabet": {
+            label: "Alphabet & Zahlen",
+            subtitle: "Pronunciation & Numbers Guide (A1)",
+            scenes: [
+                {
+                    tag: "CHAPTER I · OVERVIEW",
+                    title: "Das deutsche Alphabet & Zahlen",
+                    note: "Master the 4 special German characters, key sound pairs, and numbers 0–20.",
+                    cards: [
+                        { main: "Ä  Ö  Ü  ß", sub: "Special German Letters" },
+                        { main: "ei · ie · sch · ch", sub: "Core Sound Pairs" },
+                        { main: "0 — 20", sub: "Essential Numbers" }
+                    ],
+                    speak: "Willkommen. Das deutsche Alphabet und die Zahlen.",
+                    caption: "<strong>Intro:</strong> Classic overview of German sounds and numbers."
+                },
+                {
+                    tag: "CHAPTER II · UMLAUTS & ß",
+                    title: "Special Letters: Ä, Ö, Ü, ß",
+                    note: "Round your lips for Ö & Ü. 'ß' is always a sharp double 'ss'.",
+                    cards: [
+                        { main: "Ä  →  Äpfel", sub: "Open 'eh' sound" },
+                        { main: "Ö  →  Öl", sub: "Say 'eh' with rounded lips" },
+                        { main: "Ü  →  Übung", sub: "Say 'ee' with rounded lips" },
+                        { main: "ß  →  Straße", sub: "Sharp 'ss' after long vowel" }
+                    ],
+                    speak: "Äpfel. Öl. Übung. Straße.",
+                    caption: "<strong>Listen closely:</strong> Äpfel (apples), Öl (oil), Übung (exercise), Straße (street)."
+                },
+                {
+                    tag: "CHAPTER III · SOUND PAIRS",
+                    title: "Key Combinations You See Everywhere",
+                    note: "Look at the second vowel in 'ei' and 'ie' — it tells you the sound.",
+                    cards: [
+                        { main: "ei  →  mein", sub: "Sounds like 'eye' (MYN)" },
+                        { main: "ie  →  viel", sub: "Sounds like long 'ee' (FEEL)" },
+                        { main: "sch →  Schule", sub: "Sounds like 'sh' (SHOO-leh)" },
+                        { main: "ch  →  Buch", sub: "Guttural 'kh' after a, o, u" }
+                    ],
+                    speak: "Mein. Viel. Schule. Buch.",
+                    caption: "<strong>Rule of thumb:</strong> 'ei' = eye (mein), 'ie' = ee (viel), 'sch' = sh (Schule)."
+                },
+                {
+                    tag: "CHAPTER IV · NUMBERS 0–10",
+                    title: "Die Zahlen von 0 bis 10",
+                    note: "Notice 'z' sounds like 'ts' (zwei, zehn) and 'v' sounds like 'f' (vier).",
+                    cards: [
+                        { main: "0 null · 1 eins · 2 zwei", sub: "3 drei · 4 vier · 5 fünf" },
+                        { main: "6 sechs · 7 sieben · 8 acht", sub: "9 neun · 10 zehn" }
+                    ],
+                    speak: "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+                    caption: "<strong>Pronunciation:</strong> Repeat each number aloud right after the narrator."
+                },
+                {
+                    tag: "CHAPTER V · 11–20 & TENS",
+                    title: "Numbers 11–20 & Reversed Order",
+                    note: "From 21 onward, German says the ones digit FIRST: ein-und-zwanzig (1 and 20).",
+                    cards: [
+                        { main: "11 elf · 12 zwölf", sub: "Unique forms to memorize" },
+                        { main: "13 dreizehn · 20 zwanzig", sub: "21 = einundzwanzig" },
+                        { main: "30 dreißig · 100 hundert", sub: "Notice 'ß' in dreißig" }
+                    ],
+                    speak: "Elf, zwölf, dreizehn, zwanzig, einundzwanzig, dreißig, hundert.",
+                    caption: "<strong>Key pattern:</strong> 21 = einundzwanzig (literally 'one-and-twenty')."
+                }
+            ]
+        },
+        "Grammatik": {
+            label: "Grammatik",
+            subtitle: "Core A1 Grammar Architecture",
+            scenes: [
+                {
+                    tag: "CHAPTER I · ARTICLES",
+                    title: "Three Genders: der, die, das",
+                    note: "Always learn every German noun together with its article and color/category.",
+                    cards: [
+                        { main: "der Tisch", sub: "Masculine (der)" },
+                        { main: "die Lampe", sub: "Feminine (die) — most -e nouns" },
+                        { main: "das Buch", sub: "Neuter (das)" }
+                    ],
+                    speak: "Der Tisch. Die Lampe. Das Buch.",
+                    caption: "<strong>Habit:</strong> Never memorize 'Tisch' alone — memorize 'der Tisch'."
+                },
+                {
+                    tag: "CHAPTER II · WORD ORDER",
+                    title: "The Golden V2 Rule (Verb = Slot 2)",
+                    note: "In a normal statement, the conjugated verb ALWAYS sits in Position 2.",
+                    cards: [
+                        { main: "[Ich]  [lerne]  Deutsch.", sub: "Slot 1: Subject · Slot 2: Verb" },
+                        { main: "[Heute]  [lerne]  ich Deutsch.", sub: "Slot 1: Time · Slot 2: Verb stays!" }
+                    ],
+                    speak: "Ich lerne Deutsch. Heute lerne ich Deutsch.",
+                    caption: "<strong>Golden Rule:</strong> If time moves to Position 1, the subject jumps behind the verb."
+                },
+                {
+                    tag: "CHAPTER III · VERB ENDINGS",
+                    title: "Regular Present Tense Pattern",
+                    note: "Remove '-en' from the infinitive (lernen → lern-) and add the personal ending.",
+                    cards: [
+                        { main: "ich lerne  (-e)", sub: "du lernst  (-st)" },
+                        { main: "er / sie lernt  (-t)", sub: "wir / sie lernen  (-en)" }
+                    ],
+                    speak: "Ich lerne. Du lernst. Er lernt. Wir lernen.",
+                    caption: "<strong>Shortcut:</strong> Memorize the pattern E – ST – T – EN."
+                },
+                {
+                    tag: "CHAPTER IV · SEIN & HABEN",
+                    title: "The Two Essential Verbs",
+                    note: "These two irregular verbs power almost half of everyday A1 conversation.",
+                    cards: [
+                        { main: "sein: ich bin · du bist · er ist", sub: "to be (Identity & State)" },
+                        { main: "haben: ich habe · du hast · er hat", sub: "to have (Possession)" }
+                    ],
+                    speak: "Ich bin bereit. Du bist da. Ich habe Zeit. Er hat ein Buch.",
+                    caption: "<strong>Practice:</strong> Combine both in daily sentences about yourself."
+                },
+                {
+                    tag: "CHAPTER V · NEGATION",
+                    title: "Negation: kein vs. nicht",
+                    note: "Use 'kein' before nouns (replaces 'ein'). Use 'nicht' for verbs, adjectives, and names.",
+                    cards: [
+                        { main: "Ich habe kein Buch.", sub: "kein + noun (no / not a)" },
+                        { main: "Ich komme heute nicht.", sub: "nicht + verb / adjective" }
+                    ],
+                    speak: "Ich habe kein Buch. Ich komme heute nicht.",
+                    caption: "<strong>Quick test:</strong> Negating a noun with 'ein'? Swap it for 'kein'."
+                }
+            ]
+        },
+        "Lesen": {
+            label: "Lesen",
+            subtitle: "Smart Reading Strategies (A1)",
+            scenes: [
+                {
+                    tag: "CHAPTER I · CAPITAL NOUNS",
+                    title: "Every German Noun Is Capitalized",
+                    note: "Use capital letters as visual anchors to spot the main objects in any sentence fast.",
+                    cards: [
+                        { main: "Der Zug fährt nach Berlin.", sub: "Nouns: Zug, Berlin" },
+                        { main: "Am Morgen trinkt er Kaffee.", sub: "Nouns: Morgen, Kaffee" }
+                    ],
+                    speak: "Der Zug fährt nach Berlin. Am Morgen trinkt er Kaffee.",
+                    caption: "<strong>Reading trick:</strong> Capitalized words immediately reveal the 'who' and 'what'."
+                },
+                {
+                    tag: "CHAPTER II · SCANNING",
+                    title: "Scan for W-Questions First",
+                    note: "Before translating every word, hunt for Wer (Who), Wann (When), and Wo (Where).",
+                    cards: [
+                        { main: "Wann?  →  um acht Uhr", sub: "Time & Dates" },
+                        { main: "Wo?  →  am Bahnhof", sub: "Places & Addresses" },
+                        { main: "Was?  →  ein Termin", sub: "Main Event" }
+                    ],
+                    speak: "Der Termin ist um acht Uhr am Bahnhof.",
+                    caption: "<strong>Exam & life skill:</strong> You rarely need 100% of words to understand the message."
+                },
+                {
+                    tag: "CHAPTER III · COMPOUND WORDS",
+                    title: "Break Long Words from the Right",
+                    note: "German stacks words together. The LAST piece gives the core meaning and article.",
+                    cards: [
+                        { main: "Haus + Tür = die Haustür", sub: "House + door → front door" },
+                        { main: "Früh + Stück = das Frühstück", sub: "Early + piece → breakfast" }
+                    ],
+                    speak: "Die Haustür. Das Frühstück.",
+                    caption: "<strong>Decode fast:</strong> Split long German nouns into small pieces you already know."
+                },
+                {
+                    tag: "CHAPTER IV · ARCHIVE WORKFLOW",
+                    title: "Read Actively in Your Archive",
+                    note: "Read the whole line once, double-click only the blocking word, and save it.",
+                    cards: [
+                        { main: "1. Read full sentence", sub: "Guess meaning from context" },
+                        { main: "2. Double-click word", sub: "Check syllables, audio & save" }
+                    ],
+                    speak: "Lesen macht sicher und stark.",
+                    caption: "<strong>Tip:</strong> Double-clicking any German word in your notes opens its audio card."
+                }
+            ]
+        },
+        "Hören": {
+            label: "Hören",
+            subtitle: "Active Listening Method (A1)",
+            scenes: [
+                {
+                    tag: "CHAPTER I · KEYWORDS",
+                    title: "Catch Anchors, Not Every Syllable",
+                    note: "Focus on stressed words: numbers, times, places, and negation ('nicht / kein').",
+                    cards: [
+                        { main: "Der Zug kommt um neun Uhr.", sub: "Anchors: Zug · neun Uhr" },
+                        { main: "Das Büro ist heute geschlossen.", sub: "Anchors: Büro · geschlossen" }
+                    ],
+                    speak: "Der Zug kommt um neun Uhr. Das Büro ist heute geschlossen.",
+                    caption: "<strong>Focus:</strong> Native speakers stress the most important information words."
+                },
+                {
+                    tag: "CHAPTER II · SPEED LADDER",
+                    title: "The 3-Speed Listening Ladder",
+                    note: "Train your ear cleanly by stepping speed upward across three passes.",
+                    cards: [
+                        { main: "Pass 1: 0.4x (Slow)", sub: "Hear every consonant clearly" },
+                        { main: "Pass 2: 0.7x (Study)", sub: "Connect rhythm & phrases" },
+                        { main: "Pass 3: 1.0x (Natural)", sub: "Match real native flow" }
+                    ],
+                    speak: "Langsam hören, dann schneller verstehen.",
+                    caption: "<strong>Try it:</strong> Use the speed button at the bottom left to step up gradually."
+                },
+                {
+                    tag: "CHAPTER III · PHRASES",
+                    title: "High-Frequency Audio Phrases",
+                    note: "Train your ear to recognize these everyday openers instantly at natural speed.",
+                    cards: [
+                        { main: "Entschuldigung...", sub: "Excuse me..." },
+                        { main: "Wie spät ist es?", sub: "What time is it?" },
+                        { main: "Noch einmal, bitte.", sub: "One more time, please." }
+                    ],
+                    speak: "Entschuldigung. Wie spät ist es? Noch einmal, bitte.",
+                    caption: "<strong>Recognition:</strong> Hear these as single chunks rather than separate words."
+                }
+            ]
+        },
+        "Schreiben": {
+            label: "Schreiben",
+            subtitle: "Clean A1 Writing Structure",
+            scenes: [
+                {
+                    tag: "CHAPTER I · SENTENCE BUILDER",
+                    title: "Keep Sentences Short & Solid",
+                    note: "One clear idea per sentence beats one long, tangled sentence every time.",
+                    cards: [
+                        { main: "Ich wohne in München.", sub: "Subject + Verb + Place" },
+                        { main: "Ich lerne jeden Tag Deutsch.", sub: "Subject + Verb + Time + Object" }
+                    ],
+                    speak: "Ich wohne in München. Ich lerne jeden Tag Deutsch.",
+                    caption: "<strong>Clarity first:</strong> Short correct sentences score highest and sound natural."
+                },
+                {
+                    tag: "CHAPTER II · MESSAGE FRAME",
+                    title: "Ready-to-Use Message Template",
+                    note: "Every short A1 email or note follows three predictable parts.",
+                    cards: [
+                        { main: "Hallo Anna,", sub: "1. Friendly Greeting" },
+                        { main: "Ich komme am Montag um zehn Uhr.", sub: "2. Clear Purpose & Time" },
+                        { main: "Viele Grüße", sub: "3. Warm Closing" }
+                    ],
+                    speak: "Hallo Anna, ich komme am Montag um zehn Uhr. Viele Grüße.",
+                    caption: "<strong>Template:</strong> Swap the name, day, and time for almost any everyday note."
+                },
+                {
+                    tag: "CHAPTER III · 3-SECOND CHECK",
+                    title: "Final Proofread Checklist",
+                    note: "Before finishing any note, scan your text for these three exact items.",
+                    cards: [
+                        { main: "Capital Letters", sub: "Start of sentence + ALL nouns" },
+                        { main: "Verb Position & Ending", sub: "Slot 2 + matches ich/du/er" },
+                        { main: "Punctuation", sub: "Period (.) or Question mark (?)" }
+                    ],
+                    speak: "Kurz schreiben, klar prüfen.",
+                    caption: "<strong>Pro tip:</strong> Capitalizing nouns fixes the #1 beginner writing mistake."
+                }
+            ]
+        },
+        "Sprechen": {
+            label: "Sprechen",
+            subtitle: "Confident Speaking Framework (A1)",
+            scenes: [
+                {
+                    tag: "CHAPTER I · INTRO",
+                    title: "Your 20-Second Introduction",
+                    note: "Keep four clean lines ready so you always start conversations smoothly.",
+                    cards: [
+                        { main: "Hallo, ich heiße Alex.", sub: "Name" },
+                        { main: "Ich arbeite und studiere.", sub: "Work & Study" },
+                        { main: "Ich lerne gern Deutsch.", sub: "Goal / Hobby" }
+                    ],
+                    speak: "Hallo, ich heiße Alex. Ich arbeite und studiere. Ich lerne gern Deutsch.",
+                    caption: "<strong>Speak aloud:</strong> Replace 'Alex' with your name and practice 3 times."
+                },
+                {
+                    tag: "CHAPTER II · RESCUE LINES",
+                    title: "Polite Rescue Phrases",
+                    note: "Never freeze when someone speaks fast — use these natural German bridges.",
+                    cards: [
+                        { main: "Langsamer, bitte.", sub: "Slower, please." },
+                        { main: "Können Sie das wiederholen?", sub: "Could you repeat that?" },
+                        { main: "Ich verstehe das nicht.", sub: "I don't understand that." }
+                    ],
+                    speak: "Langsamer, bitte. Können Sie das wiederholen? Ich verstehe das nicht.",
+                    caption: "<strong>Confidence boost:</strong> Asking politely in German keeps the conversation in German."
+                },
+                {
+                    tag: "CHAPTER III · SHADOWING",
+                    title: "The 2-Minute Daily Drill",
+                    note: "Mouth muscles learn by speaking aloud, not silently in your head.",
+                    cards: [
+                        { main: "1. Hear a short line", sub: "Focus on melody & vowel length" },
+                        { main: "2. Echo immediately", sub: "Match the narrator's rhythm" }
+                    ],
+                    speak: "Guten Morgen. Heute ist ein guter Tag.",
+                    caption: "<strong>Daily routine:</strong> 2 minutes of loud shadowing beats 20 minutes of silent reading."
+                }
+            ]
+        },
+        "Story": {
+            label: "Story",
+            subtitle: "How to Study Daily German Stories",
+            scenes: [
+                {
+                    tag: "CHAPTER I · IMMERSION",
+                    title: "Why Short Stories Build Fluency",
+                    note: "Stories lock vocabulary into memorable scenes instead of isolated word lists.",
+                    cards: [
+                        { main: "10 Short A1 Lines", sub: "Bite-sized daily reading" },
+                        { main: "Human Neural Voice", sub: "Natural German rhythm" }
+                    ],
+                    speak: "Geschichten machen die Sprache lebendig.",
+                    caption: "<strong>Method:</strong> One short classic story per day builds intuition fast."
+                },
+                {
+                    tag: "CHAPTER II · 3-STEP ROUTINE",
+                    title: "Your Daily 5-Minute Story Routine",
+                    note: "Follow these three steps whenever you open the Story tab.",
+                    cards: [
+                        { main: "1. Listen at 0.7x", sub: "Follow German lines first" },
+                        { main: "2. Double-click words", sub: "Open phonetic guide & Save" },
+                        { main: "3. Read aloud", sub: "Shadow the full story once" }
+                    ],
+                    speak: "Zuerst hören, dann lesen, dann laut sprechen.",
+                    caption: "<strong>Best practice:</strong> Check the English translation only after your first read."
+                },
+                {
+                    tag: "CHAPTER III · LIVE SAMPLE",
+                    title: "Sample Shadowing Line",
+                    note: "Listen to the clear pacing and repeat the sentence with crisp consonants.",
+                    cards: [
+                        { main: "Am Morgen klingelt der Wecker.", sub: "In the morning the alarm clock rings." },
+                        { main: "Er öffnet die Augen im Zimmer.", sub: "He opens his eyes in the room." }
+                    ],
+                    speak: "Am Morgen klingelt der Wecker. Er öffnet die Augen im Zimmer.",
+                    caption: "<strong>Ready:</strong> Close this guide and try today's full story right below."
+                }
+            ]
+        }
+    };
+
+    var state = {
+        cat: DEFAULT_CAT,
+        sceneIdx: 0,
+        playing: false,
+        pausedMidScene: false,
+        speed: 0.7,
+        speeds: [0.1, 0.4, 0.7, 1.0],
+        audioLoading: false,
+        audioStarted: false,
+        audioEnded: false,
+        audioDur: 0,
+        fallbackMode: false,
+        fallbackStartTs: 0,
+        fallbackElapsed: 0,
+        fallbackDurMs: 5500,
+        rafId: null,
+        advanceTimer: null,
+        reqSeq: 0,
+        audioEl: null,
+        urlCache: {}
+    };
+
+    function getPack() {
+        return VIDEO_LIBRARY[state.cat] || VIDEO_LIBRARY["Alphabet"];
+    }
+
+    function cacheKey(rateVal, text) {
+        return rateVal.toFixed(1) + "|" + String(text || "").trim();
+    }
+
+    function ensureAudioEl() {
+        if (!state.audioEl) {
+            state.audioEl = new Audio();
+            state.audioEl.preload = "auto";
+        }
+        return state.audioEl;
+    }
+
+    function unlockSafariAudio() {
+        var el = ensureAudioEl();
+        if (el.__unlocked) return;
+        try {
+            el.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+            var p = el.play();
+            if (p && typeof p.then === "function") {
+                p.then(function() {
+                    el.pause();
+                    el.__unlocked = true;
+                }).catch(function() {});
+            }
+        } catch (e) {}
+    }
+
+    function clearTimersAndResetAudio() {
+        state.reqSeq++;
+        if (state.advanceTimer) {
+            clearTimeout(state.advanceTimer);
+            state.advanceTimer = null;
+        }
+        if (state.audioEl) {
+            state.audioEl.onloadedmetadata = null;
+            state.audioEl.onplaying = null;
+            state.audioEl.onended = null;
+            state.audioEl.onerror = null;
+            try { state.audioEl.pause(); state.audioEl.currentTime = 0; } catch (e) {}
+        }
+        if (typeof stopFullStoryClean === "function") {
+            try { stopFullStoryClean(); } catch (e) {}
+        }
+    }
+
+    function fetchVoiceUrl(text, rateVal) {
+        var clean = String(text || "").trim();
+        var key = cacheKey(rateVal, clean);
+        if (state.urlCache[key]) {
+            return Promise.resolve(state.urlCache[key]);
+        }
+        var apiUrl = "speak.php?rate=" + encodeURIComponent(rateVal.toFixed(1)) + "&text=" + encodeURIComponent(clean);
+        return fetch(apiUrl)
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data && data.ok && data.audio_url) {
+                    state.urlCache[key] = data.audio_url;
+                    return data.audio_url;
+                }
+                return null;
+            })
+            .catch(function() { return null; });
+    }
+
+    function prefetchNextScene() {
+        var pack = getPack();
+        var nextIdx = state.sceneIdx + 1;
+        if (nextIdx >= pack.scenes.length) return;
+        var nextSc = pack.scenes[nextIdx];
+        if (nextSc && nextSc.speak) {
+            fetchVoiceUrl(nextSc.speak, state.speed);
+        }
+    }
+
+    function renderCatPills() {
+        var strip = document.getElementById("deVidCatStrip");
+        if (!strip) return;
+        strip.innerHTML = "";
+        Object.keys(VIDEO_LIBRARY).forEach(function(key) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "de-vid-cat-pill" + (key === state.cat ? " active" : "");
+            b.textContent = VIDEO_LIBRARY[key].label;
+            b.onclick = function() {
+                selectVideoCategory(key, true);
+            };
+            strip.appendChild(b);
+        });
+    }
+
+    function renderChapters() {
+        var wrap = document.getElementById("deVidChapters");
+        var pack = getPack();
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        pack.scenes.forEach(function(sc, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "de-vid-chap-dot" + (idx === state.sceneIdx ? " active" : "");
+            b.textContent = (idx + 1) + "";
+            b.title = sc.title;
+            b.onclick = function() {
+                unlockSafariAudio();
+                goToScene(idx, true);
+            };
+            wrap.appendChild(b);
+        });
+    }
+
+    function updateMetaUI() {
+        var pack = getPack();
+        var sc = pack.scenes[state.sceneIdx] || pack.scenes[0];
+        var titleEl = document.getElementById("deCatVideoTitle");
+        var capEl = document.getElementById("deVidCaption");
+        var scLbl = document.getElementById("deVidSceneLabel");
+        var playIcon = document.getElementById("deVidPlayIcon");
+        var speedBtn = document.getElementById("deVidSpeedBtn");
+
+        if (titleEl) titleEl.textContent = pack.label + " — Classic Video Guide";
+        if (capEl) capEl.innerHTML = sc.caption;
+        if (scLbl) scLbl.textContent = "Scene " + (state.sceneIdx + 1) + "/" + pack.scenes.length;
+        if (playIcon) playIcon.innerHTML = state.playing ? "&#10074;&#10074;" : "&#9654;";
+        if (speedBtn) speedBtn.textContent = state.speed.toFixed(1) + "x";
+
+        var dots = document.querySelectorAll("#deVidChapters .de-vid-chap-dot");
+        dots.forEach(function(d, i) {
+            d.classList.toggle("active", i === state.sceneIdx);
+        });
+    }
+
+    function wrapLines(ctx, text, maxWidth) {
+        var words = String(text || "").split(/\s+/);
+        var lines = [];
+        var line = "";
+        for (var i = 0; i < words.length; i++) {
+            var test = line ? (line + " " + words[i]) : words[i];
+            if (ctx.measureText(test).width > maxWidth && line) {
+                lines.push(line);
+                line = words[i];
+            } else {
+                line = test;
+            }
+        }
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    function drawCornerOrnament(ctx, x, y, dx, dy) {
+        ctx.save();
+        ctx.strokeStyle = "#d4aa52";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + dy * 24);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + dx * 24, y);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(245, 213, 138, 0.75)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x + dx * 6, y + dy * 18);
+        ctx.lineTo(x + dx * 6, y + dy * 6);
+        ctx.lineTo(x + dx * 18, y + dy * 6);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f5d58a";
+        ctx.beginPath();
+        ctx.arc(x + dx * 6, y + dy * 6, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function formatClock(sec) {
+        var s = Math.max(0, Math.floor(sec || 0));
+        var mm = Math.floor(s / 60);
+        var ss = s % 60;
+        return mm + ":" + (ss < 10 ? "0" + ss : ss);
+    }
+
+    function getSyncTiming(nowTs) {
+        if (state.audioStarted && state.audioEl && isFinite(state.audioEl.duration) && state.audioEl.duration > 0) {
+            var dur = state.audioEl.duration;
+            var cur = state.audioEnded ? dur : Math.max(0, Math.min(dur, state.audioEl.currentTime || 0));
+            return {
+                curSec: cur,
+                durSec: dur,
+                frac: Math.max(0, Math.min(1, cur / dur)),
+                speaking: state.playing && !state.audioEnded && !state.audioEl.paused
+            };
+        }
+        if (state.fallbackMode) {
+            var elapsed = state.playing ? (nowTs - state.fallbackStartTs) : state.fallbackElapsed;
+            var fDur = state.fallbackDurMs / 1000;
+            var fCur = Math.max(0, Math.min(fDur, elapsed / 1000));
+            return {
+                curSec: fCur,
+                durSec: fDur,
+                frac: Math.max(0, Math.min(1, fCur / fDur)),
+                speaking: state.playing && fCur < fDur
+            };
+        }
+        return {
+            curSec: 0,
+            durSec: state.audioDur || 0,
+            frac: state.audioEnded ? 1 : 0,
+            speaking: false
+        };
+    }
+
+    function drawFrame(nowTs) {
+        var canvas = document.getElementById("deCatVideoCanvas");
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var targetW = Math.round(rect.width * dpr);
+        var targetH = Math.round(rect.height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+        }
+
+        var ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        var W = rect.width;
+        var H = rect.height;
+
+        var pack = getPack();
+        var sc = pack.scenes[state.sceneIdx] || pack.scenes[0];
+        var sync = getSyncTiming(nowTs);
+        var waveT = nowTs / 1000;
+
+        // 1. خلفية مخملية عنابية كلاسيكية
+        var bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.1, W * 0.5, H * 0.5, W * 0.72);
+        bgGrad.addColorStop(0, "#4e0d18");
+        bgGrad.addColorStop(0.65, "#32070e");
+        bgGrad.addColorStop(1, "#1e0308");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. بطاقة الورق الكريمي الأرشيفي داخل الإطار الذهبي
+        var pad = Math.round(W * 0.036);
+        var innerX = pad;
+        var innerY = pad;
+        var innerW = W - pad * 2;
+        var innerH = H - pad * 2;
+
+        ctx.fillStyle = "#faf4e6";
+        ctx.fillRect(innerX, innerY, innerW, innerH);
+
+        var paperGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, innerH * 0.25, W * 0.5, H * 0.5, innerW * 0.65);
+        paperGrad.addColorStop(0, "rgba(255,252,245,0)");
+        paperGrad.addColorStop(1, "rgba(181,142,74,0.16)");
+        ctx.fillStyle = paperGrad;
+        ctx.fillRect(innerX, innerY, innerW, innerH);
+
+        ctx.strokeStyle = "#c99a3e";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(innerX + 2, innerY + 2, innerW - 4, innerH - 4);
+        ctx.strokeStyle = "rgba(201, 154, 62, 0.55)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(innerX + 7, innerY + 7, innerW - 14, innerH - 14);
+
+        drawCornerOrnament(ctx, innerX + 12, innerY + 12, 1, 1);
+        drawCornerOrnament(ctx, innerX + innerW - 12, innerY + 12, -1, 1);
+        drawCornerOrnament(ctx, innerX + 12, innerY + innerH - 12, 1, -1);
+        drawCornerOrnament(ctx, innerX + innerW - 12, innerY + innerH - 12, -1, -1);
+
+        ctx.textAlign = "center";
+
+        // تاج الفصل
+        ctx.font = "700 " + Math.max(10, Math.round(W * 0.015)) + "px system-ui, -apple-system, sans-serif";
+        ctx.fillStyle = "#8a6830";
+        ctx.fillText(sc.tag + "  ·  DEUTSCHAKADEMIE A1", W / 2, innerY + H * 0.105);
+
+        ctx.strokeStyle = "rgba(201, 154, 62, 0.65)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.30, innerY + H * 0.125);
+        ctx.lineTo(W * 0.70, innerY + H * 0.125);
+        ctx.stroke();
+
+        // العنوان الرئيسي
+        var titleSize = Math.max(16, Math.round(W * 0.036));
+        ctx.font = "700 " + titleSize + "px Georgia, 'Times New Roman', serif";
+        ctx.fillStyle = "#3c0811";
+        ctx.fillText(sc.title, W / 2, innerY + H * 0.21);
+
+        // الملاحظة التوضيحية
+        var noteSize = Math.max(11, Math.round(W * 0.019));
+        ctx.font = "italic " + noteSize + "px Georgia, 'Times New Roman', serif";
+        ctx.fillStyle = "#5c4223";
+        var noteLines = wrapLines(ctx, sc.note, innerW * 0.80);
+        noteLines.slice(0, 2).forEach(function(ln, idx) {
+            ctx.fillText(ln, W / 2, innerY + H * 0.28 + idx * (noteSize * 1.35));
+        });
+
+        // بطاقات الأمثلة متزامنة 100% مع توقيت الصوت الفعلي
+        var cards = sc.cards || [];
+        var count = cards.length;
+        var cols = count <= 2 ? count : (count === 3 ? 3 : 2);
+        var rows = Math.ceil(count / cols);
+        var gridTop = innerY + H * 0.38;
+        var gridH = innerH - (H * 0.50);
+        var gapX = Math.round(W * 0.02);
+        var gapY = Math.round(H * 0.028);
+        var gridW = innerW * 0.86;
+        var startX = (W - gridW) / 2;
+        var cardW = (gridW - gapX * (cols - 1)) / cols;
+        var cardH = Math.min(H * 0.21, (gridH - gapY * (rows - 1)) / rows);
+
+        var activeIndex = -1;
+        var activeCardFill = 0;
+        if (count > 0 && (sync.speaking || state.pausedMidScene || state.audioEnded)) {
+            var scaled = sync.frac * count;
+            activeIndex = Math.min(count - 1, Math.floor(scaled));
+            activeCardFill = state.audioEnded ? 1 : Math.max(0, Math.min(1, scaled - activeIndex));
+        }
+
+        for (var i = 0; i < count; i++) {
+            var c = cards[i];
+            var col = i % cols;
+            var row = Math.floor(i / cols);
+            var cx = startX + col * (cardW + gapX);
+            var cy = gridTop + row * (cardH + gapY);
+
+            var isLit = (i === activeIndex);
+            var isDone = (activeIndex > -1 && i < activeIndex);
+
+            ctx.save();
+            ctx.fillStyle = isLit ? "#fff9eb" : (isDone ? "#f8f0dc" : "#f3e8ce");
+            ctx.strokeStyle = isLit ? "#3c0811" : "#c99a3e";
+            ctx.lineWidth = isLit ? 2.2 : 1.2;
+
+            ctx.beginPath();
+            if (ctx.roundRect) {
+                ctx.roundRect(cx, cy, cardW, cardH, 6);
+            } else {
+                ctx.rect(cx, cy, cardW, cardH);
+            }
+            ctx.fill();
+            ctx.stroke();
+
+            // شريط تزامن ذهبي ناعم أسفل البطاقة النشطة يتحرك مع صوت المتحدث
+            if (isLit) {
+                var barPad = 6;
+                var barW = Math.max(0, (cardW - barPad * 2) * activeCardFill);
+                ctx.fillStyle = "rgba(201, 154, 62, 0.28)";
+                ctx.fillRect(cx + barPad, cy + cardH - 5, cardW - barPad * 2, 3);
+                ctx.fillStyle = "#3c0811";
+                ctx.fillRect(cx + barPad, cy + cardH - 5, barW, 3);
+            }
+
+            var mainSize = Math.max(12, Math.round(W * (cols === 3 ? 0.021 : 0.024)));
+            ctx.font = "700 " + mainSize + "px Georgia, 'Times New Roman', serif";
+            ctx.fillStyle = isLit ? "#3c0811" : "#4a1c22";
+            ctx.textAlign = "center";
+            ctx.fillText(c.main, cx + cardW / 2, cy + cardH * 0.44, cardW - 16);
+
+            var subSize = Math.max(10, Math.round(W * 0.0155));
+            ctx.font = "500 " + subSize + "px system-ui, -apple-system, sans-serif";
+            ctx.fillStyle = "#6b502a";
+            ctx.fillText(c.sub, cx + cardW / 2, cy + cardH * 0.74, cardW - 16);
+            ctx.restore();
+        }
+
+        // مؤشر الموجات الصوتية أو حالة التجهيز أسفل المشهد
+        var baseBarY = innerY + innerH - 16;
+        if (state.playing && state.audioLoading) {
+            ctx.font = "italic 600 " + Math.max(11, Math.round(W * 0.016)) + "px Georgia, serif";
+            ctx.fillStyle = "#7a5c2e";
+            ctx.fillText("Syncing native voice...", W / 2, baseBarY - 2);
+        } else {
+            var barCount = 9;
+            var centerBarX = W / 2;
+            for (var b = 0; b < barCount; b++) {
+                var offset = (b - (barCount - 1) / 2) * 8;
+                var amp = sync.speaking
+                    ? (4 + Math.abs(Math.sin(waveT * 8.0 + b * 0.85)) * 10)
+                    : 3;
+                ctx.fillStyle = sync.speaking ? "#3c0811" : "rgba(201,154,62,0.55)";
+                ctx.fillRect(centerBarX + offset - 2, baseBarY - amp, 4, amp);
+            }
+        }
+
+        // زر التشغيل الوسطي عند الإيقاف
+        if (!state.playing) {
+            ctx.save();
+            ctx.fillStyle = "rgba(60, 8, 17, 0.86)";
+            ctx.beginPath();
+            ctx.arc(W / 2, H / 2, Math.min(34, W * 0.055), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#f5d58a";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            var triR = Math.min(13, W * 0.022);
+            ctx.fillStyle = "#f5d58a";
+            ctx.beginPath();
+            ctx.moveTo(W / 2 - triR * 0.55, H / 2 - triR * 0.85);
+            ctx.lineTo(W / 2 + triR * 0.95, H / 2);
+            ctx.lineTo(W / 2 - triR * 0.55, H / 2 + triR * 0.85);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        ctx.restore();
+
+        // تحديث شريط التقدم والعداد بالتوقيت الحقيقي للصوت
+        var fillEl = document.getElementById("deVidProgressFill");
+        var timeEl = document.getElementById("deVidTimeLabel");
+        var overallPct = ((state.sceneIdx + sync.frac) / pack.scenes.length) * 100;
+        if (fillEl) fillEl.style.width = Math.min(100, Math.max(0, overallPct)).toFixed(1) + "%";
+        if (timeEl) {
+            if (sync.durSec > 0) {
+                timeEl.textContent = formatClock(sync.curSec) + " / " + formatClock(sync.durSec);
+            } else {
+                timeEl.textContent = state.audioLoading ? "0:00" : "0:00";
+            }
+        }
+    }
+
+    function loop(ts) {
+        drawFrame(ts);
+        if (state.playing) {
+            if (state.fallbackMode && (ts - state.fallbackStartTs) >= state.fallbackDurMs) {
+                scheduleNextScene();
+                return;
+            }
+            state.rafId = requestAnimationFrame(loop);
+        }
+    }
+
+    function scheduleNextScene() {
+        if (!state.playing) return;
+        if (state.advanceTimer) clearTimeout(state.advanceTimer);
+        state.advanceTimer = setTimeout(function() {
+            if (!state.playing) return;
+            var pack = getPack();
+            if (state.sceneIdx + 1 < pack.scenes.length) {
+                goToScene(state.sceneIdx + 1, true);
+            } else {
+                state.playing = false;
+                state.pausedMidScene = false;
+                state.audioEnded = true;
+                if (state.rafId) cancelAnimationFrame(state.rafId);
+                updateMetaUI();
+                drawFrame(performance.now());
+            }
+        }, 700);
+    }
+
+    function startFallbackTimer() {
+        state.audioLoading = false;
+        state.audioStarted = false;
+        state.fallbackMode = true;
+        state.fallbackStartTs = performance.now();
+        state.fallbackElapsed = 0;
+    }
+
+    function playSceneVoiceSynced(sceneObj) {
+        clearTimersAndResetAudio();
+        var mySeq = state.reqSeq;
+
+        state.audioLoading = true;
+        state.audioStarted = false;
+        state.audioEnded = false;
+        state.audioDur = 0;
+        state.fallbackMode = false;
+        state.pausedMidScene = false;
+
+        if (!sceneObj || !sceneObj.speak) {
+            startFallbackTimer();
+            return;
+        }
+
+        var r = state.speed;
+        var targetPlaybackRate = (r <= 0.2) ? 0.82 : 1.0;
+
+        fetchVoiceUrl(sceneObj.speak, r).then(function(audioUrl) {
+            if (mySeq !== state.reqSeq || !state.playing) return;
+            if (!audioUrl) {
+                startFallbackTimer();
+                return;
+            }
+
+            var el = ensureAudioEl();
+            el.onloadedmetadata = function() {
+                if (mySeq !== state.reqSeq) return;
+                el.playbackRate = targetPlaybackRate;
+                if (isFinite(el.duration) && el.duration > 0) {
+                    state.audioDur = el.duration;
+                }
+            };
+            el.onplaying = function() {
+                if (mySeq !== state.reqSeq) return;
+                el.playbackRate = targetPlaybackRate;
+                state.audioLoading = false;
+                state.audioStarted = true;
+                state.audioEnded = false;
+                prefetchNextScene();
+            };
+            el.onended = function() {
+                if (mySeq !== state.reqSeq) return;
+                state.audioLoading = false;
+                state.audioEnded = true;
+                scheduleNextScene();
+            };
+            el.onerror = function() {
+                if (mySeq !== state.reqSeq) return;
+                startFallbackTimer();
+            };
+
+            el.src = audioUrl;
+            el.load();
+            el.playbackRate = targetPlaybackRate;
+            var playPromise = el.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise.then(function() {
+                    if (mySeq !== state.reqSeq) return;
+                    el.playbackRate = targetPlaybackRate;
+                }).catch(function() {
+                    if (mySeq !== state.reqSeq) return;
+                    startFallbackTimer();
+                });
+            }
+        });
+    }
+
+    function goToScene(idx, autoPlay) {
+        var pack = getPack();
+        state.sceneIdx = Math.max(0, Math.min(pack.scenes.length - 1, idx));
+        state.pausedMidScene = false;
+        state.audioLoading = false;
+        state.audioStarted = false;
+        state.audioEnded = false;
+        state.fallbackMode = false;
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+
+        if (autoPlay) {
+            state.playing = true;
+            updateMetaUI();
+            playSceneVoiceSynced(pack.scenes[state.sceneIdx]);
+            state.rafId = requestAnimationFrame(loop);
+        } else {
+            state.playing = false;
+            clearTimersAndResetAudio();
+            updateMetaUI();
+            drawFrame(performance.now());
+        }
+    }
+
+    function selectVideoCategory(catKey, autoPlay) {
+        state.cat = VIDEO_LIBRARY[catKey] ? catKey : "Alphabet";
+        renderCatPills();
+        renderChapters();
+        if (autoPlay) unlockSafariAudio();
+        goToScene(0, !!autoPlay);
+    }
+
+    window.openCategoryVideoModal = function(catKey) {
+        var modal = document.getElementById("deCatVideoModal");
+        if (!modal) return;
+        unlockSafariAudio();
+        modal.style.display = "flex";
+        var targetCat = VIDEO_LIBRARY[catKey] ? catKey : DEFAULT_CAT;
+        selectVideoCategory(targetCat, true);
+    };
+
+    window.closeCategoryVideoModal = function() {
+        var modal = document.getElementById("deCatVideoModal");
+        state.playing = false;
+        state.pausedMidScene = false;
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+        clearTimersAndResetAudio();
+        if (modal) modal.style.display = "none";
+    };
+
+    window.deVidTogglePlay = function() {
+        unlockSafariAudio();
+        var pack = getPack();
+
+        if (state.playing) {
+            state.playing = false;
+            state.pausedMidScene = true;
+            if (state.advanceTimer) {
+                clearTimeout(state.advanceTimer);
+                state.advanceTimer = null;
+            }
+            if (state.rafId) cancelAnimationFrame(state.rafId);
+            if (state.fallbackMode) {
+                state.fallbackElapsed = performance.now() - state.fallbackStartTs;
+            } else if (state.audioEl && !state.audioEl.paused) {
+                try { state.audioEl.pause(); } catch (e) {}
+            }
+            updateMetaUI();
+            drawFrame(performance.now());
+            return;
+        }
+
+        // استكمال من نفس اللحظة إذا تم الإيقاف المؤقت في منتصف المشهد
+        if (state.pausedMidScene && state.audioStarted && !state.audioEnded && state.audioEl) {
+            state.playing = true;
+            state.pausedMidScene = false;
+            updateMetaUI();
+            var targetPlaybackRate = (state.speed <= 0.2) ? 0.82 : 1.0;
+            state.audioEl.playbackRate = targetPlaybackRate;
+            state.audioEl.play().catch(function() {});
+            state.rafId = requestAnimationFrame(loop);
+            return;
+        }
+
+        if (state.pausedMidScene && state.fallbackMode) {
+            state.playing = true;
+            state.pausedMidScene = false;
+            state.fallbackStartTs = performance.now() - state.fallbackElapsed;
+            updateMetaUI();
+            state.rafId = requestAnimationFrame(loop);
+            return;
+        }
+
+        if (state.sceneIdx >= pack.scenes.length - 1 && state.audioEnded) {
+            goToScene(0, true);
+        } else {
+            goToScene(state.sceneIdx, true);
+        }
+    };
+
+    window.deVidStep = function(delta) {
+        unlockSafariAudio();
+        var pack = getPack();
+        var next = (state.sceneIdx + delta + pack.scenes.length) % pack.scenes.length;
+        goToScene(next, true);
+    };
+
+    window.deVidReplay = function() {
+        unlockSafariAudio();
+        goToScene(0, true);
+    };
+
+    window.deVidCycleSpeed = function() {
+        var idx = state.speeds.indexOf(state.speed);
+        state.speed = state.speeds[(idx + 1) % state.speeds.length];
+        updateMetaUI();
+        if (state.playing || state.pausedMidScene) {
+            unlockSafariAudio();
+            goToScene(state.sceneIdx, true);
+        }
+    };
+
+    window.deVidSeekClick = function(ev) {
+        var bar = document.getElementById("deVidProgressBar");
+        if (!bar) return;
+        var r = bar.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(0.999, (ev.clientX - r.left) / r.width));
+        var pack = getPack();
+        var targetScene = Math.floor(ratio * pack.scenes.length);
+        unlockSafariAudio();
+        goToScene(targetScene, true);
+    };
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            var modal = document.getElementById("deCatVideoModal");
+            if (modal && modal.style.display !== "none") {
+                window.closeCategoryVideoModal();
+            }
+        }
+    });
+})();
+
+</script>
+
+
+    <script src="global_search_widget.js"></script>
+
+    <script src="sync_engine.js"></script>
+
+    <script src="powerups_ux.js?v=4"></script>
+
+    <script src="gen3_ux.js?v=6"></script>
+
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

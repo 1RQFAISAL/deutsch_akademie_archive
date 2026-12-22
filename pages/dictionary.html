@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie — Trilingual Advanced Lexicon (DE · EN · AR | A1–C2)</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <style>
+        .lx-shell { max-width: 1180px; margin: 18px auto 36px; padding: 0 14px; font-family: system-ui, -apple-system, sans-serif; color: #2c1412; }
+        .lx-hero { background: #faf4e6; border: 2px solid #c99a3e; border-radius: 10px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.22); margin-bottom: 16px; }
+        .lx-title-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .lx-title { font-family: Georgia, serif; font-size: 25px; color: #3c0811; margin: 0; }
+        .lx-sub { font-size: 12.5px; color: #6b4e24; margin-top: 2px; }
+        .lx-search-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lx-inp { flex: 1; min-width: 240px; background: #fffdf8; border: 2px solid #c99a3e; border-radius: 7px; padding: 11px 14px; font-size: 16px; font-family: Georgia, serif; color: #3c0811; outline: none; }
+        .lx-inp:focus { border-color: #3c0811; }
+        .lx-btn { background: #3c0811; color: #f7e7c1; border: 1.5px solid #26040a; border-radius: 7px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .lx-btn:hover { background: #5a1220; }
+        .lx-btn.light { background: #f5ecd6; color: #3c0811; border-color: #c99a3e; }
+        .lx-btn.light:hover { background: #ebdcb9; }
+        .lx-btn.mini { padding: 4px 10px; font-size: 12px; border-radius: 5px; }
+        .lx-samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; color: #6b4e24; }
+        .lx-chip { background: #f5ecd6; border: 1px solid #c99a3e; color: #3c0811; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .lx-chip:hover { background: #3c0811; color: #f7e7c1; }
+        .lx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+        .lx-card { background: #faf4e6; border: 1.5px solid #c99a3e; border-radius: 9px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+        .lx-sec-h { font-family: Georgia, serif; font-size: 17px; color: #3c0811; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1.5px dashed rgba(201,154,62,0.7); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .lx-headword { font-family: Georgia, serif; font-size: 32px; font-weight: 700; color: #3c0811; line-height: 1.2; }
+        .lx-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; border: 1px solid transparent; }
+        .lx-art-der { background: #1e4b7a; color: #fff; }
+        .lx-art-die { background: #8c2335; color: #fff; }
+        .lx-art-das { background: #266039; color: #fff; }
+        .lx-cefr-A1, .lx-cefr-A2 { background: #e2f3e6; color: #1a5429; border-color: #6ab07c; }
+        .lx-cefr-B1, .lx-cefr-B2 { background: #fff1cf; color: #7a4b00; border-color: #d4a13e; }
+        .lx-cefr-C1, .lx-cefr-C2 { background: #f8dfe4; color: #7c1325; border-color: #c76275; }
+        .lx-meta-pill { background: #f3e8cf; color: #4a3319; border: 1px solid #d4aa52; border-radius: 5px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+        .lx-tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+        .lx-tr-box { background: #fdf9f0; border: 1px solid #d4aa52; border-radius: 7px; padding: 10px 13px; }
+        .lx-ar { direction: rtl; text-align: right; font-family: 'SF Arabic', 'Geeza Pro', Tahoma, system-ui, sans-serif; line-height: 1.65; }
+        .lx-sense { background: #fdf9f0; border: 1px solid #dcc07e; border-left: 4px solid #3c0811; border-radius: 6px; padding: 11px 13px; margin-bottom: 9px; }
+        .lx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+        .lx-table th, .lx-table td { border: 1px solid #d4aa52; padding: 6px 9px; text-align: left; }
+        .lx-table th { background: #f1e3c4; color: #3c0811; font-weight: 700; }
+        .lx-parts-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+        .lx-part-box { background: #fdf9f0; border: 1.5px solid #c99a3e; border-radius: 7px; padding: 8px 11px; flex: 1; min-width: 150px; }
+        .lx-ex-row { background: #fdf9f0; border: 1px solid #d4aa52; border-radius: 6px; padding: 9px 12px; margin-bottom: 8px; }
+        .lx-vault-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px; background: #fdf9f0; border: 1px solid #dcc07e; border-radius: 6px; margin-bottom: 6px; cursor: pointer; }
+        .lx-vault-item:hover { border-color: #3c0811; background: #f5ecd6; }
+        .lx-lang-toggles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .lx-toggle-btn { background: #3c0811; color: #f7e7c1; border: 1px solid #3c0811; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        .lx-toggle-btn.off { background: #f5ecd6; color: #7a6238; border-color: #c99a3e; opacity: 0.7; }
+        body.lx-hide-ar .lx-ar-only { display: none !important; }
+        body.lx-hide-en .lx-en-only { display: none !important; }
+        body.de-night-mode .lx-shell { color: #f2e6ce; }
+        body.de-night-mode .lx-hero, body.de-night-mode .lx-card { background: #1d1215 !important; border-color: #9e7b38 !important; color: #f2e6ce !important; }
+        body.de-night-mode .lx-title, body.de-night-mode .lx-headword, body.de-night-mode .lx-sec-h { color: #f5d58a !important; }
+        body.de-night-mode .lx-inp { background: #120b0d !important; color: #f7e7c1 !important; border-color: #9e7b38 !important; }
+        body.de-night-mode .lx-tr-box, body.de-night-mode .lx-sense, body.de-night-mode .lx-part-box, body.de-night-mode .lx-ex-row, body.de-night-mode .lx-vault-item { background: #26171c !important; border-color: #8d6d31 !important; color: #f2e6ce !important; }
+        body.de-night-mode .lx-table th { background: #301d22 !important; color: #f5d58a !important; border-color: #8d6d31 !important; }
+        body.de-night-mode .lx-table td { border-color: #705729 !important; }
+        body.de-night-mode .lx-chip, body.de-night-mode .lx-meta-pill, body.de-night-mode .lx-btn.light { background: #2d1c21 !important; color: #f5e3ba !important; border-color: #9e7b38 !important; }
+        @media (max-width: 900px) { .lx-grid { grid-template-columns: 1fr; } .lx-tr-grid { grid-template-columns: 1fr; } }
+
+        /* === Layout Alignment & Global Reset Protection === */
+        main.lx-shell { display: block !important; width: auto !important; max-width: 1140px !important; margin: 18px auto 38px !important; padding: 0 18px !important; background: transparent !important; border: none !important; box-shadow: none !important; box-sizing: border-box !important; }
+        .lx-hero { display: block !important; width: 100% !important; max-width: none !important; margin: 0 0 16px 0 !important; padding: 18px 22px !important; box-sizing: border-box !important; float: none !important; }
+        .lx-title-row { display: flex !important; justify-content: space-between !important; align-items: center !important; flex-wrap: wrap !important; gap: 10px !important; margin-bottom: 13px !important; }
+        .lx-search-bar { display: flex !important; gap: 10px !important; flex-wrap: nowrap !important; width: 100% !important; align-items: stretch !important; }
+        .lx-search-bar .lx-inp { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
+        .lx-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) 315px !important; gap: 16px !important; align-items: start !important; width: 100% !important; margin: 0 !important; box-sizing: border-box !important; }
+        .lx-grid > #lxResultArea, .lx-grid > aside.lx-card { min-width: 0 !important; width: 100% !important; box-sizing: border-box !important; margin: 0 !important; }
+        .lx-card { width: 100% !important; box-sizing: border-box !important; }
+        .lx-vault-ctrl { display: flex !important; gap: 6px !important; align-items: center !important; margin-bottom: 10px !important; flex-wrap: nowrap !important; }
+        .lx-vault-ctrl select.lx-inp { flex: 1 1 auto !important; min-width: 0 !important; padding: 6px 8px !important; font-size: 12.5px !important; }
+        .lx-vault-ctrl button { flex: 0 0 auto !important; padding: 6px 10px !important; }
+        @media (max-width: 860px) { .lx-grid { grid-template-columns: 1fr !important; } .lx-search-bar { flex-wrap: wrap !important; } }
+
+        .lx-mode-tabs { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+        .lx-mode-tab { background: #f5ecd6; border: 1.5px solid #c99a3e; color: #3c0811; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .lx-mode-tab.active { background: #3c0811; color: #f7e7c1; border-color: #3c0811; }
+        .lx-jump-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(201,154,62,0.65); }
+        .lx-jump-link { background: #f5ecd6; border: 1px solid #c99a3e; color: #3c0811; border-radius: 5px; padding: 3px 9px; font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .lx-jump-link:hover { background: #3c0811; color: #f7e7c1; }
+        .lx-vault-del { background: transparent; border: 1px solid transparent; color: #8c2335; border-radius: 4px; padding: 0 5px; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.2; }
+        .lx-vault-del:hover { background: #fdeef0; border-color: #8c2335; }
+        .lx-cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+        .lx-quiz-opt { width: 100%; text-align: left; background: #fdf9f0; border: 1.5px solid #c99a3e; border-radius: 7px; padding: 10px 13px; cursor: pointer; font-size: 14px; color: #2c1412; }
+        .lx-quiz-opt:hover:not(:disabled) { background: #f3e8cf; border-color: #3c0811; }
+        .lx-quiz-opt.ok { background: #e3f4e6 !important; border-color: #266039 !important; color: #164725 !important; }
+        .lx-quiz-opt.bad { background: #fdecef !important; border-color: #8c2335 !important; color: #7a1224 !important; }
+        body.de-night-mode .lx-mode-tab, body.de-night-mode .lx-jump-link { background: #2d1c21 !important; color: #f5e3ba !important; border-color: #9e7b38 !important; }
+        body.de-night-mode .lx-mode-tab.active, body.de-night-mode .lx-jump-link:hover { background: #c99a3e !important; color: #1b0b0e !important; }
+        body.de-night-mode .lx-quiz-opt { background: #26171c !important; color: #f2e6ce !important; border-color: #8d6d31 !important; }
+        @media (max-width: 720px) { .lx-cmp-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="../index.html">Home</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="resources.html">Resources</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="sentences.html">Sentences</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="study.html" class="de-nav-active">Study</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="practice.html">Practice</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="exam.html">Exam</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="javascript:void(0)" onclick="openGlobalSearch()" title="Global Search (Cmd+K)">Search</a> <span style="color:rgba(212,170,82,0.55);margin:0 7px;">|</span> <a href="javascript:void(0)" onclick="openMissionModal()" title="Daily Mission & MAMP Backup (Cmd+M)">Daily</a>
+                </nav>
+        </div>
+    </header>
+    <main class="lx-shell">
+        <div class="lx-hero">
+            <div class="lx-title-row">
+                <div>
+                    <h1 class="lx-title">&#128214; Advanced Trilingual Lexicon (DE &middot; EN &middot; AR)</h1>
+                    <div class="lx-sub">All Levels A1&ndash;C2 &bull; Etymology, Definitions, Full Morphology, Word Parts, Collocations, Synonyms &amp; Offline MAMP Cache</div>
+                </div>
+                <div class="lx-lang-toggles">
+                    <span style="font-size:11.5px;font-weight:700;color:#7a6238;">Display:</span>
+                    <button type="button" class="lx-toggle-btn" id="lxTogEn">EN: ON</button>
+                    <button type="button" class="lx-toggle-btn" id="lxTogAr">AR: ON</button>
+                </div>
+            </div>
+            <div class="lx-mode-tabs">
+                <button type="button" class="lx-mode-tab active" id="lxTabLookup">&#128269; Single Word Lookup</button>
+                <button type="button" class="lx-mode-tab" id="lxTabCompare">&#9878; Word vs. Word Compare</button>
+            </div>
+            <form id="lxSearchForm" class="lx-search-bar">
+                <input id="lxSearchInp" class="lx-inp" type="search" dir="auto" autocomplete="off" placeholder="Search in German, English, or Arabic... (e.g., Verantwortung, aufstehen, nachhaltig, مسؤولية, nevertheless)">
+                <button type="submit" class="lx-btn" id="lxSearchBtn">&#128269; Look Up</button>
+            </form>
+            <form id="lxCompareForm" class="lx-search-bar" style="display:none !important;">
+                <input id="lxCmp1" class="lx-inp" type="search" dir="auto" placeholder="Word 1 (e.g., bemerkenswert / kennen)">
+                <span style="align-self:center;font-weight:800;color:#7a6238;font-size:13px;">VS</span>
+                <input id="lxCmp2" class="lx-inp" type="search" dir="auto" placeholder="Word 2 (e.g., auffällig / wissen)">
+                <button type="submit" class="lx-btn" id="lxCmpBtn">&#9878; Compare</button>
+            </form>
+            <div class="lx-samples" id="lxSamplesCompare" style="display:none;">
+                <strong>Try pairs:</strong>
+                <button type="button" class="lx-chip" data-lx-cmp="bemerkenswert||auffällig">bemerkenswert vs. auffällig</button>
+                <button type="button" class="lx-chip" data-lx-cmp="kennen||wissen">kennen vs. wissen</button>
+                <button type="button" class="lx-chip" data-lx-cmp="machen||tun">machen vs. tun</button>
+                <button type="button" class="lx-chip" data-lx-cmp="schon||bereits">schon vs. bereits</button>
+            </div>
+            <div class="lx-samples" id="lxSamplesLookup">
+                <strong>Try:</strong>
+                <button type="button" class="lx-chip" data-lxq="Verantwortung">Verantwortung</button>
+                <button type="button" class="lx-chip" data-lxq="aufstehen">aufstehen</button>
+                <button type="button" class="lx-chip" data-lxq="nachhaltig">nachhaltig</button>
+                <button type="button" class="lx-chip" data-lxq="doch">doch</button>
+                <button type="button" class="lx-chip" data-lxq="مسؤولية">مسؤولية</button>
+                <button type="button" class="lx-chip" data-lxq="nevertheless">nevertheless</button>
+            </div>
+        </div>
+
+        <div class="lx-grid">
+            <div id="lxResultArea">
+                <div class="lx-card" style="text-align:center;padding:34px 20px;">
+                    <div style="font-family:Georgia,serif;font-size:21px;color:#3c0811;font-weight:700;margin-bottom:8px;">Type any German, English, or Arabic word above</div>
+                    <div style="font-size:14px;color:#6b4e24;max-width:600px;margin:0 auto;line-height:1.6;">Get full Duden-level definitions, etymology &amp; word-part decomposition, complete noun cases / verb conjugations, CEFR level (A1&ndash;C2), collocations, idioms, synonyms, and native KatjaNeural audio &mdash; permanently cached offline in MAMP.</div>
+                </div>
+            </div>
+
+            <aside class="lx-card" style="position:sticky;top:14px;">
+                <div class="lx-sec-h" style="margin-bottom:8px;">
+                    <span>Saved Vault (<span id="lxVaultCount">0</span>)</span>
+                    <div style="display:flex;gap:5px;"><button type="button" class="lx-btn mini" id="lxQuizVaultBtn" title="Quiz yourself on saved words">&#127919; Quiz</button><button type="button" class="lx-btn light mini" id="lxExportBtn" title="Export cached dictionary">Export</button></div>
+                </div>
+                <input id="lxVaultFilter" class="lx-inp" style="width:100%;box-sizing:border-box;padding:6px 9px;font-size:13px;margin-bottom:7px;" placeholder="Filter saved words...">
+                <div class="lx-vault-ctrl">
+                    <select id="lxLvlFilter" class="lx-inp" style="flex:1;padding:4px 7px;font-size:12px;">
+                        <option value="ALL">All Levels (A1–C2)</option>
+                        <option value="A1">A1</option><option value="A2">A2</option>
+                        <option value="B1">B1</option><option value="B2">B2</option>
+                        <option value="C1">C1</option><option value="C2">C2</option>
+                    </select>
+                    <button type="button" class="lx-btn light mini" id="lxFavOnlyBtn">&#9733; Favs</button>
+                </div>
+                <div id="lxVaultList" style="max-height:540px;overflow-y:auto;"></div>
+            </aside>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+    <script src="dict_app.js?v=3"></script>
+    <script src="dict_gen4.js?v=1"></script>
+        <script src="sync_engine.js"></script>
+    <script src="global_search_widget.js?v=4"></script>
+    <script src="powerups_ux.js?v=4"></script>
+    <script src="gen3_ux.js?v=6"></script>
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

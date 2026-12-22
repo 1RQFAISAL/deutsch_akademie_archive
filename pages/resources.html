@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Learning Resources</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <style>
+        .res-toolbar { position:relative; z-index:3; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:16px; }
+        .res-grid { position:relative; z-index:3; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px; }
+        .res-card { background:#faf4e6; border:1.5px solid #d4aa52; border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+        .res-card.fav { border-color:#8c1d2c; box-shadow:0 3px 10px rgba(60,8,17,0.12); }
+        .res-title { margin:0; font-size:18px; color:#3c0811; font-weight:700; }
+        .res-meta { display:flex; flex-wrap:wrap; gap:6px; }
+        .res-form { position:relative; z-index:3; background:#faf4e6; border:1.5px solid #d4aa52; border-radius:6px; padding:14px 16px; margin-bottom:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }
+        .res-form input, .res-form select, .res-form textarea { width:100%; box-sizing:border-box; padding:7px 9px; border:1px solid #c99b3c; border-radius:4px; background:#fffdf7; font-family:inherit; font-size:14px; }
+    </style>
+</head>
+<body class="page-resources">
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                <p class="royal-subtitle">PERSONAL GERMAN LEARNING ARCHIVE</p>
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="level.html?level=A1">Levels</a>
+                <a href="study.html">Study</a>
+                <a href="practice.html">Practice</a>
+                <a href="sentences.html">Sentences</a>
+                <a href="exam.html">Exam</a>
+                <a href="dictionary.html">Dictionary</a>
+                <a href="classroom.html">Classroom</a>
+            </nav>
+        </div>
+    </header>
+    <main class="royal-stage">
+        <section>
+            <img src="../images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-br" alt="">
+            <h2>Curated German Resources</h2>
+            <img src="../images/flourish.jpg" class="title-flourish" alt="">
+            <p class="motto">Trusted courses, videos, podcasts, and tools &mdash; saved locally in your browser.</p>
+
+            <form id="resAddForm" class="res-form">
+                <input type="text" id="resTitle" placeholder="Resource title *" required>
+                <input type="url" id="resUrl" placeholder="https://..." required>
+                <select id="resCat">
+                    <option>Courses</option>
+                    <option>Listening &amp; Video</option>
+                    <option>Grammar &amp; Tools</option>
+                    <option>Reading</option>
+                    <option>Speaking</option>
+                </select>
+                <select id="resLvl">
+                    <option>A1-B1</option>
+                    <option>A1-B2</option>
+                    <option>A1</option>
+                    <option>A2</option>
+                    <option>B1</option>
+                    <option>B2</option>
+                </select>
+                <input type="text" id="resNotes" placeholder="Short note (optional)" style="grid-column:1 / -1;">
+                <button type="submit" class="button" style="grid-column:1 / -1;justify-self:center;">+ Add Resource</button>
+            </form>
+
+            <div class="res-toolbar" id="resFilters"></div>
+            <div class="res-grid" id="resGrid"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+    <script>
+    (function() {
+        var CUSTOM_KEY = "da_custom_resources_v1";
+        var FAV_KEY = "da_fav_resources_v1";
+        var DEL_KEY = "da_deleted_resources_v1";
+        var baseItems = [];
+        var activeCat = "ALL";
+
+        function esc(s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+                return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+            });
+        }
+        function readArr(k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch(e) { return []; } }
+        function saveArr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+        function getAll() {
+            var deleted = new Set(readArr(DEL_KEY));
+            var favs = new Set(readArr(FAV_KEY));
+            var custom = readArr(CUSTOM_KEY);
+            return baseItems.concat(custom).filter(function(r) {
+                return !deleted.has(String(r.id));
+            }).map(function(r) {
+                return Object.assign({}, r, { is_favorite: favs.has(String(r.id)) || (r.is_favorite == 1 && !favs.has("unfav_" + r.id)) });
+            }).sort(function(a, b) {
+                return (b.is_favorite ? 1 : 0) - (a.is_favorite ? 1 : 0);
+            });
+        }
+
+        function render() {
+            var all = getAll();
+            var cats = ["ALL"].concat(Array.from(new Set(all.map(function(r){ return r.category || "General"; }))));
+            document.getElementById("resFilters").innerHTML = cats.map(function(c) {
+                var act = (c === activeCat) ? 'background:#3c0811;color:#fff;' : '';
+                return '<button type="button" class="button" data-cat="' + esc(c) + '" style="font-size:13px;padding:5px 11px;' + act + '">' + esc(c === "ALL" ? "All (" + all.length + ")" : c) + '</button>';
+            }).join("");
+            document.querySelectorAll("#resFilters button").forEach(function(b) {
+                b.onclick = function() { activeCat = b.getAttribute("data-cat"); render(); };
+            });
+
+            var filtered = all.filter(function(r) { return activeCat === "ALL" || (r.category || "General") === activeCat; });
+            document.getElementById("resGrid").innerHTML = filtered.map(function(r) {
+                return '<article class="res-card' + (r.is_favorite ? ' fav' : '') + '">'
+                    + '<h3 class="res-title">' + (r.is_favorite ? '★ ' : '') + esc(r.title) + '</h3>'
+                    + '<div class="res-meta">'
+                    + '<span class="level-badge">' + esc(r.category || "General") + '</span>'
+                    + '<span class="level-badge">' + esc(r.level_tag || "A1-B2") + '</span>'
+                    + (r.source_type ? '<span class="level-badge">' + esc(r.source_type) + '</span>' : '')
+                    + '</div>'
+                    + (r.notes ? '<p style="margin:0;font-size:14px;line-height:1.5;color:#3d2b1a;">' + esc(r.notes) + '</p>' : '')
+                    + '<div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">'
+                    + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" class="button" style="font-size:12.5px;padding:4px 10px;">Open &rarr;</a>'
+                    + '<button type="button" class="button" data-fav="' + esc(r.id) + '" style="font-size:12.5px;padding:4px 10px;">' + (r.is_favorite ? 'Unstar' : 'Star') + '</button>'
+                    + '<button type="button" class="delete" data-del="' + esc(r.id) + '" style="font-size:12px;padding:4px 9px;">Delete</button>'
+                    + '</div></article>';
+            }).join("");
+
+            document.querySelectorAll("[data-fav]").forEach(function(btn) {
+                btn.onclick = function() {
+                    var id = btn.getAttribute("data-fav");
+                    var favs = new Set(readArr(FAV_KEY));
+                    if (favs.has(id)) { favs.delete(id); favs.add("unfav_" + id); }
+                    else { favs.delete("unfav_" + id); favs.add(id); }
+                    saveArr(FAV_KEY, Array.from(favs));
+                    render();
+                };
+            });
+            document.querySelectorAll("[data-del]").forEach(function(btn) {
+                btn.onclick = function() {
+                    if (!confirm("Delete this resource from your local view?")) return;
+                    var id = btn.getAttribute("data-del");
+                    var del = readArr(DEL_KEY);
+                    if (del.indexOf(id) === -1) del.push(id);
+                    saveArr(DEL_KEY, del);
+                    render();
+                };
+            });
+        }
+
+        document.getElementById("resAddForm").onsubmit = function(e) {
+            e.preventDefault();
+            var item = {
+                id: "local_" + Date.now(),
+                title: document.getElementById("resTitle").value.trim(),
+                url: document.getElementById("resUrl").value.trim(),
+                category: document.getElementById("resCat").value,
+                level_tag: document.getElementById("resLvl").value,
+                source_type: "Custom Link",
+                notes: document.getElementById("resNotes").value.trim(),
+                is_favorite: 0
+            };
+            if (!item.title || !item.url) return;
+            var custom = readArr(CUSTOM_KEY);
+            custom.unshift(item);
+            saveArr(CUSTOM_KEY, custom);
+            e.target.reset();
+            render();
+        };
+
+        fetch("../data/resources.json").then(function(r){ return r.json(); }).then(function(d) {
+            baseItems = Array.isArray(d) ? d : [];
+            render();
+        }).catch(render);
+    })();
+    </script>
+    <script src="powerups_ux.js?v=4"></script>
+    <script src="gen3_ux.js?v=6"></script>
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

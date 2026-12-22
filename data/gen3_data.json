@@ -1,0 +1,226 @@
+{
+    "minimal_pairs": [
+        {
+            "a": "schon",
+            "a_en": "already",
+            "b": "schön",
+            "b_en": "beautiful",
+            "tip": "o (back rounded) vs ö (front rounded lips)"
+        },
+        {
+            "a": "Staat",
+            "a_en": "state \/ country",
+            "b": "Stadt",
+            "b_en": "city",
+            "tip": "aa = long open ah vs a+dt = short crisp a"
+        },
+        {
+            "a": "bieten",
+            "a_en": "to offer",
+            "b": "bitten",
+            "b_en": "to ask \/ request",
+            "tip": "ie = long ee vs i+tt = short crisp i"
+        },
+        {
+            "a": "Mutter",
+            "a_en": "mother",
+            "b": "Mütter",
+            "b_en": "mothers",
+            "tip": "u vs ü (rounded ee)"
+        },
+        {
+            "a": "liegen",
+            "a_en": "to lie \/ be located",
+            "b": "lügen",
+            "b_en": "to tell a lie",
+            "tip": "ie (long ee) vs ü (lips rounded)"
+        },
+        {
+            "a": "Bruder",
+            "a_en": "brother",
+            "b": "Brüder",
+            "b_en": "brothers",
+            "tip": "u vs ü plural umlaut"
+        },
+        {
+            "a": "Ofen",
+            "a_en": "oven",
+            "b": "offen",
+            "b_en": "open",
+            "tip": "Single f = long o; double ff = short o"
+        },
+        {
+            "a": "zahlen",
+            "a_en": "to pay",
+            "b": "zählen",
+            "b_en": "to count",
+            "tip": "a vs ä"
+        },
+        {
+            "a": "fordern",
+            "a_en": "to demand",
+            "b": "fördern",
+            "b_en": "to support \/ promote",
+            "tip": "o vs ö"
+        },
+        {
+            "a": "Tier",
+            "a_en": "animal",
+            "b": "Tür",
+            "b_en": "door",
+            "tip": "ie vs ü"
+        }
+    ],
+    "confusables": [
+        {
+            "q": "Ich ___ diesen Film schon — er ist super!",
+            "opts": [
+                "kenne",
+                "weiß",
+                "kann"
+            ],
+            "ans": "kenne",
+            "exp": "kennen = be familiar with a person\/place\/movie; wissen = know a fact.",
+            "full": "Ich kenne diesen Film schon — er ist super!"
+        },
+        {
+            "q": "___ du, wann der Zug abfährt?",
+            "opts": [
+                "Weißt",
+                "Kennst",
+                "Kannst"
+            ],
+            "ans": "Weißt",
+            "exp": "wissen is used for facts and clauses (wann \/ ob \/ dass).",
+            "full": "Weißt du, wann der Zug abfährt?"
+        },
+        {
+            "q": "Ich ___ Informatik an der Universität.",
+            "opts": [
+                "studiere",
+                "lerne",
+                "kenne"
+            ],
+            "ans": "studiere",
+            "exp": "studieren = university major; lernen = general learning.",
+            "full": "Ich studiere Informatik an der Universität."
+        },
+        {
+            "q": "Ich ___ jeden Tag dreißig Minuten Deutsch.",
+            "opts": [
+                "lerne",
+                "studiere",
+                "wohne"
+            ],
+            "ans": "lerne",
+            "exp": "Learning a language or skill uses lernen.",
+            "full": "Ich lerne jeden Tag dreißig Minuten Deutsch."
+        },
+        {
+            "q": "Ich lerne ___ sechs Monaten Deutsch.",
+            "opts": [
+                "seit",
+                "vor",
+                "für"
+            ],
+            "ans": "seit",
+            "exp": "seit = since\/for (still ongoing now); vor = ago (finished).",
+            "full": "Ich lerne seit sechs Monaten Deutsch."
+        },
+        {
+            "q": "___ zwei Wochen habe ich ein neues Auto gekauft.",
+            "opts": [
+                "Vor",
+                "Seit",
+                "Nach"
+            ],
+            "ans": "Vor",
+            "exp": "vor = ago (completed point in the past).",
+            "full": "Vor zwei Wochen habe ich ein neues Auto gekauft."
+        },
+        {
+            "q": "Der Zug ist schneller ___ der Bus.",
+            "opts": [
+                "als",
+                "wie",
+                "so"
+            ],
+            "ans": "als",
+            "exp": "Comparative difference uses \"als\"; equality uses \"so ... wie\".",
+            "full": "Der Zug ist schneller als der Bus."
+        },
+        {
+            "q": "Heute ist es genauso warm ___ gestern.",
+            "opts": [
+                "wie",
+                "als",
+                "dann"
+            ],
+            "ans": "wie",
+            "exp": "Equal comparison (genauso ... wie) always takes \"wie\".",
+            "full": "Heute ist es genauso warm wie gestern."
+        }
+    ],
+    "fluency_prompts": [
+        {
+            "title": "Mein typischer Alltag (My Daily Routine)",
+            "words": [
+                "aufstehen",
+                "Arbeit",
+                "Freizeit",
+                "weil"
+            ],
+            "starter": "Mein Tag beginnt normalerweise um ... Danach ..."
+        },
+        {
+            "title": "Online-Studium vs. Präsenz (Online vs. Campus)",
+            "words": [
+                "flexibel",
+                "Vorteil",
+                "Nachteil",
+                "Meiner Meinung nach"
+            ],
+            "starter": "Einerseits ist Online-Studium sehr flexibel, andererseits ..."
+        },
+        {
+            "title": "Sport und Gesundheit (Fitness & Health)",
+            "words": [
+                "gesund",
+                "spazieren gehen",
+                "Ernährung",
+                "weil"
+            ],
+            "starter": "Ich achte auf meine Gesundheit, weil ..."
+        },
+        {
+            "title": "Meine Traumreise (My Dream Trip)",
+            "words": [
+                "fliegen",
+                "Hotel",
+                "Stadt",
+                "möchte"
+            ],
+            "starter": "Im Urlaub möchte ich gern nach ..."
+        },
+        {
+            "title": "Ein guter Film oder eine Serie (Movie \/ Series)",
+            "words": [
+                "spannend",
+                "Geschichte",
+                "empfehlen",
+                "obwohl"
+            ],
+            "starter": "Vor Kurzem habe ich eine tolle Serie gesehen ..."
+        },
+        {
+            "title": "Sprachen lernen im Alltag",
+            "words": [
+                "Übung",
+                "Zukunft",
+                "Beruf",
+                "dass"
+            ],
+            "starter": "Ich glaube, dass Fremdsprachen heute sehr wichtig sind ..."
+        }
+    ]
+}

@@ -1,0 +1,627 @@
+{
+    "transformers": [
+        {
+            "label": "1. Ich kaufe ein Buch. (Regular + Accusative)",
+            "en": "I buy a book.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "kaufe",
+                    "end": "",
+                    "de": "Ich kaufe heute ein Buch.",
+                    "rule": "Conjugated verb sits strictly in Position 2."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Kaufst",
+                    "end": "",
+                    "de": "Kaufst du heute ein Buch?",
+                    "rule": "Yes\/No question moves the conjugated verb to Position 1."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "kaufe",
+                    "end": "",
+                    "de": "Ich kaufe heute kein Buch.",
+                    "rule": "Nouns with \"ein\" negate with \"kein\" (das Buch → kein Buch)."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "möchte",
+                    "end": "kaufen",
+                    "de": "Ich möchte heute ein Buch kaufen.",
+                    "rule": "Satzklammer: Modal verb in Pos 2, infinitive pushed to the very end."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "habe",
+                    "end": "gekauft",
+                    "de": "Ich habe gestern ein Buch gekauft.",
+                    "rule": "Auxiliary \"habe\" in Pos 2, Partizip II \"gekauft\" at the end."
+                },
+                {
+                    "tag": "Nebensatz (weil)",
+                    "v2": "lerne",
+                    "end": "kaufe",
+                    "de": "Ich freue mich, weil ich ein Buch kaufe.",
+                    "rule": "\"weil\" kicks the conjugated verb all the way to the end!"
+                }
+            ]
+        },
+        {
+            "label": "2. Ich stehe früh auf. (Separable Verb)",
+            "en": "I get up early.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "stehe",
+                    "end": "auf",
+                    "de": "Ich stehe um sieben Uhr auf.",
+                    "rule": "Separable prefix \"auf\" jumps to the end of the main clause."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Stehst",
+                    "end": "auf",
+                    "de": "Stehst du um sieben Uhr auf?",
+                    "rule": "Verb stem in Pos 1, prefix \"auf\" stays at the end."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "stehe",
+                    "end": "auf",
+                    "de": "Ich stehe nicht um sieben Uhr auf.",
+                    "rule": "\"nicht\" negates the time\/action while \"auf\" remains final."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "muss",
+                    "end": "aufstehen",
+                    "de": "Ich muss um sieben Uhr aufstehen.",
+                    "rule": "With a modal verb, the separable verb rejoins as one infinitive at the end!"
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "bin",
+                    "end": "aufgestanden",
+                    "de": "Ich bin um sieben Uhr aufgestanden.",
+                    "rule": "Change of state uses \"sein\" + \"auf-ge-standen\" at the end."
+                },
+                {
+                    "tag": "Nebensatz (wenn)",
+                    "v2": "bin",
+                    "end": "aufstehe",
+                    "de": "Ich bin fit, wenn ich früh aufstehe.",
+                    "rule": "Inside a \"wenn\"-clause, the prefix stays attached at the end!"
+                }
+            ]
+        },
+        {
+            "label": "3. Er fährt nach Berlin. (Irregular + sein)",
+            "en": "He travels to Berlin.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "fährt",
+                    "end": "",
+                    "de": "Er fährt am Freitag nach Berlin.",
+                    "rule": "Stem vowel shifts a → ä for du\/er\/sie\/es (er fährt)."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Fährt",
+                    "end": "",
+                    "de": "Fährt er am Freitag nach Berlin?",
+                    "rule": "Verb in Pos 1 followed directly by subject \"er\"."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "fährt",
+                    "end": "",
+                    "de": "Er fährt am Freitag nicht nach Berlin.",
+                    "rule": "\"nicht\" goes right before the destination \"nach Berlin\"."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "will",
+                    "end": "fahren",
+                    "de": "Er will am Freitag nach Berlin fahren.",
+                    "rule": "Modal \"will\" in Pos 2, infinitive \"fahren\" at the end."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "ist",
+                    "end": "gefahren",
+                    "de": "Er ist am Freitag nach Berlin gefahren.",
+                    "rule": "Movement from A to B takes auxiliary \"sein\" + \"gefahren\"."
+                },
+                {
+                    "tag": "Nebensatz (dass)",
+                    "v2": "weiß",
+                    "end": "fährt",
+                    "de": "Ich weiß, dass er nach Berlin fährt.",
+                    "rule": "\"dass\" sends conjugated \"fährt\" to the final position."
+                }
+            ]
+        },
+        {
+            "label": "4. Wir trinken einen Kaffee. (Masculine Acc.)",
+            "en": "We drink a coffee.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "trinken",
+                    "end": "",
+                    "de": "Wir trinken morgens einen Kaffee.",
+                    "rule": "Masculine direct object shifts ein → einen (Akkusativ)."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Trinkt",
+                    "end": "",
+                    "de": "Trinkt ihr morgens einen Kaffee?",
+                    "rule": "Plural informal \"ihr\" takes -t ending (trinkt)."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "trinken",
+                    "end": "",
+                    "de": "Wir trinken abends keinen Kaffee.",
+                    "rule": "Masculine Akkusativ negation: kein → keinen."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "können",
+                    "end": "trinken",
+                    "de": "Wir können zusammen einen Kaffee trinken.",
+                    "rule": "Modal \"können\" in Pos 2, \"trinken\" at the end."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "haben",
+                    "end": "getrunken",
+                    "de": "Wir haben im Café einen Kaffee getrunken.",
+                    "rule": "Irregular Partizip II: trinken → getrunken (with haben)."
+                },
+                {
+                    "tag": "Nebensatz (weil)",
+                    "v2": "bleiben",
+                    "end": "trinken",
+                    "de": "Wir bleiben hier, weil wir Kaffee trinken.",
+                    "rule": "\"weil\" pushes \"trinken\" to the end."
+                }
+            ]
+        },
+        {
+            "label": "5. Ich lerne Deutsch. (Core Daily Frame)",
+            "en": "I learn German.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "lerne",
+                    "end": "",
+                    "de": "Jeden Tag lerne ich dreißig Minuten Deutsch.",
+                    "rule": "Time first (Pos 1) → Verb MUST stay in Pos 2, subject moves to Pos 3!"
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Lernst",
+                    "end": "",
+                    "de": "Lernst du jeden Tag Deutsch?",
+                    "rule": "Verb Pos 1 for direct Yes\/No question."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "lerne",
+                    "end": "",
+                    "de": "Ich lerne heute nicht allein.",
+                    "rule": "\"nicht\" negates the adverb \"allein\"."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "will",
+                    "end": "lernen",
+                    "de": "Ich will sehr gut Deutsch lernen.",
+                    "rule": "Strong intention uses \"wollen\" (ich will ... lernen)."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "habe",
+                    "end": "gelernt",
+                    "de": "Ich habe heute zwanzig neue Wörter gelernt.",
+                    "rule": "Regular Partizip II: ge + stem + t (gelernt)."
+                },
+                {
+                    "tag": "Nebensatz (weil)",
+                    "v2": "übe",
+                    "end": "brauche",
+                    "de": "Ich übe viel, weil ich Deutsch für die Zukunft brauche.",
+                    "rule": "\"weil\" moves \"brauche\" to the end of the clause."
+                }
+            ]
+        },
+        {
+            "label": "6. Ich rufe meinen Freund an. (Separable + Acc.)",
+            "en": "I call my friend.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "rufe",
+                    "end": "an",
+                    "de": "Ich rufe heute Abend meinen Freund an.",
+                    "rule": "anrufen takes Akkusativ (mein Freund → meinen Freund) + prefix \"an\" at end."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Rufst",
+                    "end": "an",
+                    "de": "Rufst du mich heute Abend an?",
+                    "rule": "Pronoun \"mich\" (Akkusativ) sits right after the subject."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "rufe",
+                    "end": "an",
+                    "de": "Ich rufe ihn heute nicht an.",
+                    "rule": "\"nicht\" sits directly before the final separable prefix \"an\"."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "muss",
+                    "end": "anrufen",
+                    "de": "Ich muss sofort meinen Freund anrufen.",
+                    "rule": "Modal verb keeps \"anrufen\" joined together at the end."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "habe",
+                    "end": "angerufen",
+                    "de": "Ich habe gestern meinen Freund angerufen.",
+                    "rule": "In separable verbs, \"-ge-\" goes BETWEEN prefix and stem: an-ge-rufen!"
+                },
+                {
+                    "tag": "Nebensatz (dass)",
+                    "v2": "hoffe",
+                    "end": "anruft",
+                    "de": "Ich hoffe, dass er mich bald anruft.",
+                    "rule": "In subordinate clauses, separable verbs stay glued together at the end."
+                }
+            ]
+        },
+        {
+            "label": "7. Ich helfe meinem Kollegen. (Dativ Verb)",
+            "en": "I help my colleague.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "helfe",
+                    "end": "",
+                    "de": "Ich helfe oft meinem Kollegen im Büro.",
+                    "rule": "\"helfen\" always takes Dativ (mein → meinem) + n-declension (Kollegen)."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Hilfst",
+                    "end": "",
+                    "de": "Hilfst du mir bitte kurz?",
+                    "rule": "Vowel shift e → i (du hilfst) + Dativ pronoun \"mir\"."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "helfe",
+                    "end": "",
+                    "de": "Ich kann dir heute leider nicht helfen.",
+                    "rule": "\"nicht\" sits right before the infinitive \"helfen\"."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "kann",
+                    "end": "helfen",
+                    "de": "Ich kann dir morgen gern helfen.",
+                    "rule": "Modal \"kann\" in Pos 2 + infinitive \"helfen\" at the end."
+                },
+                {
+                    "tag": "Perfekt (Past)",
+                    "v2": "hat",
+                    "end": "geholfen",
+                    "de": "Mein Kollege hat mir sehr geholfen.",
+                    "rule": "Irregular Partizip II: helfen → geholfen."
+                },
+                {
+                    "tag": "Nebensatz (weil)",
+                    "v2": "danke",
+                    "end": "hilfst",
+                    "de": "Ich danke dir, weil du mir immer hilfst.",
+                    "rule": "\"weil\" sends \"hilfst\" to the end."
+                }
+            ]
+        },
+        {
+            "label": "8. Ich habe Zeit. (Basic State + Präteritum)",
+            "en": "I have time.",
+            "forms": [
+                {
+                    "tag": "Präsens",
+                    "v2": "habe",
+                    "end": "",
+                    "de": "Am Wochenende habe ich endlich Zeit.",
+                    "rule": "Time in Pos 1 → verb \"habe\" in Pos 2."
+                },
+                {
+                    "tag": "Ja\/Nein-Frage",
+                    "v2": "Hast",
+                    "end": "",
+                    "de": "Hast du morgen Nachmittag Zeit?",
+                    "rule": "Standard invitation question in everyday German."
+                },
+                {
+                    "tag": "Negation",
+                    "v2": "habe",
+                    "end": "",
+                    "de": "Heute habe ich leider keine Zeit.",
+                    "rule": "Zeit is feminine (die Zeit → keine Zeit)."
+                },
+                {
+                    "tag": "Modalverb",
+                    "v2": "möchte",
+                    "end": "haben",
+                    "de": "Ich möchte mehr Freizeit haben.",
+                    "rule": "Modal in Pos 2 + \"haben\" at the end."
+                },
+                {
+                    "tag": "Präteritum (Past)",
+                    "v2": "hatte",
+                    "end": "",
+                    "de": "Gestern hatte ich leider keine Zeit.",
+                    "rule": "For \"sein\" and \"haben\", Germans prefer Präteritum (war \/ hatte) in speech!"
+                },
+                {
+                    "tag": "Nebensatz (wenn)",
+                    "v2": "komme",
+                    "end": "habe",
+                    "de": "Ich komme vorbei, wenn ich Zeit habe.",
+                    "rule": "\"wenn\" sends \"habe\" to the end."
+                }
+            ]
+        }
+    ],
+    "alltag": [
+        {
+            "de": "Genau!",
+            "en": "Exactly! \/ Right!",
+            "use": "The #1 way Germans agree in conversation."
+        },
+        {
+            "de": "Ach so!",
+            "en": "Oh, I see! \/ Got it!",
+            "use": "When something suddenly makes sense to you."
+        },
+        {
+            "de": "Stimmt!",
+            "en": "True! \/ That's right!",
+            "use": "Validating what the other person just said."
+        },
+        {
+            "de": "Kein Ding! \/ Kein Problem!",
+            "en": "No worries! \/ No big deal!",
+            "use": "Casual response to \"Danke\" or \"Entschuldigung\"."
+        },
+        {
+            "de": "Mal schauen.",
+            "en": "Let's see \/ We'll see.",
+            "use": "Polite way to keep plans flexible."
+        },
+        {
+            "de": "Na ja...",
+            "en": "Well... \/ Sort of...",
+            "use": "Hesitation or mild disagreement without being rude."
+        },
+        {
+            "de": "Alles klar!",
+            "en": "All clear! \/ Sounds good!",
+            "use": "Confirming plans, directions, or instructions."
+        },
+        {
+            "de": "Echt jetzt?",
+            "en": "Really? \/ Seriously?",
+            "use": "Expressing genuine surprise in casual talk."
+        },
+        {
+            "de": "Macht nichts!",
+            "en": "Never mind \/ Doesn't matter!",
+            "use": "Reassuring someone after a small mistake."
+        },
+        {
+            "de": "Schade!",
+            "en": "What a pity \/ Too bad!",
+            "use": "When someone cancels or can't join."
+        },
+        {
+            "de": "Auf jeden Fall!",
+            "en": "Definitely! \/ For sure!",
+            "use": "Enthusiastic agreement."
+        },
+        {
+            "de": "Bis gleich! \/ Bis dann!",
+            "en": "See you in a bit! \/ See you then!",
+            "use": "\"Bis gleich\" = same day soon; \"Bis dann\" = later."
+        }
+    ],
+    "particles": [
+        {
+            "word": "doch",
+            "vibe": "Contradicting a negative \/ friendly urging",
+            "plain": "Komm rein!",
+            "native": "Komm doch rein!",
+            "en": "Come on in! (warmer & more inviting)"
+        },
+        {
+            "word": "mal",
+            "vibe": "Softens requests (\"just \/ quickly\")",
+            "plain": "Hilf mir!",
+            "native": "Hilf mir mal kurz!",
+            "en": "Give me a quick hand! (sounds polite, not bossy)"
+        },
+        {
+            "word": "halt \/ eben",
+            "vibe": "\"Simply \/ that's just how it is\"",
+            "plain": "Es ist teuer.",
+            "native": "Das ist halt teuer.",
+            "en": "Well, it's just expensive (accepting reality)."
+        },
+        {
+            "word": "denn",
+            "vibe": "Makes questions warmer & genuinely curious",
+            "plain": "Wo wohnst du?",
+            "native": "Wo wohnst du denn?",
+            "en": "So where do you live? (friendly interest)"
+        },
+        {
+            "word": "ja",
+            "vibe": "Shared knowledge (\"as you know \/ wow!\")",
+            "plain": "Das ist schön!",
+            "native": "Das ist ja schön!",
+            "en": "Oh, that's really nice! (pleasant surprise)"
+        },
+        {
+            "word": "schon",
+            "vibe": "Reassurance (\"it'll be fine\")",
+            "plain": "Es klappt.",
+            "native": "Das klappt schon!",
+            "en": "Don't worry, it'll work out!"
+        }
+    ],
+    "a2_bridge": {
+        "connectors": [
+            {
+                "conn": "weil (because)",
+                "ex": "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+                "en": "I learn German because I want to work in Germany."
+            },
+            {
+                "conn": "dass (that)",
+                "ex": "Ich glaube, dass dieser Kurs sehr hilfreich ist.",
+                "en": "I believe that this course is very helpful."
+            },
+            {
+                "conn": "wenn (when \/ if)",
+                "ex": "Wenn ich Zeit habe, gehe ich eine Stunde spazieren.",
+                "en": "When\/If I have time, I go for a one-hour walk."
+            },
+            {
+                "conn": "obwohl (although)",
+                "ex": "Er lernt jeden Tag, obwohl er viel arbeitet.",
+                "en": "He studies every day although he works a lot."
+            }
+        ],
+        "modal_past": [
+            {
+                "inf": "sein",
+                "ich": "war",
+                "du": "warst",
+                "wir": "waren",
+                "ex": "Gestern war das Wetter super."
+            },
+            {
+                "inf": "haben",
+                "ich": "hatte",
+                "du": "hattest",
+                "wir": "hatten",
+                "ex": "Ich hatte letzte Woche viel Arbeit."
+            },
+            {
+                "inf": "müssen",
+                "ich": "musste",
+                "du": "musstest",
+                "wir": "mussten",
+                "ex": "Ich musste gestern früh aufstehen."
+            },
+            {
+                "inf": "können",
+                "ich": "konnte",
+                "du": "konntest",
+                "wir": "konnten",
+                "ex": "Früher konnte ich kein Deutsch sprechen."
+            },
+            {
+                "inf": "wollen",
+                "ich": "wollte",
+                "du": "wolltest",
+                "wir": "wollten",
+                "ex": "Wir wollten eigentlich ins Kino gehen."
+            },
+            {
+                "inf": "dürfen",
+                "ich": "durfte",
+                "du": "durftest",
+                "wir": "durften",
+                "ex": "Dort durfte man nicht parken."
+            }
+        ],
+        "reflexive": [
+            {
+                "verb": "sich freuen (auf\/über)",
+                "ex": "Ich freue mich auf das Wochenende!",
+                "en": "I am looking forward to the weekend!"
+            },
+            {
+                "verb": "sich duschen",
+                "ex": "Morgens dusche ich mich schnell.",
+                "en": "In the morning I shower quickly."
+            },
+            {
+                "verb": "sich treffen (mit)",
+                "ex": "Wir treffen uns um acht Uhr im Café.",
+                "en": "We are meeting at 8 o'clock in the café."
+            },
+            {
+                "verb": "sich interessieren (für)",
+                "ex": "Ich interessiere mich für Informatik.",
+                "en": "I am interested in computer science."
+            },
+            {
+                "verb": "sich beeilen",
+                "ex": "Beeil dich, der Zug fährt gleich ab!",
+                "en": "Hurry up, the train is leaving soon!"
+            }
+        ],
+        "comparatives": [
+            {
+                "base": "schnell (fast)",
+                "comp": "schneller",
+                "sup": "am schnellsten",
+                "ex": "Der Zug ist schneller als der Bus."
+            },
+            {
+                "base": "groß (big)",
+                "comp": "größer",
+                "sup": "am größten",
+                "ex": "Meine neue Wohnung ist größer."
+            },
+            {
+                "base": "gut (good ★)",
+                "comp": "besser",
+                "sup": "am besten",
+                "ex": "Mein Deutsch wird jeden Tag besser!"
+            },
+            {
+                "base": "viel (much ★)",
+                "comp": "mehr",
+                "sup": "am meisten",
+                "ex": "Ich möchte noch mehr üben."
+            },
+            {
+                "base": "gern (gladly ★)",
+                "comp": "lieber",
+                "sup": "am liebsten",
+                "ex": "Ich trinke lieber Tee als Kaffee."
+            },
+            {
+                "base": "hoch (high ★)",
+                "comp": "höher",
+                "sup": "am höchsten",
+                "ex": "Die Berge sind hier am höchsten."
+            }
+        ]
+    }
+}

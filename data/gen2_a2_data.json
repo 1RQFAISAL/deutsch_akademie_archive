@@ -1,0 +1,1158 @@
+{
+    "komposita": [
+        {
+            "art": "der",
+            "word": "Handschuh",
+            "parts": [
+                "die Hand (hand)",
+                "der Schuh (shoe)"
+            ],
+            "en": "glove",
+            "ex": "Im Winter trage ich warme Handschuhe."
+        },
+        {
+            "art": "das",
+            "word": "Krankenhaus",
+            "parts": [
+                "krank (sick)",
+                "das Haus (house)"
+            ],
+            "en": "hospital",
+            "ex": "Das Krankenhaus ist ganz in der Nähe."
+        },
+        {
+            "art": "der",
+            "word": "Flughafen",
+            "parts": [
+                "der Flug (flight)",
+                "der Hafen (harbor)"
+            ],
+            "en": "airport",
+            "ex": "Wir fahren mit dem Taxi zum Flughafen."
+        },
+        {
+            "art": "der",
+            "word": "Kühlschrank",
+            "parts": [
+                "kühl (cool)",
+                "der Schrank (cabinet)"
+            ],
+            "en": "refrigerator",
+            "ex": "Die Milch steht im Kühlschrank."
+        },
+        {
+            "art": "das",
+            "word": "Wörterbuch",
+            "parts": [
+                "die Wörter (words)",
+                "das Buch (book)"
+            ],
+            "en": "dictionary",
+            "ex": "Ein gutes Wörterbuch hilft beim Lernen."
+        },
+        {
+            "art": "der",
+            "word": "Schreibtisch",
+            "parts": [
+                "schreiben (write)",
+                "der Tisch (table)"
+            ],
+            "en": "desk",
+            "ex": "Mein Laptop steht auf dem Schreibtisch."
+        },
+        {
+            "art": "der",
+            "word": "Führerschein",
+            "parts": [
+                "führen (drive\/lead)",
+                "der Schein (license)"
+            ],
+            "en": "driver's license",
+            "ex": "Hast du deinen Führerschein dabei?"
+        },
+        {
+            "art": "der",
+            "word": "Geburtstag",
+            "parts": [
+                "die Geburt (birth)",
+                "der Tag (day)"
+            ],
+            "en": "birthday",
+            "ex": "Herzlichen Glückwunsch zum Geburtstag!"
+        },
+        {
+            "art": "die",
+            "word": "Hausaufgabe",
+            "parts": [
+                "das Haus (house)",
+                "die Aufgabe (task)"
+            ],
+            "en": "homework",
+            "ex": "Ich mache heute Abend meine Hausaufgaben."
+        },
+        {
+            "art": "die",
+            "word": "Nachtschicht",
+            "parts": [
+                "die Nacht (night)",
+                "die Schicht (shift)"
+            ],
+            "en": "night shift",
+            "ex": "Die Nachtschicht beginnt um zwölf Uhr."
+        },
+        {
+            "art": "der",
+            "word": "Kundenservice",
+            "parts": [
+                "der Kunde (customer)",
+                "der Service (service)"
+            ],
+            "en": "customer service",
+            "ex": "Er arbeitet im englischen Kundenservice."
+        },
+        {
+            "art": "das",
+            "word": "Wochenende",
+            "parts": [
+                "die Woche (week)",
+                "das Ende (end)"
+            ],
+            "en": "weekend",
+            "ex": "Am Wochenende schlafe ich länger."
+        },
+        {
+            "art": "der",
+            "word": "Regenschirm",
+            "parts": [
+                "der Regen (rain)",
+                "der Schirm (screen\/shield)"
+            ],
+            "en": "umbrella",
+            "ex": "Nimm bitte einen Regenschirm mit!"
+        },
+        {
+            "art": "die",
+            "word": "Speisekarte",
+            "parts": [
+                "die Speise (dish)",
+                "die Karte (card)"
+            ],
+            "en": "menu",
+            "ex": "Könnten Sie uns bitte die Speisekarte bringen?"
+        },
+        {
+            "art": "der",
+            "word": "Parkplatz",
+            "parts": [
+                "parken (park)",
+                "der Platz (space\/spot)"
+            ],
+            "en": "parking spot",
+            "ex": "Vor dem Haus gibt es einen freien Parkplatz."
+        },
+        {
+            "art": "das",
+            "word": "Wohnzimmer",
+            "parts": [
+                "wohnen (live)",
+                "das Zimmer (room)"
+            ],
+            "en": "living room",
+            "ex": "Das Wohnzimmer ist hell und gemütlich."
+        },
+        {
+            "art": "die",
+            "word": "Zahnbürste",
+            "parts": [
+                "der Zahn (tooth)",
+                "die Bürste (brush)"
+            ],
+            "en": "toothbrush",
+            "ex": "Ich habe meine Zahnbürste eingepackt."
+        },
+        {
+            "art": "der",
+            "word": "Apfelsaft",
+            "parts": [
+                "der Apfel (apple)",
+                "der Saft (juice)"
+            ],
+            "en": "apple juice",
+            "ex": "Ich hätte gern ein Glas Apfelsaft."
+        }
+    ],
+    "prefix_trees": {
+        "stehen": {
+            "root": "stehen (to stand)",
+            "items": [
+                {
+                    "verb": "auf|stehen",
+                    "kind": "Separable",
+                    "en": "to get up",
+                    "perf": "ist aufgestanden",
+                    "ex": "Ich stehe morgens um sieben Uhr auf."
+                },
+                {
+                    "verb": "verstehen",
+                    "kind": "Inseparable",
+                    "en": "to understand",
+                    "perf": "hat verstanden",
+                    "ex": "Jetzt verstehe ich diese Regel perfekt!"
+                },
+                {
+                    "verb": "bestehen",
+                    "kind": "Inseparable",
+                    "en": "to pass (an exam)",
+                    "perf": "hat bestanden",
+                    "ex": "Ich möchte die Prüfung mit guter Note bestehen."
+                },
+                {
+                    "verb": "entstehen",
+                    "kind": "Inseparable",
+                    "en": "to arise \/ be created",
+                    "perf": "ist entstanden",
+                    "ex": "Aus kleinen Schritten entsteht großer Erfolg."
+                },
+                {
+                    "verb": "an|stehen",
+                    "kind": "Separable",
+                    "en": "to stand in line \/ be upcoming",
+                    "perf": "hat angestanden",
+                    "ex": "Am Schalter stehen heute viele Leute an."
+                }
+            ]
+        },
+        "kommen": {
+            "root": "kommen (to come)",
+            "items": [
+                {
+                    "verb": "an|kommen",
+                    "kind": "Separable",
+                    "en": "to arrive",
+                    "perf": "ist angekommen",
+                    "ex": "Der Zug kommt pünktlich in München an."
+                },
+                {
+                    "verb": "bekommen",
+                    "kind": "Inseparable",
+                    "en": "to get \/ receive (NOT become!)",
+                    "perf": "hat bekommen",
+                    "ex": "Ich bekomme eine wichtige E-Mail."
+                },
+                {
+                    "verb": "mit|kommen",
+                    "kind": "Separable",
+                    "en": "to come along",
+                    "perf": "ist mitgekommen",
+                    "ex": "Kommst du heute Abend ins Kino mit?"
+                },
+                {
+                    "verb": "zurück|kommen",
+                    "kind": "Separable",
+                    "en": "to come back",
+                    "perf": "ist zurückgekommen",
+                    "ex": "Wann kommst du aus dem Urlaub zurück?"
+                },
+                {
+                    "verb": "vorbei|kommen",
+                    "kind": "Separable",
+                    "en": "to drop by \/ stop by",
+                    "perf": "ist vorbeigekommen",
+                    "ex": "Komm am Samstag gern kurz vorbei!"
+                }
+            ]
+        },
+        "nehmen": {
+            "root": "nehmen (to take)",
+            "items": [
+                {
+                    "verb": "mit|nehmen",
+                    "kind": "Separable",
+                    "en": "to take along \/ takeaway",
+                    "perf": "hat mitgenommen",
+                    "ex": "Ich nehme den Kaffee zum Mitnehmen."
+                },
+                {
+                    "verb": "teil|nehmen",
+                    "kind": "Separable",
+                    "en": "to participate (an + Dat)",
+                    "perf": "hat teilgenommen",
+                    "ex": "Ich nehme am Deutschkurs teil."
+                },
+                {
+                    "verb": "ab|nehmen",
+                    "kind": "Separable",
+                    "en": "to lose weight \/ pick up phone",
+                    "perf": "hat abgenommen",
+                    "ex": "Durch Sport habe ich schon abgenommen."
+                },
+                {
+                    "verb": "zu|nehmen",
+                    "kind": "Separable",
+                    "en": "to gain weight \/ increase",
+                    "perf": "hat zugenommen",
+                    "ex": "Im Winter nimmt der Verkehr morgens zu."
+                },
+                {
+                    "verb": "an|nehmen",
+                    "kind": "Separable",
+                    "en": "to accept \/ assume",
+                    "perf": "hat angenommen",
+                    "ex": "Er nimmt das gute Angebot gern an."
+                }
+            ]
+        },
+        "machen": {
+            "root": "machen (to do \/ make)",
+            "items": [
+                {
+                    "verb": "auf|machen",
+                    "kind": "Separable",
+                    "en": "to open (everyday)",
+                    "perf": "hat aufgemacht",
+                    "ex": "Mach bitte kurz das Fenster auf."
+                },
+                {
+                    "verb": "zu|machen",
+                    "kind": "Separable",
+                    "en": "to close (everyday)",
+                    "perf": "hat zugemacht",
+                    "ex": "Es ist kalt, mach bitte die Tür zu."
+                },
+                {
+                    "verb": "an|machen",
+                    "kind": "Separable",
+                    "en": "to turn on (light\/TV)",
+                    "perf": "hat angemacht",
+                    "ex": "Kannst du bitte das Licht anmachen?"
+                },
+                {
+                    "verb": "aus|machen",
+                    "kind": "Separable",
+                    "en": "to turn off \/ arrange",
+                    "perf": "hat ausgemacht",
+                    "ex": "Vergiss nicht, den Fernseher auszumachen."
+                },
+                {
+                    "verb": "mit|machen",
+                    "kind": "Separable",
+                    "en": "to join in",
+                    "perf": "hat mitgemacht",
+                    "ex": "Alle Studenten machen aktiv mit."
+                }
+            ]
+        },
+        "fahren": {
+            "root": "fahren (to drive \/ travel)",
+            "items": [
+                {
+                    "verb": "ab|fahren",
+                    "kind": "Separable",
+                    "en": "to depart (train\/bus)",
+                    "perf": "ist abgefahren",
+                    "ex": "Der ICE fährt um neun Uhr ab."
+                },
+                {
+                    "verb": "los|fahren",
+                    "kind": "Separable",
+                    "en": "to set off \/ drive off",
+                    "perf": "ist losgefahren",
+                    "ex": "Wir fahren morgen ganz früh los."
+                },
+                {
+                    "verb": "mit|fahren",
+                    "kind": "Separable",
+                    "en": "to ride along",
+                    "perf": "ist mitgefahren",
+                    "ex": "Wenn du willst, kannst du bei mir mitfahren."
+                },
+                {
+                    "verb": "erfahren",
+                    "kind": "Inseparable",
+                    "en": "to find out \/ learn news",
+                    "perf": "hat erfahren",
+                    "ex": "Ich habe es gerade erst erfahren."
+                },
+                {
+                    "verb": "zurück|fahren",
+                    "kind": "Separable",
+                    "en": "to drive\/travel back",
+                    "perf": "ist zurückgefahren",
+                    "ex": "Am Sonntag fahren wir wieder zurück."
+                }
+            ]
+        },
+        "gehen": {
+            "root": "gehen (to go \/ walk)",
+            "items": [
+                {
+                    "verb": "aus|gehen",
+                    "kind": "Separable",
+                    "en": "to go out (evening)",
+                    "perf": "ist ausgegangen",
+                    "ex": "Am Freitag gehen wir zusammen aus."
+                },
+                {
+                    "verb": "weiter|gehen",
+                    "kind": "Separable",
+                    "en": "to continue \/ go on",
+                    "perf": "ist weitergegangen",
+                    "ex": "Nach der Pause geht der Kurs weiter."
+                },
+                {
+                    "verb": "los|gehen",
+                    "kind": "Separable",
+                    "en": "to start \/ head out",
+                    "perf": "ist losgegangen",
+                    "ex": "Der Film geht gleich los!"
+                },
+                {
+                    "verb": "vergehen",
+                    "kind": "Inseparable",
+                    "en": "to pass (time)",
+                    "perf": "ist vergangen",
+                    "ex": "Die Zeit vergeht beim Lernen sehr schnell."
+                },
+                {
+                    "verb": "um|gehen",
+                    "kind": "Separable",
+                    "en": "to handle \/ deal with (mit)",
+                    "perf": "ist umgegangen",
+                    "ex": "Er kann gut mit Stress umgehen."
+                }
+            ]
+        }
+    },
+    "wo_wohin_preps": [
+        {
+            "prep": "in",
+            "en": "in \/ into",
+            "akk": "in den \/ ins",
+            "dat": "in dem (im)"
+        },
+        {
+            "prep": "an",
+            "en": "at \/ onto (vertical)",
+            "akk": "an den \/ ans",
+            "dat": "an dem (am)"
+        },
+        {
+            "prep": "auf",
+            "en": "on \/ onto (horizontal)",
+            "akk": "auf den \/ auf das",
+            "dat": "auf dem \/ auf der"
+        },
+        {
+            "prep": "über",
+            "en": "over \/ above",
+            "akk": "über den \/ das",
+            "dat": "über dem \/ der"
+        },
+        {
+            "prep": "unter",
+            "en": "under",
+            "akk": "unter den \/ das",
+            "dat": "unter dem \/ der"
+        },
+        {
+            "prep": "vor",
+            "en": "in front of",
+            "akk": "vor den \/ das",
+            "dat": "vor dem \/ der"
+        },
+        {
+            "prep": "hinter",
+            "en": "behind",
+            "akk": "hinter den \/ das",
+            "dat": "hinter dem \/ der"
+        },
+        {
+            "prep": "neben",
+            "en": "next to",
+            "akk": "neben den \/ das",
+            "dat": "neben dem \/ der"
+        },
+        {
+            "prep": "zwischen",
+            "en": "between",
+            "akk": "zwischen den \/ das",
+            "dat": "zwischen dem \/ der"
+        }
+    ],
+    "wo_wohin_quiz": [
+        {
+            "q": "Ich stelle die Lampe auf ___ Tisch. (Wohin?)",
+            "opts": [
+                "den",
+                "dem",
+                "der",
+                "das"
+            ],
+            "ans": "den",
+            "exp": "stellen = movement (Wohin?) → Akkusativ; der Tisch → den Tisch.",
+            "full": "Ich stelle die Lampe auf den Tisch."
+        },
+        {
+            "q": "Die Lampe steht auf ___ Tisch. (Wo?)",
+            "opts": [
+                "dem",
+                "den",
+                "der",
+                "das"
+            ],
+            "ans": "dem",
+            "exp": "stehen = static position (Wo?) → Dativ; der Tisch → dem Tisch.",
+            "full": "Die Lampe steht auf dem Tisch."
+        },
+        {
+            "q": "Er legt das Buch in ___ Tasche. (Wohin?)",
+            "opts": [
+                "die",
+                "der",
+                "dem",
+                "den"
+            ],
+            "ans": "die",
+            "exp": "legen = movement (Wohin?) → Akkusativ; die Tasche stays die.",
+            "full": "Er legt das Buch in die Tasche."
+        },
+        {
+            "q": "Das Buch liegt in ___ Tasche. (Wo?)",
+            "opts": [
+                "der",
+                "die",
+                "dem",
+                "den"
+            ],
+            "ans": "der",
+            "exp": "liegen = static location (Wo?) → Dativ; die Tasche → der Tasche.",
+            "full": "Das Buch liegt in der Tasche."
+        },
+        {
+            "q": "Wir gehen heute Abend ___ Kino. (Wohin?)",
+            "opts": [
+                "ins",
+                "im",
+                "in den",
+                "in der"
+            ],
+            "ans": "ins",
+            "exp": "gehen = movement (Wohin?) → in + das Kino = ins Kino.",
+            "full": "Wir gehen heute Abend ins Kino."
+        },
+        {
+            "q": "Wir sitzen gerade ___ Kino. (Wo?)",
+            "opts": [
+                "im",
+                "ins",
+                "in den",
+                "in das"
+            ],
+            "ans": "im",
+            "exp": "sitzen = static location (Wo?) → in + dem Kino = im Kino.",
+            "full": "Wir sitzen gerade im Kino."
+        },
+        {
+            "q": "Ich hänge die Jacke an ___ Wand. (Wohin?)",
+            "opts": [
+                "die",
+                "der",
+                "dem",
+                "den"
+            ],
+            "ans": "die",
+            "exp": "Active hanging (Wohin?) → Akkusativ; die Wand stays die.",
+            "full": "Ich hänge die Jacke an die Wand."
+        },
+        {
+            "q": "Die Jacke hängt an ___ Wand. (Wo?)",
+            "opts": [
+                "der",
+                "die",
+                "dem",
+                "den"
+            ],
+            "ans": "der",
+            "exp": "Static hanging (Wo?) → Dativ; die Wand → der Wand.",
+            "full": "Die Jacke hängt an der Wand."
+        },
+        {
+            "q": "Ich setze mich neben ___ Fenster. (Wohin?)",
+            "opts": [
+                "das",
+                "dem",
+                "den",
+                "der"
+            ],
+            "ans": "das",
+            "exp": "sich setzen = movement (Wohin?) → Akkusativ; das Fenster stays das.",
+            "full": "Ich setze mich neben das Fenster."
+        },
+        {
+            "q": "Ich sitze gern neben ___ Fenster. (Wo?)",
+            "opts": [
+                "dem",
+                "das",
+                "den",
+                "der"
+            ],
+            "ans": "dem",
+            "exp": "sitzen = static position (Wo?) → Dativ; das Fenster → dem Fenster.",
+            "full": "Ich sitze gern neben dem Fenster."
+        },
+        {
+            "q": "Das Auto parkt vor ___ Haus. (Wo?)",
+            "opts": [
+                "dem",
+                "das",
+                "den",
+                "der"
+            ],
+            "ans": "dem",
+            "exp": "parken (static location, Wo?) → Dativ; das Haus → dem Haus.",
+            "full": "Das Auto parkt vor dem Haus."
+        },
+        {
+            "q": "Ich stelle meine Schuhe unter ___ Bett. (Wohin?)",
+            "opts": [
+                "das",
+                "dem",
+                "den",
+                "der"
+            ],
+            "ans": "das",
+            "exp": "stellen = movement (Wohin?) → Akkusativ; das Bett stays das.",
+            "full": "Ich stelle meine Schuhe unter das Bett."
+        }
+    ],
+    "verb_preps": [
+        {
+            "verb": "warten",
+            "prep": "auf",
+            "kase": "Akk",
+            "en": "to wait for",
+            "ex": "Ich warte auf den Bus."
+        },
+        {
+            "verb": "denken",
+            "prep": "an",
+            "kase": "Akk",
+            "en": "to think of\/about",
+            "ex": "Ich denke oft an meine Zukunft."
+        },
+        {
+            "verb": "sich interessieren",
+            "prep": "für",
+            "kase": "Akk",
+            "en": "to be interested in",
+            "ex": "Ich interessiere mich für Informatik."
+        },
+        {
+            "verb": "sich freuen (future)",
+            "prep": "auf",
+            "kase": "Akk",
+            "en": "to look forward to",
+            "ex": "Ich freue mich auf den Urlaub!"
+        },
+        {
+            "verb": "sich freuen (present\/past)",
+            "prep": "über",
+            "kase": "Akk",
+            "en": "to be happy about",
+            "ex": "Ich freue mich über das Geschenk."
+        },
+        {
+            "verb": "sprechen",
+            "prep": "mit",
+            "kase": "Dat",
+            "en": "to speak with",
+            "ex": "Ich spreche mit meinem Kollegen."
+        },
+        {
+            "verb": "sprechen",
+            "prep": "über",
+            "kase": "Akk",
+            "en": "to talk about",
+            "ex": "Wir sprechen über das Projekt."
+        },
+        {
+            "verb": "träumen",
+            "prep": "von",
+            "kase": "Dat",
+            "en": "to dream of",
+            "ex": "Er träumt von einer Reise nach München."
+        },
+        {
+            "verb": "bitten",
+            "prep": "um",
+            "kase": "Akk",
+            "en": "to ask for (a favor)",
+            "ex": "Ich bitte dich um Hilfe."
+        },
+        {
+            "verb": "danken",
+            "prep": "für",
+            "kase": "Akk",
+            "en": "to thank for",
+            "ex": "Ich danke Ihnen für die schnelle Antwort."
+        },
+        {
+            "verb": "fragen",
+            "prep": "nach",
+            "kase": "Dat",
+            "en": "to ask about\/for",
+            "ex": "Der Tourist fragt nach dem Weg."
+        },
+        {
+            "verb": "teilnehmen",
+            "prep": "an",
+            "kase": "Dat",
+            "en": "to participate in",
+            "ex": "Ich nehme an dem Online-Kurs teil."
+        },
+        {
+            "verb": "anfangen \/ beginnen",
+            "prep": "mit",
+            "kase": "Dat",
+            "en": "to start with",
+            "ex": "Wir fangen heute mit Lektion eins an."
+        },
+        {
+            "verb": "aufhören",
+            "prep": "mit",
+            "kase": "Dat",
+            "en": "to stop doing",
+            "ex": "Er hört mit dem Rauchen auf."
+        },
+        {
+            "verb": "helfen",
+            "prep": "bei",
+            "kase": "Dat",
+            "en": "to help with",
+            "ex": "Kannst du mir bei der Aufgabe helfen?"
+        },
+        {
+            "verb": "sich erinnern",
+            "prep": "an",
+            "kase": "Akk",
+            "en": "to remember",
+            "ex": "Ich erinnere mich gut an diesen Tag."
+        },
+        {
+            "verb": "sich kümmern",
+            "prep": "um",
+            "kase": "Akk",
+            "en": "to take care of",
+            "ex": "Ich kümmere mich um das Problem."
+        },
+        {
+            "verb": "sich ärgern",
+            "prep": "über",
+            "kase": "Akk",
+            "en": "to get annoyed about",
+            "ex": "Ärgere dich nicht über den Stau!"
+        },
+        {
+            "verb": "sich entschuldigen",
+            "prep": "für",
+            "kase": "Akk",
+            "en": "to apologize for",
+            "ex": "Ich entschuldige mich für die Verspätung."
+        },
+        {
+            "verb": "sich entschuldigen",
+            "prep": "bei",
+            "kase": "Dat",
+            "en": "to apologize to (person)",
+            "ex": "Er entschuldigt sich bei seinem Chef."
+        },
+        {
+            "verb": "achten",
+            "prep": "auf",
+            "kase": "Akk",
+            "en": "to pay attention to",
+            "ex": "Ich achte auf eine gesunde Ernährung."
+        },
+        {
+            "verb": "abhängen",
+            "prep": "von",
+            "kase": "Dat",
+            "en": "to depend on",
+            "ex": "Das hängt vom Wetter ab."
+        },
+        {
+            "verb": "einladen",
+            "prep": "zu",
+            "kase": "Dat",
+            "en": "to invite to",
+            "ex": "Ich lade dich zum Kaffee ein."
+        },
+        {
+            "verb": "gehören",
+            "prep": "zu",
+            "kase": "Dat",
+            "en": "to belong to",
+            "ex": "Das gehört zu meinen Aufgaben."
+        },
+        {
+            "verb": "suchen",
+            "prep": "nach",
+            "kase": "Dat",
+            "en": "to search for",
+            "ex": "Ich suche nach einer guten Lösung."
+        },
+        {
+            "verb": "telefonieren",
+            "prep": "mit",
+            "kase": "Dat",
+            "en": "to talk on phone with",
+            "ex": "Ich telefoniere gerade mit einem Kunden."
+        },
+        {
+            "verb": "schreiben",
+            "prep": "an",
+            "kase": "Akk",
+            "en": "to write to",
+            "ex": "Ich schreibe eine E-Mail an die Universität."
+        },
+        {
+            "verb": "vergleichen",
+            "prep": "mit",
+            "kase": "Dat",
+            "en": "to compare with",
+            "ex": "Man kann die Preise gut miteinander vergleichen."
+        }
+    ],
+    "collocations": [
+        {
+            "de": "Bescheid geben \/ sagen",
+            "en": "to let someone know",
+            "ex": "Gib mir bitte kurz Bescheid, wenn du ankommst."
+        },
+        {
+            "de": "Platz nehmen",
+            "en": "to take a seat (polite)",
+            "ex": "Bitte nehmen Sie Platz!"
+        },
+        {
+            "de": "eine Frage stellen",
+            "en": "to ask a question",
+            "ex": "Darf ich Ihnen eine kurze Frage stellen?"
+        },
+        {
+            "de": "eine Entscheidung treffen",
+            "en": "to make a decision",
+            "ex": "Wir müssen heute eine klare Entscheidung treffen."
+        },
+        {
+            "de": "einen Termin vereinbaren",
+            "en": "to arrange an appointment",
+            "ex": "Ich möchte einen Termin beim Arzt vereinbaren."
+        },
+        {
+            "de": "einen Vorschlag machen",
+            "en": "to make a suggestion",
+            "ex": "Darf ich einen anderen Vorschlag machen?"
+        },
+        {
+            "de": "Lust haben auf (+ Akk)",
+            "en": "to feel like \/ be in the mood for",
+            "ex": "Hast du Lust auf einen Spaziergang?"
+        },
+        {
+            "de": "Angst haben vor (+ Dat)",
+            "en": "to be afraid of",
+            "ex": "Hab keine Angst vor Fehlern beim Sprechen!"
+        },
+        {
+            "de": "in Ordnung sein",
+            "en": "to be all right \/ okay",
+            "ex": "Alles ist in Ordnung, kein Problem."
+        },
+        {
+            "de": "Recht haben",
+            "en": "to be right",
+            "ex": "Du hast völlig Recht, Übung ist am wichtigsten."
+        },
+        {
+            "de": "Rücksicht nehmen auf (+ Akk)",
+            "en": "to be considerate of",
+            "ex": "Bitte nehmen Sie Rücksicht auf die Nachbarn."
+        },
+        {
+            "de": "eine Rolle spielen",
+            "en": "to play a role \/ matter",
+            "ex": "Der Preis spielt hier eine wichtige Rolle."
+        },
+        {
+            "de": "Zeit verbringen",
+            "en": "to spend time",
+            "ex": "Am Wochenende verbringe ich Zeit mit meiner Familie."
+        },
+        {
+            "de": "in Frage kommen",
+            "en": "to be an option \/ considered",
+            "ex": "Für mich kommt nur eine ruhige Wohnung in Frage."
+        }
+    ],
+    "a2_sentences": [
+        {
+            "id": 1,
+            "tag": "weil",
+            "de": "Ich lerne jeden Tag Deutsch, weil ich bald das A2-Niveau erreichen möchte.",
+            "en": "I study German every day because I want to reach A2 level soon."
+        },
+        {
+            "id": 2,
+            "tag": "dass",
+            "de": "Ich bin sicher, dass man mit dreißig Minuten täglich große Fortschritte macht.",
+            "en": "I am sure that with thirty minutes daily you make big progress."
+        },
+        {
+            "id": 3,
+            "tag": "wenn",
+            "de": "Wenn ich nach der Schicht müde bin, höre ich einfach deutsche Sätze an.",
+            "en": "When I am tired after the shift, I simply listen to German sentences."
+        },
+        {
+            "id": 4,
+            "tag": "obwohl",
+            "de": "Obwohl die Grammatik manchmal schwer ist, macht mir Deutsch viel Spaß.",
+            "en": "Although grammar is sometimes hard, I really enjoy German."
+        },
+        {
+            "id": 5,
+            "tag": "Konjunktiv II",
+            "de": "Könnten Sie mir bitte sagen, wo der nächste Bahnhof ist?",
+            "en": "Could you please tell me where the nearest train station is?"
+        },
+        {
+            "id": 6,
+            "tag": "Konjunktiv II",
+            "de": "Ich würde gern ein Zimmer mit Balkon für zwei Nächte buchen.",
+            "en": "I would like to book a room with a balcony for two nights."
+        },
+        {
+            "id": 7,
+            "tag": "Präteritum",
+            "de": "Gestern musste ich lange arbeiten, deshalb konnte ich nicht kommen.",
+            "en": "Yesterday I had to work long, therefore I could not come."
+        },
+        {
+            "id": 8,
+            "tag": "Präteritum",
+            "de": "Als ich jung war, wollte ich immer Informatiker werden.",
+            "en": "When I was young, I always wanted to become a computer scientist."
+        },
+        {
+            "id": 9,
+            "tag": "Reflexiv",
+            "de": "Ich interessiere mich sehr für Technologie, Autos und gute Filme.",
+            "en": "I am very interested in technology, cars, and good movies."
+        },
+        {
+            "id": 10,
+            "tag": "Reflexiv",
+            "de": "Ich freue mich schon auf das nächste Wochenende.",
+            "en": "I am already looking forward to next weekend."
+        },
+        {
+            "id": 11,
+            "tag": "Vergleich",
+            "de": "Mit dem Zug ist man oft schneller als mit dem Auto.",
+            "en": "By train you are often faster than by car."
+        },
+        {
+            "id": 12,
+            "tag": "Vergleich",
+            "de": "Mein Deutsch wird jede Woche ein bisschen besser und flüssiger.",
+            "en": "My German gets a little better and more fluent every week."
+        },
+        {
+            "id": 13,
+            "tag": "Indirekte Frage",
+            "de": "Wissen Sie zufällig, wann der Laden heute schließt?",
+            "en": "Do you happen to know when the shop closes today?"
+        },
+        {
+            "id": 14,
+            "tag": "Indirekte Frage",
+            "de": "Kannst du mir sagen, ob du morgen Abend Zeit hast?",
+            "en": "Can you tell me whether you have time tomorrow evening?"
+        },
+        {
+            "id": 15,
+            "tag": "um...zu",
+            "de": "Ich mache regelmäßig Sport, um fit und gesund zu bleiben.",
+            "en": "I exercise regularly in order to stay fit and healthy."
+        },
+        {
+            "id": 16,
+            "tag": "deshalb",
+            "de": "Es regnet heute stark, deshalb nehme ich meinen Regenschirm mit.",
+            "en": "It is raining heavily today, therefore I am taking my umbrella."
+        },
+        {
+            "id": 17,
+            "tag": "trotzdem",
+            "de": "Der Weg war weit, trotzdem sind wir zu Fuß gegangen.",
+            "en": "The way was far, nevertheless we went on foot."
+        },
+        {
+            "id": 18,
+            "tag": "Verb+Prep",
+            "de": "Ich warte seit zehn Minuten auf eine Antwort vom Kundenservice.",
+            "en": "I have been waiting ten minutes for a reply from customer service."
+        },
+        {
+            "id": 19,
+            "tag": "Verb+Prep",
+            "de": "Vielen Dank, dass du mir bei diesem Problem geholfen hast!",
+            "en": "Thank you very much for helping me with this problem!"
+        },
+        {
+            "id": 20,
+            "tag": "Alltag A2",
+            "de": "Meiner Meinung nach ist tägliches Hören die beste Lernmethode.",
+            "en": "In my opinion, daily listening is the best learning method."
+        },
+        {
+            "id": 21,
+            "tag": "Alltag A2",
+            "de": "Es tut mir leid, da muss ein Missverständnis vorliegen.",
+            "en": "I am sorry, there must be a misunderstanding."
+        },
+        {
+            "id": 22,
+            "tag": "Alltag A2",
+            "de": "Falls Sie noch Fragen haben, stehe ich Ihnen jederzeit gern zur Verfügung.",
+            "en": "In case you still have questions, I am gladly at your disposal anytime."
+        },
+        {
+            "id": 23,
+            "tag": "Relativsatz",
+            "de": "Das ist das Buch, das ich gestern gekauft habe.",
+            "en": "That is the book that I bought yesterday."
+        },
+        {
+            "id": 24,
+            "tag": "Relativsatz",
+            "de": "Der Kollege, mit dem ich arbeite, ist sehr hilfsbereit.",
+            "en": "The colleague with whom I work is very helpful."
+        },
+        {
+            "id": 25,
+            "tag": "Passiv A2",
+            "de": "Das Formular muss vor dem Termin ausgefüllt werden.",
+            "en": "The form must be filled out before the appointment."
+        },
+        {
+            "id": 26,
+            "tag": "Wo\/Wohin",
+            "de": "Ich lege meinen Schlüssel immer neben das Handy auf den Schreibtisch.",
+            "en": "I always put my key next to the phone on the desk."
+        },
+        {
+            "id": 27,
+            "tag": "Wo\/Wohin",
+            "de": "Der Schlüssel liegt genau dort neben dem Handy auf dem Schreibtisch.",
+            "en": "The key is lying right there next to the phone on the desk."
+        },
+        {
+            "id": 28,
+            "tag": "Beruf",
+            "de": "Ich habe das Ticket im System geprüft und an das Technikteam weitergeleitet.",
+            "en": "I checked the ticket in the system and forwarded it to the technical team."
+        },
+        {
+            "id": 29,
+            "tag": "Beruf",
+            "de": "Könnten Sie mir bitte Ihre Kundennummer oder Referenznummer nennen?",
+            "en": "Could you please give me your customer number or reference number?"
+        },
+        {
+            "id": 30,
+            "tag": "Ziel",
+            "de": "Schritt für Schritt werde ich sicher und selbstbewusst Deutsch sprechen.",
+            "en": "Step by step I will speak German accurately and confidently."
+        }
+    ],
+    "a2_emails": [
+        {
+            "id": "a2_complaint",
+            "title": "5. [A2] Beschwerde wegen Verspätung (Complaint)",
+            "tone": "Formal A2 (Sie)",
+            "task": "Sie haben online einen Schreibtisch bestellt, aber die Lieferung ist eine Woche zu spät und beschädigt. Schreiben Sie an den Kundenservice:",
+            "points": [
+                "Nennen Sie Ihre Bestellnummer und das Problem.",
+                "Erklären Sie, warum Sie unzufrieden sind.",
+                "Fordern Sie einen Umtausch oder eine Rückerstattung innerhalb von 5 Tagen."
+            ],
+            "phrases": [
+                "Sehr geehrte Damen und Herren,",
+                "hiermit möchte ich mich über meine Bestellung (Nr. 4821) beschweren.",
+                "Leider kam das Paket eine Woche zu spät und der Tisch ist beschädigt.",
+                "Aus diesem Grund bitte ich Sie um einen kostenlosen Umtausch oder eine vollständige Rückerstattung.",
+                "Ich erwarte Ihre Rückmeldung bis spätestens Freitag.",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrte Damen und Herren,\nhiermit möchte ich mich über meine Bestellung Nr. 4821 beschweren. Obwohl ich pünktlich bezahlt habe, kam die Lieferung eine Woche zu spät an und der Schreibtisch war leider beschädigt. Deshalb bitte ich Sie um einen schnellen Umtausch oder eine Rückerstattung innerhalb von fünf Tagen.\nIch freue mich auf eine rasche Lösung.\nMit freundlichen Grüßen,\nFaisal Rakan"
+        },
+        {
+            "id": "a2_apartment",
+            "title": "6. [A2] Wohnungsanfrage (Apartment Inquiry)",
+            "tone": "Formal A2 (Sie)",
+            "task": "Sie haben eine Anzeige für eine 2-Zimmer-Wohnung gesehen und möchten einen Besichtigungstermin vereinbaren:",
+            "points": [
+                "Stellen Sie sich kurz vor (Beruf, ruhiger Mieter).",
+                "Fragen Sie nach den Nebenkosten und ob ein Parkplatz frei ist.",
+                "Schlagen Sie zwei mögliche Termine für die Besichtigung vor."
+            ],
+            "phrases": [
+                "Sehr geehrte Frau Becker,",
+                "mit großem Interesse habe ich Ihre Wohnungsanzeige gelesen.",
+                "Ich bin 30 Jahre alt, arbeite fest im Kundenservice und suche eine ruhige Wohnung.",
+                "Könnten Sie mir bitte mitteilen, wie hoch die Nebenkosten sind und ob ein Parkplatz verfügbar ist?",
+                "Hätten Sie am Donnerstag oder Samstag Zeit für eine Besichtigung?",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrte Frau Becker,\nmit großem Interesse habe ich Ihre Anzeige für die 2-Zimmer-Wohnung gelesen. Ich arbeite fest im Kundenservice, studiere Informatik und bin ein ruhiger, zuverlässiger Mieter. Könnten Sie mir bitte sagen, wie hoch die Nebenkosten sind und ob ein Parkplatz inklusive ist? Gern würde ich die Wohnung am Donnerstag oder Samstag besichtigen.\nVielen Dank im Voraus!\nMit freundlichen Grüßen,\nFaisal Rakan"
+        },
+        {
+            "id": "a2_sick_work",
+            "title": "7. [A2] Krankmeldung beim Arbeitgeber (Sick Leave)",
+            "tone": "Formal A2 (Sie)",
+            "task": "Sie haben hohes Fieber und können heute Nacht nicht zur Schicht kommen. Informieren Sie Ihren Teamleiter:",
+            "points": [
+                "Entschuldigen Sie sich für die kurzfristige Absage.",
+                "Teilen Sie mit, dass Sie heute zum Arzt gehen und die Krankschreibung senden.",
+                "Sagen Sie, wann Sie voraussichtlich wieder arbeiten können."
+            ],
+            "phrases": [
+                "Sehr geehrter Herr Hartmann,",
+                "leider muss ich mich heute krankmelden, weil ich starkes Fieber habe.",
+                "Ich gehe heute Vormittag zum Arzt und sende Ihnen sofort die Arbeitsunfähigkeitsbescheinigung.",
+                "Voraussichtlich bin ich ab Donnerstag wieder einsatzbereit.",
+                "Entschuldigen Sie bitte die Umstände.",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrter Herr Hartmann,\nleider muss ich mich für die heutige Schicht krankmelden, weil ich seit gestern Abend starkes Fieber habe. Ich habe bereits einen Termin beim Arzt und schicke Ihnen die Krankschreibung direkt im Anschluss per E-Mail. Voraussichtlich kann ich ab Donnerstag wieder arbeiten.\nVielen Dank für Ihr Verständnis!\nMit freundlichen Grüßen,\nFaisal Rakan"
+        }
+    ],
+    "sample_lyrics": {
+        "song": "Eins, hier kommt die Sonne!\nZwei, hier kommt die Sonne!\nSie ist der hellste Stern von allen,\nund wird nie vom Himmel fallen.\nDie Welt zählt laut bis zehn,\nund alle können das Licht jetzt sehen.",
+        "srt": "1\n00:00:01,200 --> 00:00:04,100\nEntschuldigung, wissen Sie, wann der nächste Zug nach Berlin fährt?\n\n2\n00:00:04,500 --> 00:00:07,800\nMoment, ich schaue kurz auf die Anzeige.\n\n3\n00:00:08,100 --> 00:00:11,900\nDer Zug hat heute leider zehn Minuten Verspätung, aber er fährt direkt von Gleis vier ab.\n\n4\n00:00:12,400 --> 00:00:15,000\nVielen Dank für Ihre schnelle Hilfe!"
+    },
+    "diary_prompts": [
+        "Was hast du heute gegessen, getrunken und gemacht?",
+        "Beschreibe kurz deine Arbeit oder dein Studium (3–5 Sätze).",
+        "Was möchtest du am nächsten Wochenende unternehmen?",
+        "Welchen Film oder welche Serie hast du zuletzt gesehen? Wie war es?",
+        "Beschreibe dein Zimmer oder deine Wohnung auf Deutsch.",
+        "Was ist dir beim Deutschlernen diese Woche leicht gefallen — und was war schwer?",
+        "Erzähle über deine Pläne für die nächsten sechs Monate (benutze „weil“!).",
+        "Wohin möchtest du gern einmal reisen und warum?",
+        "Wie sieht dein perfekter freier Tag aus?",
+        "Schreibe 4 Sätze im Perfekt über gestern (z. B. Ich habe ... \/ Ich bin ...)."
+    ]
+}

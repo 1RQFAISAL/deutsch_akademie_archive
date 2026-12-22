@@ -1,0 +1,45 @@
+{
+    "de_mastered_sentences_v1": [],
+    "de_sentences_cols_v1": 2,
+    "_updatedAt": 1796526210137,
+    "de_night_mode_v1": false,
+    "de_auto_umlaut_v1": true,
+    "de_daily_activity_v1": {
+        "streak": 1,
+        "lastActiveDay": "2026-11-29",
+        "days": {
+            "2026-11-25": {
+                "sentences": 2,
+                "cards": 0,
+                "drills": 0,
+                "stories": 0
+            },
+            "2026-11-26": {
+                "sentences": 0,
+                "cards": 0,
+                "drills": 5,
+                "stories": 0
+            },
+            "2026-11-27": {
+                "sentences": 0,
+                "cards": 0,
+                "drills": 42,
+                "stories": 0
+            },
+            "2026-11-29": {
+                "sentences": 0,
+                "cards": 0,
+                "drills": 5,
+                "stories": 0
+            }
+        }
+    },
+    "de_last_location_v1": {
+        "page": "Level Guide",
+        "tab": "",
+        "panelId": "",
+        "relUrl": "php\/level.php",
+        "ts": 1796526209681
+    },
+    "de_dual_voice_v1": false
+}

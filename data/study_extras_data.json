@@ -1,0 +1,452 @@
+{
+    "declension_presets": [
+        {
+            "art": "der",
+            "noun": "Tisch",
+            "pl": "Tische",
+            "adj": "groß",
+            "en": "table"
+        },
+        {
+            "art": "die",
+            "noun": "Lampe",
+            "pl": "Lampen",
+            "adj": "neu",
+            "en": "lamp"
+        },
+        {
+            "art": "das",
+            "noun": "Wasser",
+            "pl": "Wässer",
+            "adj": "kalt",
+            "en": "water"
+        },
+        {
+            "art": "der",
+            "noun": "Kaffee",
+            "pl": "Kaffees",
+            "adj": "heiß",
+            "en": "coffee"
+        },
+        {
+            "art": "die",
+            "noun": "Wohnung",
+            "pl": "Wohnungen",
+            "adj": "hell",
+            "en": "apartment"
+        },
+        {
+            "art": "das",
+            "noun": "Buch",
+            "pl": "Bücher",
+            "adj": "gut",
+            "en": "book"
+        },
+        {
+            "art": "der",
+            "noun": "Freund",
+            "pl": "Freunde",
+            "adj": "alt",
+            "en": "friend"
+        },
+        {
+            "art": "die",
+            "noun": "Jacke",
+            "pl": "Jacken",
+            "adj": "schwarz",
+            "en": "jacket"
+        },
+        {
+            "art": "das",
+            "noun": "Auto",
+            "pl": "Autos",
+            "adj": "weiß",
+            "en": "car"
+        },
+        {
+            "art": "der",
+            "noun": "Arzt",
+            "pl": "Ärzte",
+            "adj": "nett",
+            "en": "doctor"
+        },
+        {
+            "art": "der",
+            "noun": "Student",
+            "pl": "Studenten",
+            "adj": "jung",
+            "en": "student (n-noun)",
+            "weak": true
+        },
+        {
+            "art": "der",
+            "noun": "Kollege",
+            "pl": "Kollegen",
+            "adj": "freundlich",
+            "en": "colleague (n-noun)",
+            "weak": true
+        }
+    ],
+    "stories": [
+        {
+            "id": "berlin_morning",
+            "level": "A1",
+            "title": "1. Ein ruhiger Morgen in Berlin",
+            "lines": [
+                {
+                    "de": "Es ist sieben Uhr morgens und die Sonne scheint durch das Fenster.",
+                    "en": "It is seven in the morning and the sun shines through the window."
+                },
+                {
+                    "de": "Lukas steht früh auf und geht zuerst in die Küche.",
+                    "en": "Lukas gets up early and goes to the kitchen first."
+                },
+                {
+                    "de": "Er kocht heißen Tee und macht ein kleines Frühstück mit Brot und Käse.",
+                    "en": "He brews hot tea and makes a small breakfast with bread and cheese."
+                },
+                {
+                    "de": "Um acht Uhr nimmt er seine Tasche und seinen Schlüssel.",
+                    "en": "At eight o'clock he takes his bag and his key."
+                },
+                {
+                    "de": "Die Straßen sind noch sehr ruhig und die Luft ist frisch.",
+                    "en": "The streets are still very quiet and the air is fresh."
+                },
+                {
+                    "de": "Zu Fuß geht Lukas zehn Minuten bis zur U-Bahn-Station.",
+                    "en": "On foot Lukas walks ten minutes to the subway station."
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Was trinkt Lukas zum Frühstück?",
+                    "opts": [
+                        "Kaffee",
+                        "Tee",
+                        "Milch"
+                    ],
+                    "ans": "Tee"
+                },
+                {
+                    "q": "Wann verlässt Lukas die Wohnung?",
+                    "opts": [
+                        "Um sieben Uhr",
+                        "Um acht Uhr",
+                        "Um neun Uhr"
+                    ],
+                    "ans": "Um acht Uhr"
+                },
+                {
+                    "q": "Wie kommt Lukas zur U-Bahn-Station?",
+                    "opts": [
+                        "Zu Fuß",
+                        "Mit dem Bus",
+                        "Mit dem Auto"
+                    ],
+                    "ans": "Zu Fuß"
+                }
+            ]
+        },
+        {
+            "id": "new_cafe",
+            "level": "A1",
+            "title": "2. Das neue Café neben dem Park",
+            "lines": [
+                {
+                    "de": "Neben dem Stadtpark gibt es seit Montag ein neues Café.",
+                    "en": "Next to the city park there has been a new café since Monday."
+                },
+                {
+                    "de": "Anna und ihre Schwester besuchen das Café am Nachmittag.",
+                    "en": "Anna and her sister visit the café in the afternoon."
+                },
+                {
+                    "de": "Drinnen ist es hell, gemütlich und es läuft ruhige Musik.",
+                    "en": "Inside it is bright, cozy, and calm music is playing."
+                },
+                {
+                    "de": "Anna bestellt einen Kaffee ohne Zucker und ein Glas Wasser.",
+                    "en": "Anna orders a coffee without sugar and a glass of water."
+                },
+                {
+                    "de": "Ihre Schwester nimmt einen Apfelkuchen und einen grünen Tee.",
+                    "en": "Her sister takes an apple cake and a green tea."
+                },
+                {
+                    "de": "Alles schmeckt sehr lecker und die Preise sind wirklich fair.",
+                    "en": "Everything tastes very delicious and the prices are really fair."
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Wo liegt das neue Café?",
+                    "opts": [
+                        "Am Bahnhof",
+                        "Neben dem Stadtpark",
+                        "In der Universität"
+                    ],
+                    "ans": "Neben dem Stadtpark"
+                },
+                {
+                    "q": "Wie trinkt Anna ihren Kaffee?",
+                    "opts": [
+                        "Mit Milch",
+                        "Mit viel Zucker",
+                        "Ohne Zucker"
+                    ],
+                    "ans": "Ohne Zucker"
+                },
+                {
+                    "q": "Was bestellt Annas Schwester?",
+                    "opts": [
+                        "Käsebrot",
+                        "Apfelkuchen und Tee",
+                        "Nur Wasser"
+                    ],
+                    "ans": "Apfelkuchen und Tee"
+                }
+            ]
+        },
+        {
+            "id": "trip_munich",
+            "level": "A1",
+            "title": "3. Eine Zugfahrt nach München",
+            "lines": [
+                {
+                    "de": "Am Freitag fährt Tim mit dem Zug nach München.",
+                    "en": "On Friday Tim travels to Munich by train."
+                },
+                {
+                    "de": "Er ist pünktlich am Bahnhof und sucht Gleis vier.",
+                    "en": "He is on time at the train station and looks for platform four."
+                },
+                {
+                    "de": "Leider hat der Zug zehn Minuten Verspätung.",
+                    "en": "Unfortunately the train has a ten-minute delay."
+                },
+                {
+                    "de": "Tim kauft noch schnell eine Flasche Wasser und ein Buch.",
+                    "en": "Tim quickly buys a bottle of water and a book."
+                },
+                {
+                    "de": "Im Zug sitzt er am Fenster, liest und hört Musik.",
+                    "en": "On the train he sits by the window, reads, and listens to music."
+                },
+                {
+                    "de": "Er muss nicht umsteigen, denn es ist eine direkte Verbindung.",
+                    "en": "He does not have to transfer because it is a direct connection."
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Von welchem Gleis fährt der Zug ab?",
+                    "opts": [
+                        "Gleis zwei",
+                        "Gleis vier",
+                        "Gleis sieben"
+                    ],
+                    "ans": "Gleis vier"
+                },
+                {
+                    "q": "Wie viele Minuten Verspätung hat der Zug?",
+                    "opts": [
+                        "Fünf Minuten",
+                        "Zehn Minuten",
+                        "Zwanzig Minuten"
+                    ],
+                    "ans": "Zehn Minuten"
+                },
+                {
+                    "q": "Muss Tim unterwegs umsteigen?",
+                    "opts": [
+                        "Ja, einmal",
+                        "Ja, zweimal",
+                        "Nein, direkte Verbindung"
+                    ],
+                    "ans": "Nein, direkte Verbindung"
+                }
+            ]
+        },
+        {
+            "id": "study_routine",
+            "level": "A1",
+            "title": "4. Dreißig Minuten jeden Tag",
+            "lines": [
+                {
+                    "de": "Samir arbeitet viel und studiert Informatik an der Universität.",
+                    "en": "Samir works a lot and studies computer science at the university."
+                },
+                {
+                    "de": "Trotzdem lernt er jeden Nachmittag dreißig Minuten Deutsch.",
+                    "en": "Still, he studies German for thirty minutes every afternoon."
+                },
+                {
+                    "de": "Zuerst hört er fünf neue Sätze langsam und spricht laut nach.",
+                    "en": "First he listens to five new sentences slowly and repeats aloud."
+                },
+                {
+                    "de": "Danach wiederholt er zehn Karten mit wichtigen Wörtern.",
+                    "en": "Afterward he reviews ten cards with important words."
+                },
+                {
+                    "de": "Am Anfang war Deutsch schwer, aber jetzt versteht er schon viel.",
+                    "en": "At the beginning German was hard, but now he already understands a lot."
+                },
+                {
+                    "de": "Er weiß: Übung macht den Meister!",
+                    "en": "He knows: Practice makes perfect!"
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Was studiert Samir?",
+                    "opts": [
+                        "Medizin",
+                        "Informatik",
+                        "Musik"
+                    ],
+                    "ans": "Informatik"
+                },
+                {
+                    "q": "Wie lange lernt er jeden Tag Deutsch?",
+                    "opts": [
+                        "Dreißig Minuten",
+                        "Drei Stunden",
+                        "Nur am Sonntag"
+                    ],
+                    "ans": "Dreißig Minuten"
+                },
+                {
+                    "q": "Wie viele neue Sätze lernt er zuerst?",
+                    "opts": [
+                        "Zwei",
+                        "Fünf",
+                        "Zwanzig"
+                    ],
+                    "ans": "Fünf"
+                }
+            ]
+        },
+        {
+            "id": "shopping_jacket",
+            "level": "A1+",
+            "title": "5. Die neue Winterjacke",
+            "lines": [
+                {
+                    "de": "Im November wird es in Deutschland sehr kalt und windig.",
+                    "en": "In November it gets very cold and windy in Germany."
+                },
+                {
+                    "de": "Deshalb geht Sara am Samstag ins Zentrum und sucht eine warme Jacke.",
+                    "en": "Therefore Sara goes to the city center on Saturday and looks for a warm jacket."
+                },
+                {
+                    "de": "Im ersten Geschäft findet sie eine schwarze Jacke, aber sie ist zu teuer.",
+                    "en": "In the first shop she finds a black jacket, but it is too expensive."
+                },
+                {
+                    "de": "Im zweiten Laden probiert sie eine dunkelblaue Jacke an.",
+                    "en": "In the second shop she tries on a dark blue jacket."
+                },
+                {
+                    "de": "Die Größe passt perfekt und die Jacke kostet nur fünfzig Euro.",
+                    "en": "The size fits perfectly and the jacket costs only fifty euros."
+                },
+                {
+                    "de": "Sara bezahlt mit Karte und freut sich über das gute Angebot.",
+                    "en": "Sara pays by card and is happy about the good deal."
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Warum kauft Sara die schwarze Jacke nicht?",
+                    "opts": [
+                        "Sie ist zu klein",
+                        "Sie ist zu teuer",
+                        "Die Farbe gefällt ihr nicht"
+                    ],
+                    "ans": "Sie ist zu teuer"
+                },
+                {
+                    "q": "Welche Farbe hat die Jacke, die sie kauft?",
+                    "opts": [
+                        "Schwarz",
+                        "Dunkelblau",
+                        "Weiß"
+                    ],
+                    "ans": "Dunkelblau"
+                },
+                {
+                    "q": "Wie bezahlt Sara?",
+                    "opts": [
+                        "Bar",
+                        "Mit Karte",
+                        "Per Überweisung"
+                    ],
+                    "ans": "Mit Karte"
+                }
+            ]
+        },
+        {
+            "id": "false_friends",
+            "level": "A1+",
+            "title": "6. Vorsicht: Falsche Freunde im Alltag!",
+            "lines": [
+                {
+                    "de": "Manche deutsche Wörter sehen wie englische Wörter aus, bedeuten aber etwas anderes.",
+                    "en": "Some German words look like English words, but mean something different."
+                },
+                {
+                    "de": "Zum Beispiel: \"bekommen\" bedeutet \"to get\", nicht \"to become\"!",
+                    "en": "For example: \"bekommen\" means \"to get\", not \"to become\"!"
+                },
+                {
+                    "de": "Wenn du im Restaurant sagst \"Ich bekomme einen Tee\", ist das perfekt.",
+                    "en": "When you say in a restaurant \"Ich bekomme einen Tee\", that is perfect."
+                },
+                {
+                    "de": "Auch das Wort \"aktuell\" bedeutet \"current\" und nicht \"actual\".",
+                    "en": "Also the word \"aktuell\" means \"current\" and not \"actual\"."
+                },
+                {
+                    "de": "Und \"Gift\" auf Deutsch bedeutet \"poison\" — ein Geschenk heißt \"Geschenk\"!",
+                    "en": "And \"Gift\" in German means \"poison\" — a gift is called \"Geschenk\"!"
+                },
+                {
+                    "de": "Wer diese Wörter kennt, vermeidet lustige Missverständnisse.",
+                    "en": "Anyone who knows these words avoids funny misunderstandings."
+                }
+            ],
+            "questions": [
+                {
+                    "q": "Was bedeutet \"bekommen\" auf Englisch?",
+                    "opts": [
+                        "to become",
+                        "to get \/ receive",
+                        "to come back"
+                    ],
+                    "ans": "to get \/ receive"
+                },
+                {
+                    "q": "Was bedeutet \"aktuell\"?",
+                    "opts": [
+                        "current \/ up-to-date",
+                        "actual \/ real",
+                        "active"
+                    ],
+                    "ans": "current \/ up-to-date"
+                },
+                {
+                    "q": "Wie heißt \"gift \/ present\" auf Deutsch?",
+                    "opts": [
+                        "Gift",
+                        "Geschenk",
+                        "Geld"
+                    ],
+                    "ans": "Geschenk"
+                }
+            ]
+        }
+    ]
+}

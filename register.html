@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/validate.js"></script>
+</head>
+<body class="page-register">
+    <header>
+        <div class="royal-masthead">
+            <img src="images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <h1>Deutsch<span>Akademie</span></h1>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="index.html">Home</a>
+                </nav>
+        </div>
+    </header>
+
+    <main class="royal-stage">
+        <section>
+            <img src="images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-br" alt="">
+            <h2>Register New Student</h2>
+            <img src="images/flourish.jpg" class="title-flourish" alt="">
+            <p class="motto">Start your German learning journey today</p>
+            <form id="frRegisterForm" action="pages/level.html?level=A1" onsubmit="event.preventDefault(); localStorage.setItem('da_demo_user', (this.querySelector('input[name=name]')||{value:'Student'}).value); alert('Saved locally in browser (static GitHub Pages mode).'); window.location.href='pages/level.html?level=A1';" method="post" novalidate>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" name="name" id="name" placeholder="e.g. Konrad Zuse">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" placeholder="student@deutschakademie.de">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" name="phone" id="phone" placeholder="0501234567">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Minimum 4 characters">
+                </div>
+                <p><input type="submit" value="Register" class="button button-full" onclick="return frCheckRegister()"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+</body>
+</html>

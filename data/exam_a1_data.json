@@ -1,0 +1,862 @@
+{
+    "dialogues": [
+        {
+            "id": "cafe",
+            "title": "Im Café (Ordering Coffee & Food)",
+            "cat": "Food & Drink",
+            "roleA": "Kellner (Waiter)",
+            "roleB": "Gast (Guest)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Guten Tag! Was möchten Sie trinken?",
+                    "en": "Good day! What would you like to drink?"
+                },
+                {
+                    "who": "B",
+                    "de": "Guten Tag! Ich hätte gern einen Kaffee ohne Zucker und ein Glas Wasser.",
+                    "en": "Good day! I would like a coffee without sugar and a glass of water."
+                },
+                {
+                    "who": "A",
+                    "de": "Möchten Sie auch etwas essen?",
+                    "en": "Would you also like to eat something?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja, ich nehme ein Käsebrot, bitte.",
+                    "en": "Yes, I will take a cheese sandwich, please."
+                },
+                {
+                    "who": "A",
+                    "de": "Gern. Kommt sofort!",
+                    "en": "Gladly. Coming right away!"
+                },
+                {
+                    "who": "B",
+                    "de": "Entschuldigung, kann ich später mit Karte bezahlen?",
+                    "en": "Excuse me, can I pay by card later?"
+                },
+                {
+                    "who": "A",
+                    "de": "Ja natürlich, Karte oder bar ist kein Problem.",
+                    "en": "Yes of course, card or cash is no problem."
+                }
+            ]
+        },
+        {
+            "id": "doctor",
+            "title": "Beim Arzt (Making a Doctor Appointment)",
+            "cat": "Health",
+            "roleA": "Praxis (Reception)",
+            "roleB": "Patient",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Arztpraxis Dr. Weber, guten Morgen. Wie kann ich Ihnen helfen?",
+                    "en": "Dr. Weber's clinic, good morning. How can I help you?"
+                },
+                {
+                    "who": "B",
+                    "de": "Guten Morgen. Mir geht es heute nicht gut. Ich habe Fieber und Kopfschmerzen.",
+                    "en": "Good morning. I am not feeling well today. I have a fever and a headache."
+                },
+                {
+                    "who": "A",
+                    "de": "Oh, das tut mir leid. Haben Sie heute um elf Uhr Zeit?",
+                    "en": "Oh, I am sorry to hear that. Do you have time today at eleven o'clock?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja, elf Uhr passt mir sehr gut.",
+                    "en": "Yes, eleven o'clock suits me very well."
+                },
+                {
+                    "who": "A",
+                    "de": "Wie ist Ihr Name, bitte?",
+                    "en": "What is your name, please?"
+                },
+                {
+                    "who": "B",
+                    "de": "Mein Name ist Alex Berg.",
+                    "en": "My name is Alex Berg."
+                },
+                {
+                    "who": "A",
+                    "de": "Alles klar, Herr Berg. Bitte bringen Sie Ihre Gesundheitskarte mit. Bis elf Uhr!",
+                    "en": "All clear, Mr. Berg. Please bring your health card. See you at eleven!"
+                }
+            ]
+        },
+        {
+            "id": "station",
+            "title": "Am Bahnhof (Buying a Train Ticket)",
+            "cat": "Travel",
+            "roleA": "Mitarbeiter (Clerk)",
+            "roleB": "Reisender (Traveler)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Guten Tag! Wohin möchten Sie fahren?",
+                    "en": "Good day! Where would you like to travel?"
+                },
+                {
+                    "who": "B",
+                    "de": "Guten Tag! Eine Fahrkarte nach München, bitte.",
+                    "en": "Good day! One ticket to Munich, please."
+                },
+                {
+                    "who": "A",
+                    "de": "Einfach oder hin und zurück?",
+                    "en": "One-way or round trip?"
+                },
+                {
+                    "who": "B",
+                    "de": "Hin und zurück, bitte. Wann fährt der nächste Zug?",
+                    "en": "Round trip, please. When does the next train leave?"
+                },
+                {
+                    "who": "A",
+                    "de": "Der nächste Zug fährt um vierzehn Uhr zwanzig von Gleis vier ab.",
+                    "en": "The next train departs at 14:20 from platform four."
+                },
+                {
+                    "who": "B",
+                    "de": "Muss ich umsteigen?",
+                    "en": "Do I have to transfer?"
+                },
+                {
+                    "who": "A",
+                    "de": "Nein, das ist eine direkte Verbindung. Das kostet neunundvierzig Euro.",
+                    "en": "No, that is a direct connection. That costs 49 euros."
+                }
+            ]
+        },
+        {
+            "id": "directions",
+            "title": "Nach dem Weg fragen (Asking for Directions)",
+            "cat": "City",
+            "roleA": "Passant (Local)",
+            "roleB": "Besucher (Visitor)",
+            "lines": [
+                {
+                    "who": "B",
+                    "de": "Entschuldigung, ich bin neu hier. Wo ist die nächste Apotheke?",
+                    "en": "Excuse me, I am new here. Where is the nearest pharmacy?"
+                },
+                {
+                    "who": "A",
+                    "de": "Kein Problem! Gehen Sie hier immer geradeaus bis zur Ampel.",
+                    "en": "No problem! Go straight ahead here until the traffic light."
+                },
+                {
+                    "who": "B",
+                    "de": "Und dann an der Ampel links oder rechts?",
+                    "en": "And then left or right at the traffic light?"
+                },
+                {
+                    "who": "A",
+                    "de": "An der Ampel biegen Sie links ab. Die Apotheke ist direkt neben der Bank.",
+                    "en": "At the traffic light turn left. The pharmacy is right next to the bank."
+                },
+                {
+                    "who": "B",
+                    "de": "Ist es weit bis dorthin?",
+                    "en": "Is it far to get there?"
+                },
+                {
+                    "who": "A",
+                    "de": "Nein, zu Fuß sind es nur fünf Minuten.",
+                    "en": "No, on foot it is only five minutes."
+                },
+                {
+                    "who": "B",
+                    "de": "Vielen Dank für Ihre Hilfe!",
+                    "en": "Thank you very much for your help!"
+                }
+            ]
+        },
+        {
+            "id": "supermarket",
+            "title": "Im Supermarkt (Shopping for Groceries)",
+            "cat": "Shopping",
+            "roleA": "Verkäuferin (Staff)",
+            "roleB": "Kunde (Customer)",
+            "lines": [
+                {
+                    "who": "B",
+                    "de": "Entschuldigung, wo finde ich frisches Brot und Eier?",
+                    "en": "Excuse me, where can I find fresh bread and eggs?"
+                },
+                {
+                    "who": "A",
+                    "de": "Das Brot ist gleich vorne rechts, und die Eier stehen dort links neben der Milch.",
+                    "en": "The bread is right up front on the right, and the eggs are over there on the left next to the milk."
+                },
+                {
+                    "who": "B",
+                    "de": "Danke! Haben Sie heute auch frische Tomaten?",
+                    "en": "Thanks! Do you also have fresh tomatoes today?"
+                },
+                {
+                    "who": "A",
+                    "de": "Ja, im Obst- und Gemüsebereich. Ein Kilo kostet zwei Euro fünfzig.",
+                    "en": "Yes, in the fruit and vegetable section. One kilo costs 2.50 euros."
+                },
+                {
+                    "who": "B",
+                    "de": "Super, ich nehme ein Kilo. Brauche ich eine Tüte?",
+                    "en": "Great, I will take one kilo. Do I need a bag?"
+                },
+                {
+                    "who": "A",
+                    "de": "Eine Tüte kostet dreißig Cent, oder haben Sie eine Tasche dabei?",
+                    "en": "A bag costs 30 cents, or do you have a bag with you?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ich habe meine eigene Tasche dabei. Die Quittung, bitte.",
+                    "en": "I have my own bag with me. The receipt, please."
+                }
+            ]
+        },
+        {
+            "id": "clothes",
+            "title": "Im Kleidergeschäft (Buying a Jacket)",
+            "cat": "Shopping",
+            "roleA": "Verkäufer (Seller)",
+            "roleB": "Kunde (Shopper)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Guten Tag! Kann ich Ihnen helfen?",
+                    "en": "Good day! Can I help you?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja bitte, ich suche eine schwarze Jacke in Größe M.",
+                    "en": "Yes please, I am looking for a black jacket in size M."
+                },
+                {
+                    "who": "A",
+                    "de": "Hier haben wir ein sehr schönes Modell. Möchten Sie sie anprobieren?",
+                    "en": "Here we have a very nice model. Would you like to try it on?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja gern. Wo kann ich das anprobieren?",
+                    "en": "Yes gladly. Where can I try this on?"
+                },
+                {
+                    "who": "A",
+                    "de": "Die Kabinen sind hinten links. Passt die Größe?",
+                    "en": "The fitting rooms are in the back on the left. Does the size fit?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja, diese Größe passt mir sehr gut! Wie viel kostet die Jacke?",
+                    "en": "Yes, this size fits me very well! How much does the jacket cost?"
+                },
+                {
+                    "who": "A",
+                    "de": "Sie kostet sechzig Euro. Möchten Sie sie mitnehmen?",
+                    "en": "It costs sixty euros. Would you like to take it?"
+                }
+            ]
+        },
+        {
+            "id": "hotel",
+            "title": "Im Hotel (Checking In)",
+            "cat": "Travel",
+            "roleA": "Rezeption (Reception)",
+            "roleB": "Gast (Guest)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Herzlich willkommen im Hotel Sonne! Haben Sie reserviert?",
+                    "en": "Welcome to Hotel Sonne! Do you have a reservation?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja, ich habe ein Einzelzimmer für drei Nächte reserviert.",
+                    "en": "Yes, I reserved a single room for three nights."
+                },
+                {
+                    "who": "A",
+                    "de": "Darf ich kurz Ihren Pass sehen und könnten Sie hier unterschreiben?",
+                    "en": "May I briefly see your passport and could you sign here?"
+                },
+                {
+                    "who": "B",
+                    "de": "Natürlich, hier bitte. Wann gibt es Frühstück?",
+                    "en": "Of course, here you go. When is breakfast?"
+                },
+                {
+                    "who": "A",
+                    "de": "Das Frühstück ist von sieben bis zehn Uhr im Erdgeschoss.",
+                    "en": "Breakfast is from seven to ten o'clock on the ground floor."
+                },
+                {
+                    "who": "B",
+                    "de": "Und wie ist das WLAN-Passwort, bitte?",
+                    "en": "And what is the Wi-Fi password, please?"
+                },
+                {
+                    "who": "A",
+                    "de": "Das Passwort steht auf Ihrer Zimmerkarte. Ihr Zimmer ist Nummer zweihundertvier.",
+                    "en": "The password is on your room card. Your room is number 204."
+                }
+            ]
+        },
+        {
+            "id": "intro",
+            "title": "Im Sprachkurs (First Day Introductions)",
+            "cat": "Intro & Work",
+            "roleA": "Anna",
+            "roleB": "Lukas",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Hallo! Bist du auch neu im Deutschkurs?",
+                    "en": "Hello! Are you also new in the German course?"
+                },
+                {
+                    "who": "B",
+                    "de": "Hallo! Ja, heute ist mein erster Tag. Ich heiße Lukas. Und du?",
+                    "en": "Hello! Yes, today is my first day. My name is Lukas. And you?"
+                },
+                {
+                    "who": "A",
+                    "de": "Ich heiße Anna. Freut mich! Was machst du beruflich?",
+                    "en": "My name is Anna. Nice to meet you! What do you do for a living?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ich arbeite im Kundenservice und studiere Informatik online.",
+                    "en": "I work in customer service and study computer science online."
+                },
+                {
+                    "who": "A",
+                    "de": "Das klingt spannend! Welche Sprachen sprichst du?",
+                    "en": "That sounds exciting! Which languages do you speak?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ich spreche Arabisch, Englisch und jetzt lerne ich Deutsch.",
+                    "en": "I speak Arabic, English, and now I am learning German."
+                },
+                {
+                    "who": "A",
+                    "de": "Toll! Wollen wir nach dem Kurs zusammen einen Kaffee trinken?",
+                    "en": "Great! Shall we have a coffee together after the course?"
+                }
+            ]
+        },
+        {
+            "id": "restaurant",
+            "title": "Im Restaurant (Dinner & Paying the Bill)",
+            "cat": "Food & Drink",
+            "roleA": "Kellner (Waiter)",
+            "roleB": "Gast (Guest)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Guten Abend! Haben Sie schon gewählt?",
+                    "en": "Good evening! Have you already decided?"
+                },
+                {
+                    "who": "B",
+                    "de": "Noch eine Frage: Was empfehlen Sie heute? Ich esse kein Schweinefleisch.",
+                    "en": "One more question: What do you recommend today? I do not eat pork."
+                },
+                {
+                    "who": "A",
+                    "de": "Unser gegrilltes Hähnchen mit Reis und Salat ist heute sehr beliebt.",
+                    "en": "Our grilled chicken with rice and salad is very popular today."
+                },
+                {
+                    "who": "B",
+                    "de": "Perfekt, das nehme ich! Und dazu ein stilles Wasser, bitte.",
+                    "en": "Perfect, I will take that! And a still water with it, please."
+                },
+                {
+                    "who": "A",
+                    "de": "Hat es Ihnen geschmeckt?",
+                    "en": "Did you enjoy your meal?"
+                },
+                {
+                    "who": "B",
+                    "de": "Ja, das Essen war sehr lecker! Zahlen, bitte.",
+                    "en": "Yes, the food was very delicious! The bill, please."
+                },
+                {
+                    "who": "A",
+                    "de": "Das macht achtzehn Euro fünfzig. Zusammen oder getrennt?",
+                    "en": "That makes 18.50 euros. Together or separate?"
+                },
+                {
+                    "who": "B",
+                    "de": "Zusammen, bitte. Hier sind zwanzig Euro — stimmt so, danke!",
+                    "en": "Together, please. Here are twenty euros — keep the change, thanks!"
+                }
+            ]
+        },
+        {
+            "id": "apartment",
+            "title": "Wohnungsbesichtigung (Viewing an Apartment)",
+            "cat": "Home",
+            "roleA": "Vermieter (Landlord)",
+            "roleB": "Interessent (Tenant)",
+            "lines": [
+                {
+                    "who": "A",
+                    "de": "Kommen Sie bitte herein! Das ist das Wohnzimmer.",
+                    "en": "Please come in! This is the living room."
+                },
+                {
+                    "who": "B",
+                    "de": "Oh, das Zimmer ist wirklich hell und gemütlich! Wie viele Zimmer hat die Wohnung?",
+                    "en": "Oh, the room is really bright and cozy! How many rooms does the apartment have?"
+                },
+                {
+                    "who": "A",
+                    "de": "Sie hat zwei Zimmer, eine kleine Küche und ein modernes Bad.",
+                    "en": "It has two rooms, a small kitchen, and a modern bathroom."
+                },
+                {
+                    "who": "B",
+                    "de": "Wie hoch ist die Miete pro Monat?",
+                    "en": "How high is the rent per month?"
+                },
+                {
+                    "who": "A",
+                    "de": "Die Miete ist siebenhundertfünfzig Euro warm.",
+                    "en": "The rent is 750 euros including utilities."
+                },
+                {
+                    "who": "B",
+                    "de": "Gibt es auch einen Parkplatz vor dem Haus?",
+                    "en": "Is there also a parking spot in front of the house?"
+                },
+                {
+                    "who": "A",
+                    "de": "Ja, ein Parkplatz ist inklusive. Wann möchten Sie einziehen?",
+                    "en": "Yes, one parking spot is included. When would you like to move in?"
+                }
+            ]
+        }
+    ],
+    "lesen": [
+        {
+            "part": "Teil 1 · Kurze Texte & E-Mails",
+            "passage_title": "E-Mail von Tim",
+            "passage": "Hallo Sara, morgen habe ich um 14 Uhr einen wichtigen Termin beim Arzt. Deshalb kann ich leider nicht um 15 Uhr ins Café kommen. Hast du am Freitag um 17 Uhr Zeit? Wir können dann zusammen essen gehen. Liebe Grüße, Tim",
+            "questions": [
+                {
+                    "q": "Tim und Sara treffen sich morgen um 15 Uhr im Café.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Falsch",
+                    "explain": "Tim writes: \"Deshalb kann ich leider nicht um 15 Uhr ins Café kommen.\""
+                },
+                {
+                    "q": "Tim schlägt ein Treffen am Freitag um 17 Uhr vor.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Richtig",
+                    "explain": "He asks: \"Hast du am Freitag um 17 Uhr Zeit?\""
+                }
+            ]
+        },
+        {
+            "part": "Teil 1 · Kurze Texte & E-Mails",
+            "passage_title": "Notiz von der Sprachschule",
+            "passage": "Liebe Kursteilnehmer, unser Deutschkurs A1 beginnt am Montag nicht um 9:00 Uhr, sondern erst um 10:30 Uhr in Raum 204. Bitte bringen Sie Ihr Kursbuch und einen Stift mit. Am Nachmittag gibt es kostenlosen Tee in der Cafeteria.",
+            "questions": [
+                {
+                    "q": "Am Montag fängt der Kurs später als gewöhnlich an.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Richtig",
+                    "explain": "It starts at 10:30 instead of 9:00 (\"nicht um 9:00 Uhr, sondern erst um 10:30 Uhr\")."
+                },
+                {
+                    "q": "Der Tee in der Cafeteria kostet zwei Euro.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Falsch",
+                    "explain": "The notice says \"kostenlosen Tee\" (free tea)."
+                }
+            ]
+        },
+        {
+            "part": "Teil 2 · Anzeigen vergleichen (A oder B)",
+            "passage_title": "Situation: Sie möchten am Samstagabend ein günstiges Zugticket nach Hamburg kaufen.",
+            "passage": "Anzeige A — Bahn-Sparpreis: Online-Tickets ab 19,90 € für alle Züge am Wochenende (Samstag & Sonntag). Buchung rund um die Uhr möglich.\n\nAnzeige B — Reisebüro Nord: Persönliche Beratung für Flugreisen nach Spanien und Italien. Öffnungszeiten: Montag bis Freitag, 9–17 Uhr.",
+            "questions": [
+                {
+                    "q": "Welche Anzeige passt zu Ihrer Situation?",
+                    "options": [
+                        "Anzeige A",
+                        "Anzeige B"
+                    ],
+                    "answer": "Anzeige A",
+                    "explain": "Anzeige A offers cheap weekend train tickets online 24\/7, while B is for flights and closed on Saturday."
+                }
+            ]
+        },
+        {
+            "part": "Teil 2 · Anzeigen vergleichen (A oder B)",
+            "passage_title": "Situation: Sie suchen eine ruhige Wohnung mit zwei Zimmern bis maximal 800 €.",
+            "passage": "Anzeige A — Zentrum-Apartment: 1 großes Zimmer direkt am Hauptbahnhof, sehr zentral, 850 € monatlich.\n\nAnzeige B — Grüne Straße: Helle 2-Zimmer-Wohnung am Park, sehr ruhig, Küche inklusive, Miete 760 € warm.",
+            "questions": [
+                {
+                    "q": "Welche Anzeige passt zu Ihrer Suche?",
+                    "options": [
+                        "Anzeige A",
+                        "Anzeige B"
+                    ],
+                    "answer": "Anzeige B",
+                    "explain": "Anzeige B has 2 rooms, is quiet by the park, and costs 760 € (under 800 €)."
+                }
+            ]
+        },
+        {
+            "part": "Teil 3 · Schilder & Hinweise",
+            "passage_title": "Schild an der Bäckerei",
+            "passage": "Bäckerei Müller: Montag–Samstag 06:30–18:00 Uhr. Sonntag geschlossen! Frische Brötchen ab 07:00 Uhr.",
+            "questions": [
+                {
+                    "q": "Am Sonntagvormittag können Sie hier frische Brötchen kaufen.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Falsch",
+                    "explain": "The sign clearly states \"Sonntag geschlossen!\" (Closed on Sunday)."
+                }
+            ]
+        },
+        {
+            "part": "Teil 3 · Schilder & Hinweise",
+            "passage_title": "Hinweis im Supermarkt",
+            "passage": "Liebe Kunden, an Kasse 1 und 2 können Sie nur mit Karte bezahlen. Barzahlung ist heute nur an Kasse 3 möglich.",
+            "questions": [
+                {
+                    "q": "Wenn Sie bar bezahlen möchten, müssen Sie zu Kasse 3 gehen.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Richtig",
+                    "explain": "\"Barzahlung ist heute nur an Kasse 3 möglich\" means cash payment is only at checkout 3."
+                }
+            ]
+        },
+        {
+            "part": "Teil 3 · Schilder & Hinweise",
+            "passage_title": "Aushang im Museum",
+            "passage": "Eintritt: Erwachsene 8 €, Studenten 4 €, Kinder unter 12 Jahren frei. Fotografieren ohne Blitz ist erlaubt.",
+            "questions": [
+                {
+                    "q": "Studenten müssen im Museum keinen Eintritt bezahlen.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Falsch",
+                    "explain": "Students pay 4 € (\"Studenten 4 €\"); only children under 12 enter free."
+                },
+                {
+                    "q": "Man darf im Museum Fotos machen, aber ohne Blitz.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Richtig",
+                    "explain": "\"Fotografieren ohne Blitz ist erlaubt\" = Taking photos without flash is allowed."
+                }
+            ]
+        },
+        {
+            "part": "Teil 3 · Schilder & Hinweise",
+            "passage_title": "Ansage am Bahnhof (Anzeigetafel)",
+            "passage": "ICE 504 nach Berlin Hbf, planmäßig 11:15 Uhr, heute ca. 15 Minuten Verspätung. Abfahrt heute von Gleis 7 statt Gleis 4.",
+            "questions": [
+                {
+                    "q": "Der Zug nach Berlin fährt heute pünktlich von Gleis 4 ab.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Falsch",
+                    "explain": "The train is 15 minutes delayed and departs from platform 7 instead of 4."
+                },
+                {
+                    "q": "Die Reisenden müssen heute zu Gleis 7 gehen.",
+                    "options": [
+                        "Richtig",
+                        "Falsch"
+                    ],
+                    "answer": "Richtig",
+                    "explain": "\"Abfahrt heute von Gleis 7 statt Gleis 4.\""
+                }
+            ]
+        }
+    ],
+    "schreiben_form": {
+        "scenario": "Your friend Jonas Müller (born 14.05.1996, lives in Berlin, Hauptstraße 12) wants to book a German evening course starting in October. He wants to pay by bank transfer (Überweisung) and has already learned a little German (A1). Fill in the 5 missing fields below:",
+        "fields": [
+            {
+                "id": "f_name",
+                "label": "Vor- und Nachname (Full Name)",
+                "placeholder": "e.g., Jonas Müller",
+                "answers": [
+                    "jonas müller",
+                    "jonas mueller"
+                ]
+            },
+            {
+                "id": "f_city",
+                "label": "Wohnort (City)",
+                "placeholder": "e.g., Berlin",
+                "answers": [
+                    "berlin"
+                ]
+            },
+            {
+                "id": "f_month",
+                "label": "Kursbeginn (Start Month in German)",
+                "placeholder": "e.g., Oktober",
+                "answers": [
+                    "oktober"
+                ]
+            },
+            {
+                "id": "f_level",
+                "label": "Sprachniveau (Level)",
+                "placeholder": "e.g., A1",
+                "answers": [
+                    "a1"
+                ]
+            },
+            {
+                "id": "f_pay",
+                "label": "Zahlungsart (Payment Method)",
+                "placeholder": "e.g., Überweisung",
+                "answers": [
+                    "überweisung",
+                    "ueberweisung"
+                ]
+            }
+        ]
+    },
+    "schreiben_emails": [
+        {
+            "id": "hotel_booking",
+            "title": "1. Hotelzimmer reservieren (Formal)",
+            "tone": "Formal (Sie)",
+            "task": "Sie möchten im August für vier Tage nach München fahren. Schreiben Sie an das Hotel „Alpenblick“:",
+            "points": [
+                "Warum schreiben Sie? (Einzelzimmer vom 10. bis 14. August)",
+                "Fragen Sie nach dem Preis inklusive Frühstück.",
+                "Fragen Sie, ob es einen Parkplatz gibt."
+            ],
+            "phrases": [
+                "Sehr geehrte Damen und Herren,",
+                "ich möchte ein Einzelzimmer vom 10. bis 14. August reservieren.",
+                "Wie viel kostet das Zimmer mit Frühstück?",
+                "Gibt es einen Parkplatz am Hotel?",
+                "Vielen Dank im Voraus.",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrte Damen und Herren,\nich möchte vom 10. bis 14. August ein Einzelzimmer in Ihrem Hotel reservieren. Wie viel kostet das Zimmer pro Nacht inklusive Frühstück? Außerdem möchte ich fragen, ob es einen Parkplatz gibt.\nVielen Dank im Voraus!\nMit freundlichen Grüßen,\nAlex Weber"
+        },
+        {
+            "id": "cancel_appt",
+            "title": "2. Termin absagen \/ verschieben (Formal)",
+            "tone": "Formal (Sie)",
+            "task": "Sie haben am Mittwoch um 10 Uhr einen Termin bei Frau Schneider, aber Sie sind krank. Schreiben Sie eine E-Mail:",
+            "points": [
+                "Entschuldigen Sie sich.",
+                "Sagen Sie, warum Sie nicht kommen können.",
+                "Bitten Sie um einen neuen Termin nächste Woche."
+            ],
+            "phrases": [
+                "Sehr geehrte Frau Schneider,",
+                "es tut mir sehr leid, aber ich kann am Mittwoch leider nicht kommen.",
+                "Ich bin krank und habe Fieber.",
+                "Können wir bitte einen neuen Termin nächste Woche machen?",
+                "Vielen Dank für Ihr Verständnis.",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrte Frau Schneider,\nes tut mir sehr leid, aber ich muss unseren Termin am Mittwoch um 10 Uhr leider absagen. Ich bin krank und muss zum Arzt gehen. Könnten wir nächste Woche einen neuen Termin vereinbaren?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen,\nAlex Weber"
+        },
+        {
+            "id": "invite_friend",
+            "title": "3. Einladung zum Geburtstag (Informal)",
+            "tone": "Informal (du)",
+            "task": "Sie haben am Samstag Geburtstag und machen eine kleine Feier zu Hause. Schreiben Sie an Ihren Freund Max:",
+            "points": [
+                "Laden Sie Max ein (Wann? Wo?).",
+                "Schreiben Sie, was es zu essen und trinken gibt.",
+                "Bitten Sie um eine kurze Antwort."
+            ],
+            "phrases": [
+                "Lieber Max,",
+                "ich habe am Samstag Geburtstag und möchte dich herzlich einladen!",
+                "Die Feier beginnt um 19 Uhr bei mir zu Hause.",
+                "Es gibt gegrilltes Hähnchen, Salat und kalte Getränke.",
+                "Bitte schreib mir kurz, ob du Zeit hast.",
+                "Liebe Grüße,"
+            ],
+            "model": "Lieber Max,\nam Samstag habe ich Geburtstag und mache eine kleine Feier bei mir zu Hause. Wir fangen um 19 Uhr an. Es gibt leckeres Essen, Tee und Musik. Hast du Zeit? Bitte schreib mir kurz eine Nachricht!\nLiebe Grüße,\nAlex"
+        },
+        {
+            "id": "course_info",
+            "title": "4. Informationen zum Deutschkurs (Formal)",
+            "tone": "Formal (Sie)",
+            "task": "Sie möchten einen Abendkurs Deutsch A2 besuchen. Schreiben Sie an die Sprachschule „Akademie Nord“:",
+            "points": [
+                "Sagen Sie, welchen Kurs Sie suchen.",
+                "Fragen Sie nach den Uhrzeiten und dem Preis.",
+                "Fragen Sie, wann der nächste Kurs beginnt."
+            ],
+            "phrases": [
+                "Sehr geehrte Damen und Herren,",
+                "ich interessiere mich für einen Deutschkurs A2 am Abend.",
+                "Wann beginnt der nächste Kurs und um wie viel Uhr findet er statt?",
+                "Wie viel kostet der Kurs insgesamt?",
+                "Ich freue mich auf Ihre Antwort.",
+                "Mit freundlichen Grüßen,"
+            ],
+            "model": "Sehr geehrte Damen und Herren,\nich möchte bald einen Deutschkurs A2 am Abend besuchen. Wann beginnt der nächste Kurs und zu welchen Uhrzeiten findet er statt? Außerdem möchte ich wissen, wie viel der Kurs kostet.\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen,\nAlex Weber"
+        }
+    ],
+    "sprechen": {
+        "part1_prompts": [
+            {
+                "label": "Name?",
+                "frame": "Ich heiße [Vorname Nachname]."
+            },
+            {
+                "label": "Alter?",
+                "frame": "Ich bin [Zahl] Jahre alt."
+            },
+            {
+                "label": "Land?",
+                "frame": "Ich komme aus [Land]."
+            },
+            {
+                "label": "Wohnort?",
+                "frame": "Ich wohne jetzt in [Stadt]."
+            },
+            {
+                "label": "Sprachen?",
+                "frame": "Ich spreche Arabisch, Englisch und ein bisschen Deutsch."
+            },
+            {
+                "label": "Beruf?",
+                "frame": "Ich arbeite im Kundenservice und studiere Informatik."
+            },
+            {
+                "label": "Hobby?",
+                "frame": "In meiner Freizeit mache ich Sport, lese Bücher und schaue Filme."
+            },
+            {
+                "label": "Buchstabieren & Nummer",
+                "frame": "Mein Nachname ist W-E-B-E-R. Meine Nummer ist 0-1-7-6 ..."
+            }
+        ],
+        "part2_cards": [
+            {
+                "topic": "Alltag",
+                "word": "Frühstück",
+                "q": "Wann frühstückst du morgens?",
+                "a": "Ich frühstücke meistens um sieben Uhr zu Hause."
+            },
+            {
+                "topic": "Alltag",
+                "word": "Arbeit",
+                "q": "Wann beginnt deine Arbeit?",
+                "a": "Meine Arbeit beginnt um zwölf Uhr nachts."
+            },
+            {
+                "topic": "Einkaufen",
+                "word": "Supermarkt",
+                "q": "Wo kaufst du gern Lebensmittel ein?",
+                "a": "Ich kaufe am Wochenende im Supermarkt neben meiner Wohnung ein."
+            },
+            {
+                "topic": "Einkaufen",
+                "word": "Preis",
+                "q": "Wie viel kostet ein Kaffee in deiner Stadt?",
+                "a": "Ein guter Kaffee kostet ungefähr drei bis vier Euro."
+            },
+            {
+                "topic": "Freizeit",
+                "word": "Wochenende",
+                "q": "Was machst du gern am Wochenende?",
+                "a": "Am Wochenende treffe ich meine Freunde oder gehe spazieren."
+            },
+            {
+                "topic": "Freizeit",
+                "word": "Sport",
+                "q": "Machst du oft Sport?",
+                "a": "Ja, ich mache dreimal pro Woche Sport und gehe viel zu Fuß."
+            },
+            {
+                "topic": "Reisen",
+                "word": "Zug",
+                "q": "Fährst du lieber mit dem Zug oder mit dem Auto?",
+                "a": "Ich fahre lieber mit dem Auto, aber der Zug ist auch sehr bequem."
+            },
+            {
+                "topic": "Wohnen",
+                "word": "Zimmer",
+                "q": "Wie ist dein Zimmer?",
+                "a": "Mein Zimmer ist hell, ruhig und gemütlich."
+            }
+        ],
+        "part3_cards": [
+            {
+                "cue": "Fenster (Es ist warm im Zimmer)",
+                "req": "Entschuldigung, können Sie bitte das Fenster öffnen?",
+                "reply": "Ja natürlich, mache ich sofort!"
+            },
+            {
+                "cue": "Stift (Sie müssen ein Formular ausfüllen)",
+                "req": "Haben Sie bitte einen Stift für mich?",
+                "reply": "Ja gern, hier bitte!"
+            },
+            {
+                "cue": "Speisekarte (Im Restaurant)",
+                "req": "Können Sie mir bitte die Speisekarte bringen?",
+                "reply": "Sehr gern, einen Moment bitte."
+            },
+            {
+                "cue": "Langsamer sprechen (Sie verstehen nicht)",
+                "req": "Sprechen Sie bitte etwas langsamer? Ich lerne noch Deutsch.",
+                "reply": "Kein Problem, ich wiederhole es langsam."
+            },
+            {
+                "cue": "Quittung (An der Kasse)",
+                "req": "Kann ich bitte die Quittung haben?",
+                "reply": "Ja selbstverständlich, hier ist Ihre Quittung."
+            },
+            {
+                "cue": "Foto machen (Im Park)",
+                "req": "Entschuldigung, könnten Sie bitte ein Foto von mir machen?",
+                "reply": "Ja klar, geben Sie mir gern Ihr Handy!"
+            }
+        ]
+    }
+}

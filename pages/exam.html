@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Dialogues &amp; Goethe A1 Exam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <style>
+        body.de-exam-page main,
+        body.de-exam-page .container,
+        body.de-exam-page .main-container {
+            max-width: 1220px !important;
+            width: 92% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            box-sizing: border-box !important;
+        }
+        body.de-exam-page main > section,
+        body.de-exam-page .archive-box {
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-left: 34px !important;
+            padding-right: 34px !important;
+        }
+        body, .de-exam-shell, .de-exam-shell * {
+            font-variant-numeric: lining-nums tabular-nums !important;
+        }
+        
+        /* === German Flag Active Navbar Indicator (Top Link Only) === */
+        header nav a {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        header nav a.de-nav-active {
+            color: #fff3d1 !important;
+            text-decoration: none !important;
+            border-bottom: none !important;
+            font-weight: 700 !important;
+        }
+        header nav a.de-nav-active::after {
+            content: "" !important;
+            position: absolute !important;
+            left: -4px !important;
+            right: -4px !important;
+            bottom: -3px !important;
+            height: 4px !important;
+            background: linear-gradient(90deg, #141414 0% 33.33%, #c81d25 33.33% 66.66%, #e6b333 66.66% 100%) !important;
+            border-radius: 1px !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+        }
+
+
+        .de-flourish { display:block; margin:6px auto 8px; width:190px; height:22px; }
+        .de-subtitle { text-align:center; font-style:italic; color:#4a2c2a; margin:2px 0 14px; font-size:14.5px; }
+        .de-exam-shell { width:100%; max-width:100%; position:relative; z-index:3; box-sizing:border-box; }
+
+        .de-hub-bar {
+            display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+            background:#fdf9f0; border:1.5px solid #d4aa52; border-radius:7px; padding:10px 14px; margin-bottom:16px;
+        }
+        .de-hub-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+        .de-hub-tab {
+            background:#faf4e6; border:1.5px solid #c99a3e; color:#3c0811; border-radius:5px;
+            padding:7px 14px; font-family:Georgia,serif; font-size:13.5px; font-weight:700;
+            cursor:pointer; white-space:nowrap; transition:background 0.15s ease, color 0.15s ease;
+        }
+        .de-hub-tab:hover { background:#f1e3c4; }
+        .de-hub-tab.active { background:#3c0811; color:#f7e7c1; border-color:#3c0811; }
+
+        .de-btn-light {
+            background:#faf4e6; border:1.5px solid #c99a3e; color:#3c0811; border-radius:6px;
+            padding:6px 12px; font-weight:700; font-size:12.5px; cursor:pointer;
+            font-family:system-ui,-apple-system,sans-serif; white-space:nowrap;
+            display:inline-flex; align-items:center; gap:5px;
+        }
+        .de-btn-light:hover:not(:disabled) { background:#f2e4c6; }
+        .de-btn-dark {
+            background:#3c0811; color:#f7e7c1; border:1px solid #26040a; border-radius:6px;
+            padding:7px 14px; font-weight:700; font-size:13px; cursor:pointer;
+            font-family:system-ui,-apple-system,sans-serif; white-space:nowrap;
+            display:inline-flex; align-items:center; gap:6px;
+        }
+        .de-btn-dark:hover:not(:disabled) { background:#550d1a; }
+        .de-spk-mini {
+            background:#3c0811; color:#f5d58a; border:1px solid #26040a; border-radius:5px;
+            height:28px; min-width:34px; padding:0 9px; display:inline-flex;
+            align-items:center; justify-content:center; cursor:pointer; font-size:12px; flex-shrink:0;
+        }
+        .de-spk-mini:hover { background:#550d1a; }
+
+        .de-select, .de-input, .de-textarea {
+            background:#fffdf8; border:1.5px solid #c99a3e; border-radius:5px;
+            padding:7px 10px; font-size:13.5px; color:#3c0811;
+            font-family:system-ui,-apple-system,sans-serif; outline:none; box-sizing:border-box;
+        }
+        .de-select:focus, .de-input:focus, .de-textarea:focus { border-color:#3c0811; }
+
+        .de-panel { display:none; width:100%; max-width:100%; text-align:left; box-sizing:border-box; }
+        .de-panel.active { display:block; }
+
+        .de-toolbar-row {
+            display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+            background:#fdf9f0; border:1.5px solid #d4aa52; border-radius:7px; padding:10px 14px; margin-bottom:14px;
+        }
+        .de-ctrl-group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+        .de-pill {
+            background:#f5ecd6; border:1px solid #c99a3e; color:#3c0811; border-radius:999px;
+            padding:4px 11px; font-family:system-ui,sans-serif; font-size:12px; font-weight:700; white-space:nowrap;
+        }
+        .de-card {
+            background:#faf4e6; border:1.5px solid #d4aa52; border-radius:7px;
+            padding:15px 17px; box-sizing:border-box; box-shadow:0 2px 6px rgba(60,8,17,0.06);
+        }
+
+        /* === 1. DIALOGE (ROLE-PLAY) === */
+        .de-dlg-layout {
+            display:grid; grid-template-columns:280px minmax(0, 1fr); gap:14px; align-items:start;
+        }
+        .de-dlg-list { display:flex; flex-direction:column; gap:7px; }
+        .de-dlg-item {
+            background:#faf4e6; border:1.5px solid #d4aa52; border-radius:6px;
+            padding:9px 11px; text-align:left; cursor:pointer; font-family:Georgia,serif;
+            color:#3c0811; transition:background 0.12s ease;
+        }
+        .de-dlg-item:hover { background:#f1e3c4; }
+        .de-dlg-item.active { background:#3c0811; color:#f7e7c1; border-color:#3c0811; }
+        .de-dlg-item small { display:block; font-family:system-ui,sans-serif; font-size:11px; opacity:0.82; margin-top:2px; }
+
+        .de-dlg-stage { display:flex; flex-direction:column; gap:10px; }
+        .de-bubble {
+            background:#fdf9f0; border:1.5px solid #d4aa52; border-radius:8px;
+            padding:11px 14px; max-width:86%; transition:border-color 0.15s ease, background 0.15s ease;
+        }
+        .de-bubble.who-A { align-self:flex-start; border-left:4px solid #3c0811; }
+        .de-bubble.who-B { align-self:flex-end; border-right:4px solid #8a6420; background:#f8f0dc; }
+        .de-bubble.active-line {
+            background:#fff9eb !important; border-color:#3c0811 !important;
+            box-shadow:0 0 0 2px rgba(60,8,17,0.18);
+        }
+        .de-bubble-head {
+            display:flex; align-items:center; justify-content:space-between; gap:10px;
+            font-family:system-ui,sans-serif; font-size:11.5px; font-weight:700; color:#7a6238; margin-bottom:4px;
+        }
+        .de-bubble-de { font-family:Georgia,serif; font-size:17px; color:#2c1412; line-height:1.45; margin:0 0 4px; }
+        .de-bubble-en { font-family:system-ui,sans-serif; font-size:13px; color:#5c492c; margin:0; }
+        .de-hide-en-dlg .de-bubble-en { filter:blur(5px); cursor:pointer; user-select:none; }
+        .de-hide-en-dlg .de-bubble-en.rev { filter:none; }
+
+        .de-role-banner {
+            display:none; background:#3c0811; color:#f7e7c1; border-radius:6px; padding:10px 14px;
+            font-family:system-ui,sans-serif; font-size:13.5px; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+        }
+        .de-role-banner.shown { display:flex; }
+
+        /* === 2. LESEN (READING) === */
+        .de-lesen-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:stretch; }
+        .de-passage-box {
+            background:#fdf9f0; border:1px dashed #c99a3e; border-radius:6px;
+            padding:11px 13px; font-family:Georgia,serif; font-size:15px; line-height:1.58;
+            color:#2c1412; white-space:pre-line; margin:8px 0 11px;
+        }
+        .de-lesen-q {
+            border-top:1px solid rgba(201,154,62,0.45); padding-top:9px; margin-top:9px;
+            font-family:system-ui,sans-serif; font-size:13.5px;
+        }
+        .de-lesen-opts { display:flex; gap:8px; margin-top:7px; flex-wrap:wrap; }
+        .de-opt-btn {
+            background:#fdf9f0; border:1.5px solid #c99a3e; color:#3c0811; border-radius:5px;
+            padding:5px 14px; font-weight:700; font-size:13px; cursor:pointer;
+        }
+        .de-opt-btn:hover { background:#f1e3c4; }
+        .de-opt-btn.picked { background:#3c0811; color:#f7e7c1; border-color:#3c0811; }
+        .de-opt-btn.ok { background:#2e5b34 !important; color:#fff !important; border-color:#1f4124 !important; }
+        .de-opt-btn.bad { background:#8c2335 !important; color:#fff !important; border-color:#631320 !important; }
+        .de-q-exp { display:none; margin-top:6px; font-size:12.5px; color:#5c492c; background:#f5ecd6; padding:5px 8px; border-radius:4px; }
+        .de-q-exp.shown { display:block; }
+
+        /* === 3. SCHREIBEN (WRITING) === */
+        .de-write-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start; }
+        .de-form-row { display:flex; flex-direction:column; gap:4px; margin-bottom:9px; }
+        .de-form-row label { font-family:system-ui,sans-serif; font-size:12.5px; font-weight:700; color:#3c0811; }
+        .de-phrase-chips { display:flex; flex-wrap:wrap; gap:6px; margin:9px 0; }
+        .de-phrase-chip {
+            background:#fdf9f0; border:1px solid #c99a3e; color:#3c0811; border-radius:5px;
+            padding:4px 9px; font-size:12.5px; font-family:Georgia,serif; cursor:pointer;
+        }
+        .de-phrase-chip:hover { background:#3c0811; color:#f7e7c1; border-color:#3c0811; }
+        .de-model-box {
+            display:none; margin-top:10px; background:#fdf9f0; border:1.5px solid #c99a3e;
+            border-radius:6px; padding:11px 13px; white-space:pre-line; font-family:Georgia,serif; font-size:14.5px; line-height:1.55;
+        }
+        .de-model-box.shown { display:block; }
+
+        /* === 4. SPRECHEN (SPEAKING) === */
+        .de-speak-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:16px; }
+        .de-speak-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-bottom:16px; }
+        .de-sp-head {
+            font-family:Georgia,serif; font-size:19px; color:#3c0811;
+            border-bottom:1.5px solid #d4aa52; padding-bottom:5px; margin:18px 0 11px;
+        }
+        .de-sp-head:first-child { margin-top:2px; }
+        .de-sp-reveal {
+            display:none; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(201,154,62,0.65);
+            font-family:Georgia,serif; font-size:14.5px; color:#2c1412; line-height:1.5;
+        }
+        .de-sp-reveal.shown { display:block; }
+
+        @media (max-width: 920px) {
+            .de-dlg-layout, .de-lesen-grid, .de-write-grid, .de-speak-grid-3, .de-speak-grid-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            body.de-exam-page main > section,
+            body.de-exam-page .archive-box {
+                padding-left:16px !important; padding-right:16px !important;
+            }
+        }
+    
+        #dlgModeSelect {
+            max-width: 210px !important;
+            padding: 6px 8px !important;
+            font-size: 12.5px !important;
+        }
+        #panelDialoge .de-toolbar-row {
+            flex-wrap: nowrap !important;
+        }
+        @media (max-width: 900px) {
+            #panelDialoge .de-toolbar-row { flex-wrap: wrap !important; }
+        }
+
+    
+
+/* === SINGLE_ROW_NAV_FIX_START === */
+header nav {
+    max-width: 1180px !important;
+    width: 94% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+header nav a {
+    position: relative !important;
+    display: inline-block !important;
+    padding: 4px 6px 6px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: 15px !important;
+}
+header nav span {
+    margin: 0 7px !important;
+    flex-shrink: 0 !important;
+}
+@media (max-width: 780px) {
+    header nav {
+        flex-wrap: wrap !important;
+        row-gap: 6px !important;
+    }
+}
+/* === SINGLE_ROW_NAV_FIX_END === */
+
+</style>
+</head>
+<body class="de-exam-page">
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="../index.html">Home</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="resources.html">Resources</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="sentences.html">Sentences</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="study.html">Study</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="practice.html">Practice</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="exam.html" class="de-nav-active">Exam</a> <span style="color:rgba(212,170,82,0.55);margin:0 10px;">|</span> <a href="javascript:void(0)" onclick="openGlobalSearch()" title="Global Search (Cmd+K)">Search</a> <span style="color:rgba(212,170,82,0.55);margin:0 7px;">|</span> <a href="javascript:void(0)" onclick="openMissionModal()" title="Daily Mission & MAMP Backup (Cmd+M)">Daily</a>
+                </nav>
+        </div>
+    </header>
+    <main class="royal-stage">
+        <section>
+            <img src="../images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-br" alt="">
+            
+            <h1 style="text-align:center;margin-bottom:2px;">Dialogues &amp; Goethe A1 Exam</h1>
+            <svg class="de-flourish" viewBox="0 0 220 24" fill="none" aria-hidden="true">
+                <line x1="10" y1="12" x2="88" y2="12" stroke="#c99a3e" stroke-width="1.4"/>
+                <line x1="132" y1="12" x2="210" y2="12" stroke="#c99a3e" stroke-width="1.4"/>
+                <path d="M96 12 L110 4 L124 12 L110 20 Z" fill="#faf4e6" stroke="#c99a3e" stroke-width="1.5"/>
+                <circle cx="110" cy="12" r="2.6" fill="#3c0811"/>
+            </svg>
+            <p class="de-subtitle">Interactive Role-Play dialogues &amp; Start Deutsch 1 exam preparation (Lesen, Schreiben &amp; Sprechen)</p>
+
+            <div class="de-exam-shell">
+                <div class="de-hub-bar">
+                    <div class="de-hub-tabs" role="tablist">
+                        <button type="button" class="de-hub-tab active" onclick="switchExamPanel('panelDialoge', this)">1. Dialoge (Role-Play)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelLesen', this)">2. Lesen (Reading)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelSchreiben', this)">3. Schreiben (Writing)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelSprechen', this)">4. Sprechen (Speaking)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelHoeren', this)">5. Hören (Listening)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelMockExam', this)">6. Full Mock (65m)</button>
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelScenarios', this)">7. Scenarios</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelInbox', this)">8. Real-Life Inbox</button>
+                    
+                        <button type="button" class="de-hub-tab" onclick="switchExamPanel('panelFormular', this)">9. Formular-Trainer</button>
+                    </div>
+                    <div class="de-ctrl-group">
+                        <span style="font-size:12px;color:#7a6238;font-family:system-ui,sans-serif;font-weight:700;">Voice Speed:</span>
+                        <button type="button" class="de-btn-light" id="deExamSpeedBtn" onclick="cycleExamSpeed()">0.7x</button>
+                        <button type="button" class="de-btn-light" onclick="stopExamAudio()">&#9632; Stop</button>
+                    </div>
+                </div>
+
+                <!-- ==================== 1. DIALOGE (ROLE-PLAY) ==================== -->
+                <div id="panelDialoge" class="de-panel active">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <select id="dlgModeSelect" class="de-select" onchange="stopExamAudio()">
+                                <option value="full">Full Dialogue (A &amp; B)</option>
+                                <option value="roleB">Role-Play: Speak B</option>
+                                <option value="roleA">Role-Play: Speak A</option>
+                            </select>
+                            <button type="button" class="de-btn-dark" id="dlgPlayBtn" onclick="startDialoguePlayback()">&#9654; Start Dialogue</button>
+                            <button type="button" class="de-btn-light" onclick="stopExamAudio()">&#9632; Stop</button>
+                            <button type="button" class="de-btn-light" id="dlgHideEnBtn" onclick="toggleDlgEn()">Hide EN</button>
+                        </div>
+                        <span class="de-pill" id="dlgRolesPill">Role A &harr; Role B</span>
+                    </div>
+
+                    <div class="de-dlg-layout">
+                        <div class="de-dlg-list" id="dlgSelectorList">
+                                                            <button type="button" class="de-dlg-item active" onclick="selectDialogue(0, this)">
+                                    <strong>1. Im Café (Ordering Coffee &amp; Food)</strong>
+                                    <small>Food &amp; Drink · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(1, this)">
+                                    <strong>2. Beim Arzt (Making a Doctor Appointment)</strong>
+                                    <small>Health · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(2, this)">
+                                    <strong>3. Am Bahnhof (Buying a Train Ticket)</strong>
+                                    <small>Travel · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(3, this)">
+                                    <strong>4. Nach dem Weg fragen (Asking for Directions)</strong>
+                                    <small>City · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(4, this)">
+                                    <strong>5. Im Supermarkt (Shopping for Groceries)</strong>
+                                    <small>Shopping · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(5, this)">
+                                    <strong>6. Im Kleidergeschäft (Buying a Jacket)</strong>
+                                    <small>Shopping · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(6, this)">
+                                    <strong>7. Im Hotel (Checking In)</strong>
+                                    <small>Travel · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(7, this)">
+                                    <strong>8. Im Sprachkurs (First Day Introductions)</strong>
+                                    <small>Intro &amp; Work · 7 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(8, this)">
+                                    <strong>9. Im Restaurant (Dinner &amp; Paying the Bill)</strong>
+                                    <small>Food &amp; Drink · 8 lines</small>
+                                </button>
+                                                            <button type="button" class="de-dlg-item " onclick="selectDialogue(9, this)">
+                                    <strong>10. Wohnungsbesichtigung (Viewing an Apartment)</strong>
+                                    <small>Home · 7 lines</small>
+                                </button>
+                                                    </div>
+
+                        <div class="de-card">
+                            <div id="dlgRoleBanner" class="de-role-banner" style="margin-bottom:12px;">
+                                <span id="dlgRolePrompt">Your turn! Read the highlighted line aloud.</span>
+                                <div style="display:flex;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="hearCurrentRoleLine()">&#9654; Hear Model</button>
+                                    <button type="button" class="de-btn-light" onclick="continueRolePlay()">Continue &rarr;</button>
+                                </div>
+                            </div>
+                            <div id="dlgStage" class="de-dlg-stage"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 2. LESEN (READING) ==================== -->
+                <div id="panelLesen" class="de-panel">
+                    <div class="de-toolbar-row">
+                        <div class="de-ctrl-group">
+                            <button type="button" class="de-btn-dark" onclick="gradeLesenExam()">&#10003; Grade Reading Exam</button>
+                            <button type="button" class="de-btn-light" onclick="resetLesenExam()">&#8635; Reset Answers</button>
+                        </div>
+                        <span class="de-pill" id="lesenScorePill">Score: Not graded yet</span>
+                    </div>
+
+                    <div class="de-lesen-grid">
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 1 · Kurze Texte &amp; E-Mails</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Hallo Sara, morgen habe ich um 14 Uhr einen wichtigen Termin beim Arzt. Deshalb kann ich leider nicht um 15 Uhr ins Caf\u00e9 kommen. Hast du am Freitag um 17 Uhr Zeit? Wir k\u00f6nnen dann zusammen essen gehen. Liebe Gr\u00fc\u00dfe, Tim&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">E-Mail von Tim</strong>
+                                <div class="de-passage-box">Hallo Sara, morgen habe ich um 14 Uhr einen wichtigen Termin beim Arzt. Deshalb kann ich leider nicht um 15 Uhr ins Café kommen. Hast du am Freitag um 17 Uhr Zeit? Wir können dann zusammen essen gehen. Liebe Grüße, Tim</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="1" data-ans="Falsch">
+                                        <div><strong>Q1:</strong> Tim und Sara treffen sich morgen um 15 Uhr im Café.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">Tim writes: &quot;Deshalb kann ich leider nicht um 15 Uhr ins Café kommen.&quot;</div>
+                                    </div>
+                                                                    <div class="de-lesen-q" data-qidx="2" data-ans="Richtig">
+                                        <div><strong>Q2:</strong> Tim schlägt ein Treffen am Freitag um 17 Uhr vor.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">He asks: &quot;Hast du am Freitag um 17 Uhr Zeit?&quot;</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 1 · Kurze Texte &amp; E-Mails</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Liebe Kursteilnehmer, unser Deutschkurs A1 beginnt am Montag nicht um 9:00 Uhr, sondern erst um 10:30 Uhr in Raum 204. Bitte bringen Sie Ihr Kursbuch und einen Stift mit. Am Nachmittag gibt es kostenlosen Tee in der Cafeteria.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Notiz von der Sprachschule</strong>
+                                <div class="de-passage-box">Liebe Kursteilnehmer, unser Deutschkurs A1 beginnt am Montag nicht um 9:00 Uhr, sondern erst um 10:30 Uhr in Raum 204. Bitte bringen Sie Ihr Kursbuch und einen Stift mit. Am Nachmittag gibt es kostenlosen Tee in der Cafeteria.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="3" data-ans="Richtig">
+                                        <div><strong>Q3:</strong> Am Montag fängt der Kurs später als gewöhnlich an.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">It starts at 10:30 instead of 9:00 (&quot;nicht um 9:00 Uhr, sondern erst um 10:30 Uhr&quot;).</div>
+                                    </div>
+                                                                    <div class="de-lesen-q" data-qidx="4" data-ans="Falsch">
+                                        <div><strong>Q4:</strong> Der Tee in der Cafeteria kostet zwei Euro.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">The notice says &quot;kostenlosen Tee&quot; (free tea).</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 2 · Anzeigen vergleichen (A oder B)</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Anzeige A \u2014 Bahn-Sparpreis: Online-Tickets ab 19,90 \u20ac f\u00fcr alle Z\u00fcge am Wochenende (Samstag &amp; Sonntag). Buchung rund um die Uhr m\u00f6glich.\n\nAnzeige B \u2014 Reiseb\u00fcro Nord: Pers\u00f6nliche Beratung f\u00fcr Flugreisen nach Spanien und Italien. \u00d6ffnungszeiten: Montag bis Freitag, 9\u201317 Uhr.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Situation: Sie möchten am Samstagabend ein günstiges Zugticket nach Hamburg kaufen.</strong>
+                                <div class="de-passage-box">Anzeige A — Bahn-Sparpreis: Online-Tickets ab 19,90 € für alle Züge am Wochenende (Samstag &amp; Sonntag). Buchung rund um die Uhr möglich.
+
+Anzeige B — Reisebüro Nord: Persönliche Beratung für Flugreisen nach Spanien und Italien. Öffnungszeiten: Montag bis Freitag, 9–17 Uhr.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="5" data-ans="Anzeige A">
+                                        <div><strong>Q5:</strong> Welche Anzeige passt zu Ihrer Situation?</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Anzeige A" onclick="pickLesenOpt(this)">Anzeige A</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Anzeige B" onclick="pickLesenOpt(this)">Anzeige B</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">Anzeige A offers cheap weekend train tickets online 24/7, while B is for flights and closed on Saturday.</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 2 · Anzeigen vergleichen (A oder B)</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Anzeige A \u2014 Zentrum-Apartment: 1 gro\u00dfes Zimmer direkt am Hauptbahnhof, sehr zentral, 850 \u20ac monatlich.\n\nAnzeige B \u2014 Gr\u00fcne Stra\u00dfe: Helle 2-Zimmer-Wohnung am Park, sehr ruhig, K\u00fcche inklusive, Miete 760 \u20ac warm.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Situation: Sie suchen eine ruhige Wohnung mit zwei Zimmern bis maximal 800 €.</strong>
+                                <div class="de-passage-box">Anzeige A — Zentrum-Apartment: 1 großes Zimmer direkt am Hauptbahnhof, sehr zentral, 850 € monatlich.
+
+Anzeige B — Grüne Straße: Helle 2-Zimmer-Wohnung am Park, sehr ruhig, Küche inklusive, Miete 760 € warm.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="6" data-ans="Anzeige B">
+                                        <div><strong>Q6:</strong> Welche Anzeige passt zu Ihrer Suche?</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Anzeige A" onclick="pickLesenOpt(this)">Anzeige A</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Anzeige B" onclick="pickLesenOpt(this)">Anzeige B</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">Anzeige B has 2 rooms, is quiet by the park, and costs 760 € (under 800 €).</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 3 · Schilder &amp; Hinweise</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;B\u00e4ckerei M\u00fcller: Montag\u2013Samstag 06:30\u201318:00 Uhr. Sonntag geschlossen! Frische Br\u00f6tchen ab 07:00 Uhr.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Schild an der Bäckerei</strong>
+                                <div class="de-passage-box">Bäckerei Müller: Montag–Samstag 06:30–18:00 Uhr. Sonntag geschlossen! Frische Brötchen ab 07:00 Uhr.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="7" data-ans="Falsch">
+                                        <div><strong>Q7:</strong> Am Sonntagvormittag können Sie hier frische Brötchen kaufen.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">The sign clearly states &quot;Sonntag geschlossen!&quot; (Closed on Sunday).</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 3 · Schilder &amp; Hinweise</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Liebe Kunden, an Kasse 1 und 2 k\u00f6nnen Sie nur mit Karte bezahlen. Barzahlung ist heute nur an Kasse 3 m\u00f6glich.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Hinweis im Supermarkt</strong>
+                                <div class="de-passage-box">Liebe Kunden, an Kasse 1 und 2 können Sie nur mit Karte bezahlen. Barzahlung ist heute nur an Kasse 3 möglich.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="8" data-ans="Richtig">
+                                        <div><strong>Q8:</strong> Wenn Sie bar bezahlen möchten, müssen Sie zu Kasse 3 gehen.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">&quot;Barzahlung ist heute nur an Kasse 3 möglich&quot; means cash payment is only at checkout 3.</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 3 · Schilder &amp; Hinweise</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;Eintritt: Erwachsene 8 \u20ac, Studenten 4 \u20ac, Kinder unter 12 Jahren frei. Fotografieren ohne Blitz ist erlaubt.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Aushang im Museum</strong>
+                                <div class="de-passage-box">Eintritt: Erwachsene 8 €, Studenten 4 €, Kinder unter 12 Jahren frei. Fotografieren ohne Blitz ist erlaubt.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="9" data-ans="Falsch">
+                                        <div><strong>Q9:</strong> Studenten müssen im Museum keinen Eintritt bezahlen.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">Students pay 4 € (&quot;Studenten 4 €&quot;); only children under 12 enter free.</div>
+                                    </div>
+                                                                    <div class="de-lesen-q" data-qidx="10" data-ans="Richtig">
+                                        <div><strong>Q10:</strong> Man darf im Museum Fotos machen, aber ohne Blitz.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">&quot;Fotografieren ohne Blitz ist erlaubt&quot; = Taking photos without flash is allowed.</div>
+                                    </div>
+                                                            </div>
+                                                    <div class="de-card">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="de-pill">Teil 3 · Schilder &amp; Hinweise</span>
+                                    <button type="button" class="de-spk-mini" title="Listen to Passage" onclick="examSpeak(&quot;ICE 504 nach Berlin Hbf, planm\u00e4\u00dfig 11:15 Uhr, heute ca. 15 Minuten Versp\u00e4tung. Abfahrt heute von Gleis 7 statt Gleis 4.&quot;)">&#9654;</button>
+                                </div>
+                                <strong style="display:block;font-family:Georgia,serif;font-size:16.5px;color:#3c0811;margin-top:8px;">Ansage am Bahnhof (Anzeigetafel)</strong>
+                                <div class="de-passage-box">ICE 504 nach Berlin Hbf, planmäßig 11:15 Uhr, heute ca. 15 Minuten Verspätung. Abfahrt heute von Gleis 7 statt Gleis 4.</div>
+
+                                                                    <div class="de-lesen-q" data-qidx="11" data-ans="Falsch">
+                                        <div><strong>Q11:</strong> Der Zug nach Berlin fährt heute pünktlich von Gleis 4 ab.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">The train is 15 minutes delayed and departs from platform 7 instead of 4.</div>
+                                    </div>
+                                                                    <div class="de-lesen-q" data-qidx="12" data-ans="Richtig">
+                                        <div><strong>Q12:</strong> Die Reisenden müssen heute zu Gleis 7 gehen.</div>
+                                        <div class="de-lesen-opts">
+                                                                                            <button type="button" class="de-opt-btn" data-val="Richtig" onclick="pickLesenOpt(this)">Richtig</button>
+                                                                                            <button type="button" class="de-opt-btn" data-val="Falsch" onclick="pickLesenOpt(this)">Falsch</button>
+                                                                                    </div>
+                                        <div class="de-q-exp">&quot;Abfahrt heute von Gleis 7 statt Gleis 4.&quot;</div>
+                                    </div>
+                                                            </div>
+                                            </div>
+                </div>
+
+                <!-- ==================== 3. SCHREIBEN (WRITING) ==================== -->
+                <div id="panelSchreiben" class="de-panel">
+                    <div class="de-write-grid">
+                        <!-- Part 1: Formular -->
+                        <div class="de-card">
+                            <span class="de-pill">Teil 1 · Formular ausfüllen</span>
+                            <h3 style="font-family:Georgia,serif;color:#3c0811;margin:9px 0 7px;">Course Registration Form</h3>
+                            <p style="font-family:system-ui,sans-serif;font-size:13.5px;color:#4a351c;line-height:1.5;margin:0 0 12px;">
+                                Your friend Jonas Müller (born 14.05.1996, lives in Berlin, Hauptstraße 12) wants to book a German evening course starting in October. He wants to pay by bank transfer (Überweisung) and has already learned a little German (A1). Fill in the 5 missing fields below:                            </p>
+                                                            <div class="de-form-row">
+                                    <label for="f_name">Vor- und Nachname (Full Name)</label>
+                                    <input type="text" id="f_name" class="de-input" placeholder="e.g., Jonas Müller">
+                                </div>
+                                                            <div class="de-form-row">
+                                    <label for="f_city">Wohnort (City)</label>
+                                    <input type="text" id="f_city" class="de-input" placeholder="e.g., Berlin">
+                                </div>
+                                                            <div class="de-form-row">
+                                    <label for="f_month">Kursbeginn (Start Month in German)</label>
+                                    <input type="text" id="f_month" class="de-input" placeholder="e.g., Oktober">
+                                </div>
+                                                            <div class="de-form-row">
+                                    <label for="f_level">Sprachniveau (Level)</label>
+                                    <input type="text" id="f_level" class="de-input" placeholder="e.g., A1">
+                                </div>
+                                                            <div class="de-form-row">
+                                    <label for="f_pay">Zahlungsart (Payment Method)</label>
+                                    <input type="text" id="f_pay" class="de-input" placeholder="e.g., Überweisung">
+                                </div>
+                                                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                                <button type="button" class="de-btn-dark" onclick="checkSchreibenForm()">&#10003; Check Form</button>
+                                <button type="button" class="de-btn-light" onclick="fillSampleForm()">Fill Sample</button>
+                            </div>
+                            <div id="formFeedback" style="margin-top:10px;font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;"></div>
+                        </div>
+
+                        <!-- Part 2: E-Mail Composer -->
+                        <div class="de-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+                                <span class="de-pill">Teil 2 · Kurze E-Mail (~30 Wörter)</span>
+                                <select id="emailTaskSelect" class="de-select" onchange="loadEmailTask()">
+                                                                            <option value="0">1. Hotelzimmer reservieren (Formal)</option>
+                                                                            <option value="1">2. Termin absagen / verschieben (Formal)</option>
+                                                                            <option value="2">3. Einladung zum Geburtstag (Informal)</option>
+                                                                            <option value="3">4. Informationen zum Deutschkurs (Formal)</option>
+                                                                    </select>
+                            </div>
+
+                            <div id="emailTaskDesc" style="font-family:system-ui,sans-serif;font-size:13.5px;color:#3c0811;font-weight:700;margin-bottom:6px;"></div>
+                            <ul id="emailPointsList" style="margin:0 0 10px 18px;padding:0;font-family:system-ui,sans-serif;font-size:13px;color:#4a351c;line-height:1.5;"></ul>
+
+                            <div style="font-family:system-ui,sans-serif;font-size:12px;color:#7a6238;font-weight:700;">Click a key phrase to insert it into your email:</div>
+                            <div id="emailPhraseChips" class="de-phrase-chips"></div>
+
+                            <textarea id="emailDraftArea" class="de-textarea" rows="6" style="width:100%;font-family:Georgia,serif;font-size:15px;line-height:1.55;" placeholder="Write your German email here..." oninput="updateEmailWordCount()"></textarea>
+
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;">
+                                <span class="de-pill" id="emailWordCount">Words: 0 / Target ~30</span>
+                                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                                    <button type="button" class="de-btn-light" onclick="document.getElementById('emailDraftArea').value='';updateEmailWordCount();">Clear</button>
+                                    <button type="button" class="de-btn-dark" onclick="toggleModelEmail()">Show Model Answer</button>
+                                    <button type="button" class="de-spk-mini" title="Listen to Model Email" onclick="speakModelEmail()">&#9654;</button>
+                                </div>
+                            </div>
+
+                            <div id="emailModelBox" class="de-model-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 4. SPRECHEN (SPEAKING) ==================== -->
+                <div id="panelSprechen" class="de-panel">
+                    <h2 class="de-sp-head">Teil 1 &middot; Sich vorstellen (Self-Introduction Checklist)</h2>
+                    <div class="de-speak-grid-2">
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Name?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich heiße [Vorname Nachname].</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich hei\u00dfe Alex Weber.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Alter?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich bin [Zahl] Jahre alt.</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich bin drei\u00dfig Jahre alt.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Land?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich komme aus [Land].</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich komme aus Deutschland.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Wohnort?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich wohne jetzt in [Stadt].</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich wohne jetzt in Berlin.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Sprachen?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich spreche Arabisch, Englisch und ein bisschen Deutsch.</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich spreche Arabisch, Englisch und ein bisschen Deutsch.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Beruf?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Ich arbeite im Kundenservice und studiere Informatik.</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Ich arbeite im Kundenservice und studiere Informatik.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Hobby?</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">In meiner Freizeit mache ich Sport, lese Bücher und schaue Filme.</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;In meiner Freizeit mache ich Sport, lese B\u00fccher und schaue Filme.&quot;)">&#9654;</button>
+                            </div>
+                                                    <div class="de-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <div>
+                                    <span class="de-pill" style="margin-bottom:5px;display:inline-block;">Buchstabieren &amp; Nummer</span>
+                                    <div style="font-family:Georgia,serif;font-size:16px;color:#2c1412;margin-top:3px;">Mein Nachname ist W-E-B-E-R. Meine Nummer ist 0-1-7-6 ...</div>
+                                </div>
+                                <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Mein Nachname ist W-E-B-E-R. Meine Nummer ist 0-1-7-6 ...&quot;)">&#9654;</button>
+                            </div>
+                                            </div>
+
+                    <h2 class="de-sp-head">Teil 2 &middot; Thema-Karten (Ask &amp; Answer a Question)</h2>
+                    <div class="de-speak-grid-3">
+                                                    <div class="de-card">
+                                <span class="de-pill">Alltag</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Frühstück                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Wann fr\u00fchst\u00fcckst du morgens? Ich fr\u00fchst\u00fccke meistens um sieben Uhr zu Hause.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Wann frühstückst du morgens?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ich frühstücke meistens um sieben Uhr zu Hause.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Alltag</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Arbeit                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Wann beginnt deine Arbeit? Meine Arbeit beginnt um zw\u00f6lf Uhr nachts.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Wann beginnt deine Arbeit?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Meine Arbeit beginnt um zwölf Uhr nachts.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Einkaufen</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Supermarkt                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Wo kaufst du gern Lebensmittel ein? Ich kaufe am Wochenende im Supermarkt neben meiner Wohnung ein.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Wo kaufst du gern Lebensmittel ein?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ich kaufe am Wochenende im Supermarkt neben meiner Wohnung ein.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Einkaufen</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Preis                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Wie viel kostet ein Kaffee in deiner Stadt? Ein guter Kaffee kostet ungef\u00e4hr drei bis vier Euro.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Wie viel kostet ein Kaffee in deiner Stadt?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ein guter Kaffee kostet ungefähr drei bis vier Euro.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Freizeit</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Wochenende                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Was machst du gern am Wochenende? Am Wochenende treffe ich meine Freunde oder gehe spazieren.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Was machst du gern am Wochenende?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Am Wochenende treffe ich meine Freunde oder gehe spazieren.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Freizeit</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Sport                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Machst du oft Sport? Ja, ich mache dreimal pro Woche Sport und gehe viel zu Fu\u00df.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Machst du oft Sport?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ja, ich mache dreimal pro Woche Sport und gehe viel zu Fuß.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Reisen</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Zug                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;F\u00e4hrst du lieber mit dem Zug oder mit dem Auto? Ich fahre lieber mit dem Auto, aber der Zug ist auch sehr bequem.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Fährst du lieber mit dem Zug oder mit dem Auto?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ich fahre lieber mit dem Auto, aber der Zug ist auch sehr bequem.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <span class="de-pill">Wohnen</span>
+                                <div style="font-family:Georgia,serif;font-size:21px;font-weight:700;color:#3c0811;margin:9px 0;text-align:center;">
+                                    Zimmer                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Sample Q&amp;A</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Wie ist dein Zimmer? Mein Zimmer ist hell, ruhig und gem\u00fctlich.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Frage:</strong> Wie ist dein Zimmer?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Mein Zimmer ist hell, ruhig und gemütlich.</div>
+                                </div>
+                            </div>
+                                            </div>
+
+                    <h2 class="de-sp-head">Teil 3 &middot; Bitten formulieren (Polite Requests)</h2>
+                    <div class="de-speak-grid-3">
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Fenster (Es ist warm im Zimmer)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Entschuldigung, k\u00f6nnen Sie bitte das Fenster \u00f6ffnen? Ja nat\u00fcrlich, mache ich sofort!&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Entschuldigung, können Sie bitte das Fenster öffnen?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ja natürlich, mache ich sofort!</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Stift (Sie müssen ein Formular ausfüllen)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Haben Sie bitte einen Stift f\u00fcr mich? Ja gern, hier bitte!&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Haben Sie bitte einen Stift für mich?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ja gern, hier bitte!</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Speisekarte (Im Restaurant)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;K\u00f6nnen Sie mir bitte die Speisekarte bringen? Sehr gern, einen Moment bitte.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Können Sie mir bitte die Speisekarte bringen?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Sehr gern, einen Moment bitte.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Langsamer sprechen (Sie verstehen nicht)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Sprechen Sie bitte etwas langsamer? Ich lerne noch Deutsch. Kein Problem, ich wiederhole es langsam.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Sprechen Sie bitte etwas langsamer? Ich lerne noch Deutsch.</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Kein Problem, ich wiederhole es langsam.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Quittung (An der Kasse)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Kann ich bitte die Quittung haben? Ja selbstverst\u00e4ndlich, hier ist Ihre Quittung.&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Kann ich bitte die Quittung haben?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ja selbstverständlich, hier ist Ihre Quittung.</div>
+                                </div>
+                            </div>
+                                                    <div class="de-card">
+                                <div style="font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:#3c0811;margin-bottom:9px;text-align:center;">
+                                    Foto machen (Im Park)                                </div>
+                                <div style="display:flex;justify-content:center;gap:7px;">
+                                    <button type="button" class="de-btn-light" onclick="this.closest('.de-card').querySelector('.de-sp-reveal').classList.toggle('shown')">Show Request</button>
+                                    <button type="button" class="de-spk-mini" onclick="examSpeak(&quot;Entschuldigung, k\u00f6nnten Sie bitte ein Foto von mir machen? Ja klar, geben Sie mir gern Ihr Handy!&quot;)">&#9654;</button>
+                                </div>
+                                <div class="de-sp-reveal">
+                                    <div><strong>Bitte:</strong> Entschuldigung, könnten Sie bitte ein Foto von mir machen?</div>
+                                    <div style="margin-top:4px;"><strong>Antwort:</strong> Ja klar, geben Sie mir gern Ihr Handy!</div>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            
+                <div id="panelHoeren" class="de-panel"></div>
+                <div id="panelMockExam" class="de-panel"></div>
+                <div id="panelScenarios" class="de-panel"></div>
+            
+                <div id="panelInbox" class="de-panel"></div>
+            
+                <div id="panelFormular" class="de-panel"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+
+    <script src="global_search_widget.js"></script>
+    <script>
+        var DIALOGUES_DATA = [{"id":"cafe","title":"Im Café (Ordering Coffee \u0026 Food)","cat":"Food \u0026 Drink","roleA":"Kellner (Waiter)","roleB":"Gast (Guest)","lines":[{"who":"A","de":"Guten Tag! Was möchten Sie trinken?","en":"Good day! What would you like to drink?"},{"who":"B","de":"Guten Tag! Ich hätte gern einen Kaffee ohne Zucker und ein Glas Wasser.","en":"Good day! I would like a coffee without sugar and a glass of water."},{"who":"A","de":"Möchten Sie auch etwas essen?","en":"Would you also like to eat something?"},{"who":"B","de":"Ja, ich nehme ein Käsebrot, bitte.","en":"Yes, I will take a cheese sandwich, please."},{"who":"A","de":"Gern. Kommt sofort!","en":"Gladly. Coming right away!"},{"who":"B","de":"Entschuldigung, kann ich später mit Karte bezahlen?","en":"Excuse me, can I pay by card later?"},{"who":"A","de":"Ja natürlich, Karte oder bar ist kein Problem.","en":"Yes of course, card or cash is no problem."}]},{"id":"doctor","title":"Beim Arzt (Making a Doctor Appointment)","cat":"Health","roleA":"Praxis (Reception)","roleB":"Patient","lines":[{"who":"A","de":"Arztpraxis Dr. Weber, guten Morgen. Wie kann ich Ihnen helfen?","en":"Dr. Weber\u0027s clinic, good morning. How can I help you?"},{"who":"B","de":"Guten Morgen. Mir geht es heute nicht gut. Ich habe Fieber und Kopfschmerzen.","en":"Good morning. I am not feeling well today. I have a fever and a headache."},{"who":"A","de":"Oh, das tut mir leid. Haben Sie heute um elf Uhr Zeit?","en":"Oh, I am sorry to hear that. Do you have time today at eleven o\u0027clock?"},{"who":"B","de":"Ja, elf Uhr passt mir sehr gut.","en":"Yes, eleven o\u0027clock suits me very well."},{"who":"A","de":"Wie ist Ihr Name, bitte?","en":"What is your name, please?"},{"who":"B","de":"Mein Name ist Alex Berg.","en":"My name is Alex Berg."},{"who":"A","de":"Alles klar, Herr Berg. Bitte bringen Sie Ihre Gesundheitskarte mit. Bis elf Uhr!","en":"All clear, Mr. Berg. Please bring your health card. See you at eleven!"}]},{"id":"station","title":"Am Bahnhof (Buying a Train Ticket)","cat":"Travel","roleA":"Mitarbeiter (Clerk)","roleB":"Reisender (Traveler)","lines":[{"who":"A","de":"Guten Tag! Wohin möchten Sie fahren?","en":"Good day! Where would you like to travel?"},{"who":"B","de":"Guten Tag! Eine Fahrkarte nach München, bitte.","en":"Good day! One ticket to Munich, please."},{"who":"A","de":"Einfach oder hin und zurück?","en":"One-way or round trip?"},{"who":"B","de":"Hin und zurück, bitte. Wann fährt der nächste Zug?","en":"Round trip, please. When does the next train leave?"},{"who":"A","de":"Der nächste Zug fährt um vierzehn Uhr zwanzig von Gleis vier ab.","en":"The next train departs at 14:20 from platform four."},{"who":"B","de":"Muss ich umsteigen?","en":"Do I have to transfer?"},{"who":"A","de":"Nein, das ist eine direkte Verbindung. Das kostet neunundvierzig Euro.","en":"No, that is a direct connection. That costs 49 euros."}]},{"id":"directions","title":"Nach dem Weg fragen (Asking for Directions)","cat":"City","roleA":"Passant (Local)","roleB":"Besucher (Visitor)","lines":[{"who":"B","de":"Entschuldigung, ich bin neu hier. Wo ist die nächste Apotheke?","en":"Excuse me, I am new here. Where is the nearest pharmacy?"},{"who":"A","de":"Kein Problem! Gehen Sie hier immer geradeaus bis zur Ampel.","en":"No problem! Go straight ahead here until the traffic light."},{"who":"B","de":"Und dann an der Ampel links oder rechts?","en":"And then left or right at the traffic light?"},{"who":"A","de":"An der Ampel biegen Sie links ab. Die Apotheke ist direkt neben der Bank.","en":"At the traffic light turn left. The pharmacy is right next to the bank."},{"who":"B","de":"Ist es weit bis dorthin?","en":"Is it far to get there?"},{"who":"A","de":"Nein, zu Fuß sind es nur fünf Minuten.","en":"No, on foot it is only five minutes."},{"who":"B","de":"Vielen Dank für Ihre Hilfe!","en":"Thank you very much for your help!"}]},{"id":"supermarket","title":"Im Supermarkt (Shopping for Groceries)","cat":"Shopping","roleA":"Verkäuferin (Staff)","roleB":"Kunde (Customer)","lines":[{"who":"B","de":"Entschuldigung, wo finde ich frisches Brot und Eier?","en":"Excuse me, where can I find fresh bread and eggs?"},{"who":"A","de":"Das Brot ist gleich vorne rechts, und die Eier stehen dort links neben der Milch.","en":"The bread is right up front on the right, and the eggs are over there on the left next to the milk."},{"who":"B","de":"Danke! Haben Sie heute auch frische Tomaten?","en":"Thanks! Do you also have fresh tomatoes today?"},{"who":"A","de":"Ja, im Obst- und Gemüsebereich. Ein Kilo kostet zwei Euro fünfzig.","en":"Yes, in the fruit and vegetable section. One kilo costs 2.50 euros."},{"who":"B","de":"Super, ich nehme ein Kilo. Brauche ich eine Tüte?","en":"Great, I will take one kilo. Do I need a bag?"},{"who":"A","de":"Eine Tüte kostet dreißig Cent, oder haben Sie eine Tasche dabei?","en":"A bag costs 30 cents, or do you have a bag with you?"},{"who":"B","de":"Ich habe meine eigene Tasche dabei. Die Quittung, bitte.","en":"I have my own bag with me. The receipt, please."}]},{"id":"clothes","title":"Im Kleidergeschäft (Buying a Jacket)","cat":"Shopping","roleA":"Verkäufer (Seller)","roleB":"Kunde (Shopper)","lines":[{"who":"A","de":"Guten Tag! Kann ich Ihnen helfen?","en":"Good day! Can I help you?"},{"who":"B","de":"Ja bitte, ich suche eine schwarze Jacke in Größe M.","en":"Yes please, I am looking for a black jacket in size M."},{"who":"A","de":"Hier haben wir ein sehr schönes Modell. Möchten Sie sie anprobieren?","en":"Here we have a very nice model. Would you like to try it on?"},{"who":"B","de":"Ja gern. Wo kann ich das anprobieren?","en":"Yes gladly. Where can I try this on?"},{"who":"A","de":"Die Kabinen sind hinten links. Passt die Größe?","en":"The fitting rooms are in the back on the left. Does the size fit?"},{"who":"B","de":"Ja, diese Größe passt mir sehr gut! Wie viel kostet die Jacke?","en":"Yes, this size fits me very well! How much does the jacket cost?"},{"who":"A","de":"Sie kostet sechzig Euro. Möchten Sie sie mitnehmen?","en":"It costs sixty euros. Would you like to take it?"}]},{"id":"hotel","title":"Im Hotel (Checking In)","cat":"Travel","roleA":"Rezeption (Reception)","roleB":"Gast (Guest)","lines":[{"who":"A","de":"Herzlich willkommen im Hotel Sonne! Haben Sie reserviert?","en":"Welcome to Hotel Sonne! Do you have a reservation?"},{"who":"B","de":"Ja, ich habe ein Einzelzimmer für drei Nächte reserviert.","en":"Yes, I reserved a single room for three nights."},{"who":"A","de":"Darf ich kurz Ihren Pass sehen und könnten Sie hier unterschreiben?","en":"May I briefly see your passport and could you sign here?"},{"who":"B","de":"Natürlich, hier bitte. Wann gibt es Frühstück?","en":"Of course, here you go. When is breakfast?"},{"who":"A","de":"Das Frühstück ist von sieben bis zehn Uhr im Erdgeschoss.","en":"Breakfast is from seven to ten o\u0027clock on the ground floor."},{"who":"B","de":"Und wie ist das WLAN-Passwort, bitte?","en":"And what is the Wi-Fi password, please?"},{"who":"A","de":"Das Passwort steht auf Ihrer Zimmerkarte. Ihr Zimmer ist Nummer zweihundertvier.","en":"The password is on your room card. Your room is number 204."}]},{"id":"intro","title":"Im Sprachkurs (First Day Introductions)","cat":"Intro \u0026 Work","roleA":"Anna","roleB":"Lukas","lines":[{"who":"A","de":"Hallo! Bist du auch neu im Deutschkurs?","en":"Hello! Are you also new in the German course?"},{"who":"B","de":"Hallo! Ja, heute ist mein erster Tag. Ich heiße Lukas. Und du?","en":"Hello! Yes, today is my first day. My name is Lukas. And you?"},{"who":"A","de":"Ich heiße Anna. Freut mich! Was machst du beruflich?","en":"My name is Anna. Nice to meet you! What do you do for a living?"},{"who":"B","de":"Ich arbeite im Kundenservice und studiere Informatik online.","en":"I work in customer service and study computer science online."},{"who":"A","de":"Das klingt spannend! Welche Sprachen sprichst du?","en":"That sounds exciting! Which languages do you speak?"},{"who":"B","de":"Ich spreche Arabisch, Englisch und jetzt lerne ich Deutsch.","en":"I speak Arabic, English, and now I am learning German."},{"who":"A","de":"Toll! Wollen wir nach dem Kurs zusammen einen Kaffee trinken?","en":"Great! Shall we have a coffee together after the course?"}]},{"id":"restaurant","title":"Im Restaurant (Dinner \u0026 Paying the Bill)","cat":"Food \u0026 Drink","roleA":"Kellner (Waiter)","roleB":"Gast (Guest)","lines":[{"who":"A","de":"Guten Abend! Haben Sie schon gewählt?","en":"Good evening! Have you already decided?"},{"who":"B","de":"Noch eine Frage: Was empfehlen Sie heute? Ich esse kein Schweinefleisch.","en":"One more question: What do you recommend today? I do not eat pork."},{"who":"A","de":"Unser gegrilltes Hähnchen mit Reis und Salat ist heute sehr beliebt.","en":"Our grilled chicken with rice and salad is very popular today."},{"who":"B","de":"Perfekt, das nehme ich! Und dazu ein stilles Wasser, bitte.","en":"Perfect, I will take that! And a still water with it, please."},{"who":"A","de":"Hat es Ihnen geschmeckt?","en":"Did you enjoy your meal?"},{"who":"B","de":"Ja, das Essen war sehr lecker! Zahlen, bitte.","en":"Yes, the food was very delicious! The bill, please."},{"who":"A","de":"Das macht achtzehn Euro fünfzig. Zusammen oder getrennt?","en":"That makes 18.50 euros. Together or separate?"},{"who":"B","de":"Zusammen, bitte. Hier sind zwanzig Euro — stimmt so, danke!","en":"Together, please. Here are twenty euros — keep the change, thanks!"}]},{"id":"apartment","title":"Wohnungsbesichtigung (Viewing an Apartment)","cat":"Home","roleA":"Vermieter (Landlord)","roleB":"Interessent (Tenant)","lines":[{"who":"A","de":"Kommen Sie bitte herein! Das ist das Wohnzimmer.","en":"Please come in! This is the living room."},{"who":"B","de":"Oh, das Zimmer ist wirklich hell und gemütlich! Wie viele Zimmer hat die Wohnung?","en":"Oh, the room is really bright and cozy! How many rooms does the apartment have?"},{"who":"A","de":"Sie hat zwei Zimmer, eine kleine Küche und ein modernes Bad.","en":"It has two rooms, a small kitchen, and a modern bathroom."},{"who":"B","de":"Wie hoch ist die Miete pro Monat?","en":"How high is the rent per month?"},{"who":"A","de":"Die Miete ist siebenhundertfünfzig Euro warm.","en":"The rent is 750 euros including utilities."},{"who":"B","de":"Gibt es auch einen Parkplatz vor dem Haus?","en":"Is there also a parking spot in front of the house?"},{"who":"A","de":"Ja, ein Parkplatz ist inklusive. Wann möchten Sie einziehen?","en":"Yes, one parking spot is included. When would you like to move in?"}]}];
+        var SCHREIBEN_FORM = {"scenario":"Your friend Jonas Müller (born 14.05.1996, lives in Berlin, Hauptstraße 12) wants to book a German evening course starting in October. He wants to pay by bank transfer (Überweisung) and has already learned a little German (A1). Fill in the 5 missing fields below:","fields":[{"id":"f_name","label":"Vor- und Nachname (Full Name)","placeholder":"e.g., Jonas Müller","answers":["jonas müller","jonas mueller"]},{"id":"f_city","label":"Wohnort (City)","placeholder":"e.g., Berlin","answers":["berlin"]},{"id":"f_month","label":"Kursbeginn (Start Month in German)","placeholder":"e.g., Oktober","answers":["oktober"]},{"id":"f_level","label":"Sprachniveau (Level)","placeholder":"e.g., A1","answers":["a1"]},{"id":"f_pay","label":"Zahlungsart (Payment Method)","placeholder":"e.g., Überweisung","answers":["überweisung","ueberweisung"]}]};
+        var SCHREIBEN_EMAILS = [{"id":"hotel_booking","title":"1. Hotelzimmer reservieren (Formal)","tone":"Formal (Sie)","task":"Sie möchten im August für vier Tage nach München fahren. Schreiben Sie an das Hotel „Alpenblick“:","points":["Warum schreiben Sie? (Einzelzimmer vom 10. bis 14. August)","Fragen Sie nach dem Preis inklusive Frühstück.","Fragen Sie, ob es einen Parkplatz gibt."],"phrases":["Sehr geehrte Damen und Herren,","ich möchte ein Einzelzimmer vom 10. bis 14. August reservieren.","Wie viel kostet das Zimmer mit Frühstück?","Gibt es einen Parkplatz am Hotel?","Vielen Dank im Voraus.","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Damen und Herren,\nich möchte vom 10. bis 14. August ein Einzelzimmer in Ihrem Hotel reservieren. Wie viel kostet das Zimmer pro Nacht inklusive Frühstück? Außerdem möchte ich fragen, ob es einen Parkplatz gibt.\nVielen Dank im Voraus!\nMit freundlichen Grüßen,\nAlex Weber"},{"id":"cancel_appt","title":"2. Termin absagen \/ verschieben (Formal)","tone":"Formal (Sie)","task":"Sie haben am Mittwoch um 10 Uhr einen Termin bei Frau Schneider, aber Sie sind krank. Schreiben Sie eine E-Mail:","points":["Entschuldigen Sie sich.","Sagen Sie, warum Sie nicht kommen können.","Bitten Sie um einen neuen Termin nächste Woche."],"phrases":["Sehr geehrte Frau Schneider,","es tut mir sehr leid, aber ich kann am Mittwoch leider nicht kommen.","Ich bin krank und habe Fieber.","Können wir bitte einen neuen Termin nächste Woche machen?","Vielen Dank für Ihr Verständnis.","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Frau Schneider,\nes tut mir sehr leid, aber ich muss unseren Termin am Mittwoch um 10 Uhr leider absagen. Ich bin krank und muss zum Arzt gehen. Könnten wir nächste Woche einen neuen Termin vereinbaren?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen,\nAlex Weber"},{"id":"invite_friend","title":"3. Einladung zum Geburtstag (Informal)","tone":"Informal (du)","task":"Sie haben am Samstag Geburtstag und machen eine kleine Feier zu Hause. Schreiben Sie an Ihren Freund Max:","points":["Laden Sie Max ein (Wann? Wo?).","Schreiben Sie, was es zu essen und trinken gibt.","Bitten Sie um eine kurze Antwort."],"phrases":["Lieber Max,","ich habe am Samstag Geburtstag und möchte dich herzlich einladen!","Die Feier beginnt um 19 Uhr bei mir zu Hause.","Es gibt gegrilltes Hähnchen, Salat und kalte Getränke.","Bitte schreib mir kurz, ob du Zeit hast.","Liebe Grüße,"],"model":"Lieber Max,\nam Samstag habe ich Geburtstag und mache eine kleine Feier bei mir zu Hause. Wir fangen um 19 Uhr an. Es gibt leckeres Essen, Tee und Musik. Hast du Zeit? Bitte schreib mir kurz eine Nachricht!\nLiebe Grüße,\nAlex"},{"id":"course_info","title":"4. Informationen zum Deutschkurs (Formal)","tone":"Formal (Sie)","task":"Sie möchten einen Abendkurs Deutsch A2 besuchen. Schreiben Sie an die Sprachschule „Akademie Nord“:","points":["Sagen Sie, welchen Kurs Sie suchen.","Fragen Sie nach den Uhrzeiten und dem Preis.","Fragen Sie, wann der nächste Kurs beginnt."],"phrases":["Sehr geehrte Damen und Herren,","ich interessiere mich für einen Deutschkurs A2 am Abend.","Wann beginnt der nächste Kurs und um wie viel Uhr findet er statt?","Wie viel kostet der Kurs insgesamt?","Ich freue mich auf Ihre Antwort.","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Damen und Herren,\nich möchte bald einen Deutschkurs A2 am Abend besuchen. Wann beginnt der nächste Kurs und zu welchen Uhrzeiten findet er statt? Außerdem möchte ich wissen, wie viel der Kurs kostet.\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen,\nAlex Weber"}];
+
+        var EXAM_RATES = [0.1, 0.4, 0.7, 1.0];
+        var examRate = 0.7;
+        var examAudio = null;
+        var examAudioSeq = 0;
+        var examUrlCache = {};
+
+        function switchExamPanel(panelId, btn) {
+            stopExamAudio();
+            document.querySelectorAll(".de-panel").forEach(function(p) { p.classList.remove("active"); });
+            document.querySelectorAll(".de-hub-tab").forEach(function(t) { t.classList.remove("active"); });
+            var el = document.getElementById(panelId);
+            if (el) el.classList.add("active");
+            if (btn) btn.classList.add("active");
+        }
+
+        function ensureExamAudio() {
+            if (!examAudio) { examAudio = new Audio(); examAudio.preload = "auto"; }
+            if (!examAudio.__u) {
+                try {
+                    examAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+                    var p = examAudio.play();
+                    if (p && p.then) p.then(function() { examAudio.pause(); examAudio.__u = true; }).catch(function() {});
+                } catch (e) {}
+            }
+        }
+        function cycleExamSpeed() {
+            examRate = EXAM_RATES[(EXAM_RATES.indexOf(examRate) + 1) % EXAM_RATES.length];
+            document.getElementById("deExamSpeedBtn").textContent = examRate.toFixed(1) + "x";
+        }
+        function fetchExamAudio(txt, r) {
+            var clean = String(txt || "").trim();
+            var key = r.toFixed(1) + "|" + clean;
+            if (examUrlCache[key]) return Promise.resolve(examUrlCache[key]);
+            return fetch("speak.php?rate=" + encodeURIComponent(r.toFixed(1)) + "&text=" + encodeURIComponent(clean))
+                .then(function(res) { return res.json(); })
+                .then(function(d) {
+                    if (d && d.ok && d.audio_url) { examUrlCache[key] = d.audio_url; return d.audio_url; }
+                    return null;
+                }).catch(function() { return null; });
+        }
+        function examSpeak(txt, onDone) {
+            ensureExamAudio();
+            examAudioSeq++;
+            var seq = examAudioSeq;
+            var r = examRate;
+            var pRate = (r <= 0.2) ? 0.82 : 1.0;
+            fetchExamAudio(txt, r).then(function(url) {
+                if (seq !== examAudioSeq) return;
+                if (!url) { if (typeof onDone === "function") onDone(); return; }
+                examAudio.onended = function() { if (seq === examAudioSeq && typeof onDone === "function") onDone(); };
+                examAudio.onerror = function() { if (seq === examAudioSeq && typeof onDone === "function") onDone(); };
+                examAudio.src = url;
+                examAudio.load();
+                examAudio.playbackRate = pRate;
+                var pr = examAudio.play();
+                if (pr && pr.then) pr.then(function() { if (seq === examAudioSeq) examAudio.playbackRate = pRate; }).catch(function() { if (seq === examAudioSeq && typeof onDone === "function") onDone(); });
+            });
+        }
+
+        // === 1. ROLE-PLAY DIALOGUES ===
+        var curDlgIdx = 0;
+        var dlgPlaying = false;
+        var dlgLineIdx = 0;
+        var dlgWaitingUser = false;
+
+        function stopExamAudio() {
+            examAudioSeq++;
+            dlgPlaying = false;
+            dlgWaitingUser = false;
+            if (examAudio) {
+                examAudio.onended = examAudio.onerror = null;
+                try { examAudio.pause(); examAudio.currentTime = 0; } catch (e) {}
+            }
+            document.querySelectorAll(".de-bubble.active-line").forEach(function(b) { b.classList.remove("active-line"); });
+            var bn = document.getElementById("dlgRoleBanner");
+            if (bn) bn.classList.remove("shown");
+            var pb = document.getElementById("dlgPlayBtn");
+            if (pb) pb.innerHTML = "&#9654; Start Dialogue";
+        }
+
+        function renderDialogue(idx) {
+            curDlgIdx = idx;
+            var dlg = DIALOGUES_DATA[idx];
+            if (!dlg) return;
+            document.getElementById("dlgRolesPill").textContent = "A: " + dlg.roleA + "  ↔  B: " + dlg.roleB;
+            var stage = document.getElementById("dlgStage");
+            stage.innerHTML = "";
+            dlg.lines.forEach(function(ln, i) {
+                var bub = document.createElement("div");
+                bub.className = "de-bubble who-" + ln.who;
+                bub.setAttribute("data-lidx", i);
+
+                var roleLabel = (ln.who === "A") ? ("A · " + dlg.roleA) : ("B · " + dlg.roleB);
+                var head = document.createElement("div");
+                head.className = "de-bubble-head";
+                var sp = document.createElement("span");
+                sp.textContent = roleLabel;
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "de-spk-mini";
+                btn.style.height = "24px";
+                btn.innerHTML = "&#9654;";
+                btn.onclick = function() {
+                    stopExamAudio();
+                    bub.classList.add("active-line");
+                    examSpeak(ln.de, function() { bub.classList.remove("active-line"); });
+                };
+                head.appendChild(sp); head.appendChild(btn);
+
+                var deP = document.createElement("p");
+                deP.className = "de-bubble-de";
+                deP.textContent = ln.de;
+
+                var enP = document.createElement("p");
+                enP.className = "de-bubble-en";
+                enP.textContent = ln.en;
+                enP.onclick = function() { enP.classList.toggle("rev"); };
+
+                bub.appendChild(head); bub.appendChild(deP); bub.appendChild(enP);
+                stage.appendChild(bub);
+            });
+        }
+
+        function selectDialogue(idx, btnEl) {
+            stopExamAudio();
+            document.querySelectorAll("#dlgSelectorList .de-dlg-item").forEach(function(b) { b.classList.remove("active"); });
+            if (btnEl) btnEl.classList.add("active");
+            renderDialogue(idx);
+        }
+
+        function toggleDlgEn() {
+            var stage = document.getElementById("dlgStage");
+            stage.classList.toggle("de-hide-en-dlg");
+            var hidden = stage.classList.contains("de-hide-en-dlg");
+            document.getElementById("dlgHideEnBtn").textContent = hidden ? "Show EN" : "Hide EN";
+        }
+
+        function stepDialogueLine() {
+            var dlg = DIALOGUES_DATA[curDlgIdx];
+            if (!dlgPlaying || !dlg || dlgLineIdx >= dlg.lines.length) {
+                stopExamAudio();
+                return;
+            }
+            var mode = document.getElementById("dlgModeSelect").value;
+            var ln = dlg.lines[dlgLineIdx];
+            document.querySelectorAll(".de-bubble.active-line").forEach(function(b) { b.classList.remove("active-line"); });
+            var bub = document.querySelector('#dlgStage .de-bubble[data-lidx="' + dlgLineIdx + '"]');
+            if (bub) {
+                bub.classList.add("active-line");
+                try { bub.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+            }
+
+            if (dlgLineIdx + 1 < dlg.lines.length) {
+                fetchExamAudio(dlg.lines[dlgLineIdx + 1].de, examRate);
+            }
+
+            var isUserTurn = (mode === "roleB" && ln.who === "B") || (mode === "roleA" && ln.who === "A");
+            var banner = document.getElementById("dlgRoleBanner");
+            if (isUserTurn) {
+                dlgWaitingUser = true;
+                document.getElementById("dlgRolePrompt").textContent = "Your turn (" + (ln.who === "A" ? dlg.roleA : dlg.roleB) + "): Speak the highlighted line aloud, then click Continue.";
+                banner.classList.add("shown");
+                return;
+            }
+            banner.classList.remove("shown");
+            dlgWaitingUser = false;
+            examSpeak(ln.de, function() {
+                if (!dlgPlaying) return;
+                dlgLineIdx++;
+                setTimeout(stepDialogueLine, 450);
+            });
+        }
+
+        function startDialoguePlayback() {
+            ensureExamAudio();
+            if (dlgPlaying) { stopExamAudio(); return; }
+            stopExamAudio();
+            dlgPlaying = true;
+            dlgLineIdx = 0;
+            document.getElementById("dlgPlayBtn").innerHTML = "&#10074;&#10074; Active...";
+            stepDialogueLine();
+        }
+        function hearCurrentRoleLine() {
+            var dlg = DIALOGUES_DATA[curDlgIdx];
+            if (dlg && dlg.lines[dlgLineIdx]) examSpeak(dlg.lines[dlgLineIdx].de);
+        }
+        function continueRolePlay() {
+            if (!dlgPlaying) return;
+            dlgWaitingUser = false;
+            document.getElementById("dlgRoleBanner").classList.remove("shown");
+            dlgLineIdx++;
+            stepDialogueLine();
+        }
+
+        // === 2. LESEN GRADING ===
+        function pickLesenOpt(btn) {
+            var qBox = btn.closest(".de-lesen-q");
+            qBox.querySelectorAll(".de-opt-btn").forEach(function(b) {
+                b.classList.remove("picked", "ok", "bad");
+            });
+            btn.classList.add("picked");
+        }
+        function gradeLesenExam() {
+            var qs = document.querySelectorAll("#panelLesen .de-lesen-q");
+            var right = 0;
+            qs.forEach(function(qBox) {
+                var ans = qBox.getAttribute("data-ans");
+                var picked = qBox.querySelector(".de-opt-btn.picked");
+                qBox.querySelectorAll(".de-opt-btn").forEach(function(b) {
+                    b.classList.remove("ok", "bad");
+                    if (b.getAttribute("data-val") === ans) b.classList.add("ok");
+                });
+                if (picked) {
+                    if (picked.getAttribute("data-val") === ans) right++;
+                    else picked.classList.add("bad");
+                }
+                var exp = qBox.querySelector(".de-q-exp");
+                if (exp) exp.classList.add("shown");
+            });
+            var pct = Math.round((right / Math.max(1, qs.length)) * 100);
+            document.getElementById("lesenScorePill").textContent = "Score: " + right + " / " + qs.length + " (" + pct + "%) — " + (pct >= 60 ? "Passed!" : "Keep Practicing");
+        }
+        function resetLesenExam() {
+            document.querySelectorAll("#panelLesen .de-opt-btn").forEach(function(b) { b.classList.remove("picked", "ok", "bad"); });
+            document.querySelectorAll("#panelLesen .de-q-exp").forEach(function(e) { e.classList.remove("shown"); });
+            document.getElementById("lesenScorePill").textContent = "Score: Not graded yet";
+        }
+
+        // === 3. SCHREIBEN (FORM + EMAIL) ===
+        function checkSchreibenForm() {
+            var fields = SCHREIBEN_FORM.fields || [];
+            var ok = 0;
+            fields.forEach(function(f) {
+                var inp = document.getElementById(f.id);
+                var val = (inp.value || "").trim().toLowerCase();
+                var good = (f.answers || []).indexOf(val) !== -1;
+                inp.style.borderColor = good ? "#2e5b34" : "#8c2335";
+                inp.style.background = good ? "#eef7ef" : "#fdeef0";
+                if (good) ok++;
+            });
+            var fb = document.getElementById("formFeedback");
+            fb.style.color = (ok === fields.length) ? "#1f5c2a" : "#8c2335";
+            fb.textContent = (ok === fields.length)
+                ? "✓ Perfekt! All " + ok + " fields are filled correctly."
+                : "Score: " + ok + " / " + fields.length + " correct — check the red fields above.";
+        }
+        function fillSampleForm() {
+            var samples = { f_name: "Jonas Müller", f_city: "Berlin", f_month: "Oktober", f_level: "A1", f_pay: "Überweisung" };
+            Object.keys(samples).forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.value = samples[id];
+            });
+            checkSchreibenForm();
+        }
+
+        var curEmailObj = null;
+        function loadEmailTask() {
+            var idx = parseInt(document.getElementById("emailTaskSelect").value, 10) || 0;
+            curEmailObj = SCHREIBEN_EMAILS[idx] || SCHREIBEN_EMAILS[0];
+            if (!curEmailObj) return;
+            document.getElementById("emailTaskDesc").textContent = curEmailObj.task + " (" + curEmailObj.tone + ")";
+            var ul = document.getElementById("emailPointsList");
+            ul.innerHTML = "";
+            curEmailObj.points.forEach(function(pt) {
+                var li = document.createElement("li"); li.textContent = pt; ul.appendChild(li);
+            });
+            var chips = document.getElementById("emailPhraseChips");
+            chips.innerHTML = "";
+            curEmailObj.phrases.forEach(function(ph) {
+                var b = document.createElement("button");
+                b.type = "button"; b.className = "de-phrase-chip"; b.textContent = "+ " + ph;
+                b.onclick = function() {
+                    var ta = document.getElementById("emailDraftArea");
+                    ta.value = ta.value ? (ta.value.trim() + "\n" + ph + " ") : (ph + " ");
+                    ta.focus();
+                    updateEmailWordCount();
+                };
+                chips.appendChild(b);
+            });
+            var mb = document.getElementById("emailModelBox");
+            mb.textContent = curEmailObj.model;
+            mb.classList.remove("shown");
+        }
+        function updateEmailWordCount() {
+            var txt = (document.getElementById("emailDraftArea").value || "").trim();
+            var wc = txt ? txt.split(/\s+/).length : 0;
+            document.getElementById("emailWordCount").textContent = "Words: " + wc + " / Target ~30";
+        }
+        function toggleModelEmail() {
+            document.getElementById("emailModelBox").classList.toggle("shown");
+        }
+        function speakModelEmail() {
+            if (curEmailObj) examSpeak(curEmailObj.model.replace(/\n/g, " "));
+        }
+
+        renderDialogue(0);
+        loadEmailTask();
+    </script>
+
+    <script>window.EXAM_HOREN_DATA = [{"part":"Teil 1 · Kurze Gespräche","title":"Aufgabe 1 — Im Café","audio":"Entschuldigung, wie viel kostet der Kaffee mit Kuchen? Zusammen kostet das sechs Euro fünfzig. Der Kaffee kostet drei Euro und der Kuchen drei Euro fünfzig.","q":"Was kostet der Kaffee allein?","opts":["3,00 €","3,50 €","6,50 €"],"ans":"3,00 €","exp":"The speaker says: \u0022Der Kaffee kostet drei Euro\u0022."},{"part":"Teil 1 · Kurze Gespräche","title":"Aufgabe 2 — Termin beim Arzt","audio":"Guten Tag, wann kann ich zu Doktor Weber kommen? Am Dienstag um zehn Uhr ist leider alles voll, aber am Mittwoch um vierzehn Uhr dreißig haben wir noch einen Termin frei.","q":"Wann ist der freie Termin?","opts":["Dienstag 10:00 Uhr","Mittwoch 14:30 Uhr","Mittwoch 10:00 Uhr"],"ans":"Mittwoch 14:30 Uhr","exp":"\u0022am Mittwoch um vierzehn Uhr dreißig haben wir noch einen Termin frei.\u0022"},{"part":"Teil 1 · Kurze Gespräche","title":"Aufgabe 3 — Im Büro","audio":"Hallo Lukas, wo ist denn mein Handy? Ich finde es nicht. Schau mal in der Küche! Nein, da ist es nicht. Ach, hier liegt es auf dem Schreibtisch neben deinem Buch!","q":"Wo liegt das Handy?","opts":["In der Küche","In der Tasche","Auf dem Schreibtisch"],"ans":"Auf dem Schreibtisch","exp":"\u0022hier liegt es auf dem Schreibtisch neben deinem Buch!\u0022"},{"part":"Teil 1 · Kurze Gespräche","title":"Aufgabe 4 — Am Bahnhof","audio":"Entschuldigung, fährt der Bus Nummer zwölf zum Flughafen? Nein, Bus zwölf fährt nur ins Zentrum. Zum Flughafen müssen Sie die S-Bahn Linie acht nehmen.","q":"Wie kommt man zum Flughafen?","opts":["Mit Bus 12","Mit der S-Bahn 8","Zu Fuß"],"ans":"Mit der S-Bahn 8","exp":"\u0022Zum Flughafen müssen Sie die S-Bahn Linie acht nehmen.\u0022"},{"part":"Teil 2 · Durchsagen (Richtig \/ Falsch)","title":"Aufgabe 5 — Durchsage am Bahnhof","audio":"Achtung an Gleis vier! Der Intercity-Express nach Hamburg, Abfahrt fünfzehn Uhr zehn, fährt heute ausnahmsweise von Gleis neun ab. Ich wiederhole: Gleis neun.","q":"Der Zug nach Hamburg fährt heute von Gleis 4 ab.","opts":["Richtig","Falsch"],"ans":"Falsch","exp":"The announcement changes departure to platform 9 (\u0022von Gleis neun ab\u0022)."},{"part":"Teil 2 · Durchsagen (Richtig \/ Falsch)","title":"Aufgabe 6 — Durchsage im Supermarkt","audio":"Liebe Kunden, heute haben wir ein besonderes Angebot: Frische Äpfel und Tomaten kosten im Obstbereich nur einen Euro neunzig pro Kilo. Außerdem öffnen wir jetzt Kasse vier für Sie.","q":"Kasse 4 wird jetzt für die Kunden geöffnet.","opts":["Richtig","Falsch"],"ans":"Richtig","exp":"\u0022Außerdem öffnen wir jetzt Kasse vier für Sie.\u0022"},{"part":"Teil 2 · Durchsagen (Richtig \/ Falsch)","title":"Aufgabe 7 — Durchsage am Flughafen","audio":"Letzter Aufruf für die Passagiere des Fluges LH vierhundertzwölf nach Wien. Bitte kommen Sie sofort zum Ausgang B vierzehn. Das Boarding schließt in fünf Minuten.","q":"Die Passagiere nach Wien sollen sofort zu Ausgang B 14 gehen.","opts":["Richtig","Falsch"],"ans":"Richtig","exp":"\u0022Bitte kommen Sie sofort zum Ausgang B vierzehn.\u0022"},{"part":"Teil 2 · Durchsagen (Richtig \/ Falsch)","title":"Aufgabe 8 — Durchsage im Kaufhaus","audio":"Sehr geehrte Kunden, unser Kaufhaus schließt heute bereits um neunzehn Uhr. Bitte gehen Sie langsam zu den Kassen im Erdgeschoss. Vielen Dank für Ihren Besuch!","q":"Man kann heute bis 21 Uhr im Kaufhaus einkaufen.","opts":["Richtig","Falsch"],"ans":"Falsch","exp":"It closes early at 19:00 (\u0022schließt heute bereits um neunzehn Uhr\u0022)."},{"part":"Teil 3 · Telefonansagen \u0026 Nachrichten","title":"Aufgabe 9 — Nachricht von Anna","audio":"Hallo, hier ist Anna. Ich bin noch im Supermarkt und kaufe Brot und Milch. Brauchen wir auch noch Eier? Bitte schreib mir kurz eine Nachricht, danke!","q":"Was möchte Anna wissen?","opts":["Wo der Supermarkt ist","Ob sie auch Eier kaufen soll","Wann das Essen beginnt"],"ans":"Ob sie auch Eier kaufen soll","exp":"Anna asks: \u0022Brauchen wir auch noch Eier?\u0022"},{"part":"Teil 3 · Telefonansagen \u0026 Nachrichten","title":"Aufgabe 10 — Sprachschule Ansage","audio":"Guten Tag, hier ist die Sprachschule Berlin. Unser Büro ist am Samstag geschlossen. Sie erreichen uns wieder am Montag ab neun Uhr morgens. Auf Wiederhören!","q":"Wann kann man die Sprachschule wieder erreichen?","opts":["Am Samstag ab 9 Uhr","Am Sonntag ab 10 Uhr","Am Montag ab 9 Uhr"],"ans":"Am Montag ab 9 Uhr","exp":"\u0022Sie erreichen uns wieder am Montag ab neun Uhr morgens.\u0022"},{"part":"Teil 3 · Telefonansagen \u0026 Nachrichten","title":"Aufgabe 11 — Nachricht von Max","audio":"Hi! Ich stehe leider im Stau und komme zwanzig Minuten später ins Restaurant. Bestell bitte schon ein stilles Wasser für mich. Bis gleich!","q":"Warum kommt Max später?","opts":["Er ist krank","Er steht im Stau","Sein Zug hat Verspätung"],"ans":"Er steht im Stau","exp":"\u0022Ich stehe leider im Stau\u0022 (stuck in traffic)."},{"part":"Teil 3 · Telefonansagen \u0026 Nachrichten","title":"Aufgabe 12 — Hotel Rezeption","audio":"Guten Tag, hier ist das Hotel Sonne. Ihr Einzelzimmer ist ab vierzehn Uhr fertig. Das Frühstück gibt es morgen früh von sieben bis zehn Uhr im ersten Stock.","q":"Ab wann ist das Zimmer fertig?","opts":["Ab 07:00 Uhr","Ab 10:00 Uhr","Ab 14:00 Uhr"],"ans":"Ab 14:00 Uhr","exp":"\u0022Ihr Einzelzimmer ist ab vierzehn Uhr fertig.\u0022"}];</script>
+    <script src="exam_horen.js?v=2"></script>
+
+    <script src="sync_engine.js"></script>
+
+    <script>window.EXAM_LESEN_DATA = [{"part":"Teil 1 · Kurze Texte \u0026 E-Mails","passage_title":"E-Mail von Tim","passage":"Hallo Sara, morgen habe ich um 14 Uhr einen wichtigen Termin beim Arzt. Deshalb kann ich leider nicht um 15 Uhr ins Café kommen. Hast du am Freitag um 17 Uhr Zeit? Wir können dann zusammen essen gehen. Liebe Grüße, Tim","questions":[{"q":"Tim und Sara treffen sich morgen um 15 Uhr im Café.","options":["Richtig","Falsch"],"answer":"Falsch","explain":"Tim writes: \u0022Deshalb kann ich leider nicht um 15 Uhr ins Café kommen.\u0022"},{"q":"Tim schlägt ein Treffen am Freitag um 17 Uhr vor.","options":["Richtig","Falsch"],"answer":"Richtig","explain":"He asks: \u0022Hast du am Freitag um 17 Uhr Zeit?\u0022"}]},{"part":"Teil 1 · Kurze Texte \u0026 E-Mails","passage_title":"Notiz von der Sprachschule","passage":"Liebe Kursteilnehmer, unser Deutschkurs A1 beginnt am Montag nicht um 9:00 Uhr, sondern erst um 10:30 Uhr in Raum 204. Bitte bringen Sie Ihr Kursbuch und einen Stift mit. Am Nachmittag gibt es kostenlosen Tee in der Cafeteria.","questions":[{"q":"Am Montag fängt der Kurs später als gewöhnlich an.","options":["Richtig","Falsch"],"answer":"Richtig","explain":"It starts at 10:30 instead of 9:00 (\u0022nicht um 9:00 Uhr, sondern erst um 10:30 Uhr\u0022)."},{"q":"Der Tee in der Cafeteria kostet zwei Euro.","options":["Richtig","Falsch"],"answer":"Falsch","explain":"The notice says \u0022kostenlosen Tee\u0022 (free tea)."}]},{"part":"Teil 2 · Anzeigen vergleichen (A oder B)","passage_title":"Situation: Sie möchten am Samstagabend ein günstiges Zugticket nach Hamburg kaufen.","passage":"Anzeige A — Bahn-Sparpreis: Online-Tickets ab 19,90 € für alle Züge am Wochenende (Samstag \u0026 Sonntag). Buchung rund um die Uhr möglich.\n\nAnzeige B — Reisebüro Nord: Persönliche Beratung für Flugreisen nach Spanien und Italien. Öffnungszeiten: Montag bis Freitag, 9–17 Uhr.","questions":[{"q":"Welche Anzeige passt zu Ihrer Situation?","options":["Anzeige A","Anzeige B"],"answer":"Anzeige A","explain":"Anzeige A offers cheap weekend train tickets online 24\/7, while B is for flights and closed on Saturday."}]},{"part":"Teil 2 · Anzeigen vergleichen (A oder B)","passage_title":"Situation: Sie suchen eine ruhige Wohnung mit zwei Zimmern bis maximal 800 €.","passage":"Anzeige A — Zentrum-Apartment: 1 großes Zimmer direkt am Hauptbahnhof, sehr zentral, 850 € monatlich.\n\nAnzeige B — Grüne Straße: Helle 2-Zimmer-Wohnung am Park, sehr ruhig, Küche inklusive, Miete 760 € warm.","questions":[{"q":"Welche Anzeige passt zu Ihrer Suche?","options":["Anzeige A","Anzeige B"],"answer":"Anzeige B","explain":"Anzeige B has 2 rooms, is quiet by the park, and costs 760 € (under 800 €)."}]},{"part":"Teil 3 · Schilder \u0026 Hinweise","passage_title":"Schild an der Bäckerei","passage":"Bäckerei Müller: Montag–Samstag 06:30–18:00 Uhr. Sonntag geschlossen! Frische Brötchen ab 07:00 Uhr.","questions":[{"q":"Am Sonntagvormittag können Sie hier frische Brötchen kaufen.","options":["Richtig","Falsch"],"answer":"Falsch","explain":"The sign clearly states \u0022Sonntag geschlossen!\u0022 (Closed on Sunday)."}]},{"part":"Teil 3 · Schilder \u0026 Hinweise","passage_title":"Hinweis im Supermarkt","passage":"Liebe Kunden, an Kasse 1 und 2 können Sie nur mit Karte bezahlen. Barzahlung ist heute nur an Kasse 3 möglich.","questions":[{"q":"Wenn Sie bar bezahlen möchten, müssen Sie zu Kasse 3 gehen.","options":["Richtig","Falsch"],"answer":"Richtig","explain":"\u0022Barzahlung ist heute nur an Kasse 3 möglich\u0022 means cash payment is only at checkout 3."}]},{"part":"Teil 3 · Schilder \u0026 Hinweise","passage_title":"Aushang im Museum","passage":"Eintritt: Erwachsene 8 €, Studenten 4 €, Kinder unter 12 Jahren frei. Fotografieren ohne Blitz ist erlaubt.","questions":[{"q":"Studenten müssen im Museum keinen Eintritt bezahlen.","options":["Richtig","Falsch"],"answer":"Falsch","explain":"Students pay 4 € (\u0022Studenten 4 €\u0022); only children under 12 enter free."},{"q":"Man darf im Museum Fotos machen, aber ohne Blitz.","options":["Richtig","Falsch"],"answer":"Richtig","explain":"\u0022Fotografieren ohne Blitz ist erlaubt\u0022 = Taking photos without flash is allowed."}]},{"part":"Teil 3 · Schilder \u0026 Hinweise","passage_title":"Ansage am Bahnhof (Anzeigetafel)","passage":"ICE 504 nach Berlin Hbf, planmäßig 11:15 Uhr, heute ca. 15 Minuten Verspätung. Abfahrt heute von Gleis 7 statt Gleis 4.","questions":[{"q":"Der Zug nach Berlin fährt heute pünktlich von Gleis 4 ab.","options":["Richtig","Falsch"],"answer":"Falsch","explain":"The train is 15 minutes delayed and departs from platform 7 instead of 4."},{"q":"Die Reisenden müssen heute zu Gleis 7 gehen.","options":["Richtig","Falsch"],"answer":"Richtig","explain":"\u0022Abfahrt heute von Gleis 7 statt Gleis 4.\u0022"}]}];</script>
+    <script src="exam_mock.js?v=2"></script>
+
+    <script src="powerups_ux.js?v=4"></script>
+
+    <script>window.GEN2_A2_EMAILS = [{"id":"a2_complaint","title":"5. [A2] Beschwerde wegen Verspätung (Complaint)","tone":"Formal A2 (Sie)","task":"Sie haben online einen Schreibtisch bestellt, aber die Lieferung ist eine Woche zu spät und beschädigt. Schreiben Sie an den Kundenservice:","points":["Nennen Sie Ihre Bestellnummer und das Problem.","Erklären Sie, warum Sie unzufrieden sind.","Fordern Sie einen Umtausch oder eine Rückerstattung innerhalb von 5 Tagen."],"phrases":["Sehr geehrte Damen und Herren,","hiermit möchte ich mich über meine Bestellung (Nr. 4821) beschweren.","Leider kam das Paket eine Woche zu spät und der Tisch ist beschädigt.","Aus diesem Grund bitte ich Sie um einen kostenlosen Umtausch oder eine vollständige Rückerstattung.","Ich erwarte Ihre Rückmeldung bis spätestens Freitag.","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Damen und Herren,\nhiermit möchte ich mich über meine Bestellung Nr. 4821 beschweren. Obwohl ich pünktlich bezahlt habe, kam die Lieferung eine Woche zu spät an und der Schreibtisch war leider beschädigt. Deshalb bitte ich Sie um einen schnellen Umtausch oder eine Rückerstattung innerhalb von fünf Tagen.\nIch freue mich auf eine rasche Lösung.\nMit freundlichen Grüßen,\nFaisal Rakan"},{"id":"a2_apartment","title":"6. [A2] Wohnungsanfrage (Apartment Inquiry)","tone":"Formal A2 (Sie)","task":"Sie haben eine Anzeige für eine 2-Zimmer-Wohnung gesehen und möchten einen Besichtigungstermin vereinbaren:","points":["Stellen Sie sich kurz vor (Beruf, ruhiger Mieter).","Fragen Sie nach den Nebenkosten und ob ein Parkplatz frei ist.","Schlagen Sie zwei mögliche Termine für die Besichtigung vor."],"phrases":["Sehr geehrte Frau Becker,","mit großem Interesse habe ich Ihre Wohnungsanzeige gelesen.","Ich bin 30 Jahre alt, arbeite fest im Kundenservice und suche eine ruhige Wohnung.","Könnten Sie mir bitte mitteilen, wie hoch die Nebenkosten sind und ob ein Parkplatz verfügbar ist?","Hätten Sie am Donnerstag oder Samstag Zeit für eine Besichtigung?","Mit freundlichen Grüßen,"],"model":"Sehr geehrte Frau Becker,\nmit großem Interesse habe ich Ihre Anzeige für die 2-Zimmer-Wohnung gelesen. Ich arbeite fest im Kundenservice, studiere Informatik und bin ein ruhiger, zuverlässiger Mieter. Könnten Sie mir bitte sagen, wie hoch die Nebenkosten sind und ob ein Parkplatz inklusive ist? Gern würde ich die Wohnung am Donnerstag oder Samstag besichtigen.\nVielen Dank im Voraus!\nMit freundlichen Grüßen,\nFaisal Rakan"},{"id":"a2_sick_work","title":"7. [A2] Krankmeldung beim Arbeitgeber (Sick Leave)","tone":"Formal A2 (Sie)","task":"Sie haben hohes Fieber und können heute Nacht nicht zur Schicht kommen. Informieren Sie Ihren Teamleiter:","points":["Entschuldigen Sie sich für die kurzfristige Absage.","Teilen Sie mit, dass Sie heute zum Arzt gehen und die Krankschreibung senden.","Sagen Sie, wann Sie voraussichtlich wieder arbeiten können."],"phrases":["Sehr geehrter Herr Hartmann,","leider muss ich mich heute krankmelden, weil ich starkes Fieber habe.","Ich gehe heute Vormittag zum Arzt und sende Ihnen sofort die Arbeitsunfähigkeitsbescheinigung.","Voraussichtlich bin ich ab Donnerstag wieder einsatzbereit.","Entschuldigen Sie bitte die Umstände.","Mit freundlichen Grüßen,"],"model":"Sehr geehrter Herr Hartmann,\nleider muss ich mich für die heutige Schicht krankmelden, weil ich seit gestern Abend starkes Fieber habe. Ich habe bereits einen Termin beim Arzt und schicke Ihnen die Krankschreibung direkt im Anschluss per E-Mail. Voraussichtlich kann ich ab Donnerstag wieder arbeiten.\nVielen Dank für Ihr Verständnis!\nMit freundlichen Grüßen,\nFaisal Rakan"}];</script>
+    <script src="exam_gen2.js?v=1"></script>
+
+    <script>window.GEN3_SCENARIOS = [{"id":"sc_restaurant","title":"1. Im Restaurant – Falsche Bestellung","setting":"Your order arrived wrong at a restaurant in Berlin. Resolve it politely and pay.","partner":"Kellnerin (Katja)","voice":"katja","steps":[{"partner_de":"Guten Abend! Hier ist Ihr Steak mit Pommes. Guten Appetit!","partner_en":"Good evening! Here is your steak with fries. Enjoy your meal!","choices":[{"de":"Entschuldigung, da liegt leider ein Missverständnis vor. Ich hatte gegrilltes Hähnchen bestellt.","en":"Excuse me, there is a misunderstanding. I had ordered grilled chicken.","pts":2,"tag":"Best Polite German","reply_de":"Oh, das tut mir furchtbar leid! Ich bringe Ihnen sofort das Hähnchen!","tip":"Using \u0022Entschuldigung\u0022 + calm statement gets immediate polite service."},{"de":"Entschuldigung, das ist falsch. Ich habe Hähnchen bestellt.","en":"Excuse me, this is wrong. I ordered chicken.","pts":1,"tag":"Direct \u0026 Clear","reply_de":"Entschuldigung! Ich tausche es sofort aus.","tip":"Clear and acceptable, though softening with \u0022leider\u0022 sounds smoother."},{"de":"Nein! Ich esse das nicht, nimm weg!","en":"No! I do not eat this, take away!","pts":0,"tag":"Too Rude \/ Wrong Register","reply_de":"Ähm... in Ordnung, ich hole das richtige Gericht.","tip":"Avoid informal imperative \u0022nimm\u0022 with service staff; always use \u0022Sie\u0022."}]},{"partner_de":"Möchten Sie in der Zwischenzeit noch etwas trinken?","partner_en":"Would you like to drink something else in the meantime?","choices":[{"de":"Ja, ich hätte gern noch ein stilles Wasser, bitte.","en":"Yes, I would like one more still water, please.","pts":2,"tag":"Best Polite A1","reply_de":"Sehr gern, ein stilles Wasser kommt sofort!","tip":"\u0022Ich hätte gern ...\u0022 is the gold-standard polite ordering phrase."},{"de":"Ich nehme ein Wasser.","en":"I will take a water.","pts":1,"tag":"Correct (add \u0022bitte\u0022)","reply_de":"Gern, still oder mit Gas?","tip":"Grammatically right — adding \u0022bitte\u0022 makes it truly natural."},{"de":"Ich will Wasser trinken.","en":"I want to drink water.","pts":0,"tag":"Too Blunt (\u0022Ich will\u0022)","reply_de":"In Ordnung, ich bringe Ihnen ein Wasser.","tip":"Avoid \u0022Ich will\u0022 in restaurants; use \u0022Ich möchte\u0022 or \u0022Ich hätte gern\u0022."}]},{"partner_de":"Vielen Dank! Hier ist Ihre Quittung. Schönen Abend noch!","partner_en":"Thank you very much! Here is your receipt. Have a nice evening!","choices":[{"de":"Vielen Dank! Ihnen auch einen schönen Abend. Auf Wiedersehen!","en":"Thank you! A nice evening to you too. Goodbye!","pts":2,"tag":"Native-Like Formal","reply_de":"Auf Wiedersehen und bis zum nächsten Mal!","tip":"\u0022Ihnen auch!\u0022 (formal) is the exact idiomatic reply Germans love."},{"de":"Danke, tschüss!","en":"Thanks, bye!","pts":1,"tag":"Casual \u0026 Fine","reply_de":"Tschüss, schönen Abend!","tip":"Friendly and fine; \u0022Auf Wiedersehen\u0022 is slightly more formal."},{"de":"Dir auch, bis morgen!","en":"You too (informal), see you tomorrow!","pts":0,"tag":"Wrong Register (du)","reply_de":"Danke schön, auf Wiedersehen!","tip":"With a formal waiter (Sie), say \u0022Ihnen auch\u0022, not \u0022Dir auch\u0022."}]}]},{"id":"sc_station","title":"2. Am Bahnhof – Zug verpasst","setting":"You missed your train to Munich. Talk to the Deutsche Bahn clerk to find the next one.","partner":"Bahn-Mitarbeiter (Conrad)","voice":"conrad","steps":[{"partner_de":"Guten Tag! Deutsche Bahn Information. Wie kann ich Ihnen helfen?","partner_en":"Good day! Deutsche Bahn Information. How can I help you?","choices":[{"de":"Guten Tag! Ich habe meinen Zug nach München verpasst. Wann fährt der nächste Zug?","en":"Good day! I missed my train to Munich. When does the next train leave?","pts":2,"tag":"Best Structure","reply_de":"Kein Problem! Der nächste ICE fährt um 15:20 Uhr von Gleis 7 ab.","tip":"Great Perfekt (\u0022habe verpasst\u0022) + clear W-question (\u0022Wann fährt...\u0022)."},{"de":"Hallo, Zug nach München weg. Wann nächste?","en":"Hello, train to Munich gone. When next?","pts":1,"tag":"Understood but Telegraphic","reply_de":"Der nächste Zug nach München fährt um 15:20 Uhr ab.","tip":"Include the verb in Position 2 (\u0022ist weg\u0022, \u0022fährt der nächste\u0022)."},{"de":"Ich will München jetzt fahren!","en":"I want Munich now drive!","pts":0,"tag":"Missing \u0022nach\u0022 + Too Blunt","reply_de":"Bitte bleiben Sie ruhig, der nächste ICE fährt um 15:20 Uhr.","tip":"Cities always take \u0022nach\u0022 (nach München), and stay polite."}]},{"partner_de":"Haben Sie ein Flexpreis-Ticket oder ein Sparpreis-Ticket?","partner_en":"Do you have a flexible ticket or a saver ticket?","choices":[{"de":"Ich habe ein Flexpreis-Ticket. Muss ich unterwegs umsteigen?","en":"I have a flexible ticket. Do I have to transfer on the way?","pts":2,"tag":"Natural \u0026 Accurate","reply_de":"Perfekt, dann können Sie einfach einsteigen! Es ist eine direkte Verbindung.","tip":"Modal \u0022muss\u0022 in Pos 1 + infinitive \u0022umsteigen\u0022 at the end — textbook perfect!"},{"de":"Flexpreis. Direkt oder umsteigen?","en":"Flexpreis. Direct or transfer?","pts":1,"tag":"Short \u0026 Clear","reply_de":"Das ist eine direkte Verbindung von Gleis 7.","tip":"Works in a rush; full sentences score higher in speaking exams."},{"de":"Ich weiß nicht, du schaust hier.","en":"I do not know, you (informal) look here.","pts":0,"tag":"Wrong Register (du)","reply_de":"Zeigen Sie mir bitte kurz Ihre Fahrkarte.","tip":"Use \u0022Könnten Sie bitte kurz schauen?\u0022 with staff."}]}]},{"id":"sc_support","title":"3. Kundenservice – Störung melden","setting":"A customer calls your support line about a power\/service outage. Handle it professionally.","partner":"Kunde (Conrad)","voice":"conrad","steps":[{"partner_de":"Guten Abend! Bei mir zu Hause gibt es seit zehn Minuten keinen Strom!","partner_en":"Good evening! At my home there has been no electricity for ten minutes!","choices":[{"de":"Guten Abend! Es tut mir leid, das zu hören. Könnten Sie mir bitte Ihre Kundennummer nennen?","en":"Good evening! I am sorry to hear that. Could you please tell me your customer number?","pts":2,"tag":"Pro Call Center German","reply_de":"Ja natürlich, meine Nummer ist vier-acht-zwei-eins.","tip":"Empathy + polite Konjunktiv II request (\u0022Könnten Sie...\u0022)."},{"de":"Hallo, wie ist Ihre Nummer?","en":"Hello, what is your number?","pts":1,"tag":"Functional but Abrupt","reply_de":"Ähm, meine Kundennummer ist 4821.","tip":"Specifying \u0022Kundennummer\u0022 + \u0022bitte\u0022 sounds much more professional."},{"de":"Sag mir deine Nummer schnell!","en":"Tell me your (informal) number fast!","pts":0,"tag":"Unprofessional (du)","reply_de":"Wie bitte?! Ich möchte mit Ihrem Vorgesetzten sprechen!","tip":"Always use \u0022Sie\u0022 and calm tone in German customer service."}]},{"partner_de":"Wann kommt ungefähr ein Techniker vorbei?","partner_en":"Approximately when will a technician come by?","choices":[{"de":"Ich habe das Ticket direkt an unser Technikteam weitergeleitet. Sie erhalten gleich eine SMS.","en":"I forwarded the ticket directly to our tech team. You will receive an SMS shortly.","pts":2,"tag":"A2 Professional Gold","reply_de":"Super, vielen Dank für Ihre schnelle und freundliche Hilfe!","tip":"Separable Perfekt \u0022habe weitergeleitet\u0022 + formal \u0022erhalten\u0022 = Great A2 level!"},{"de":"Ein Techniker kommt bald. Bitte warten Sie.","en":"A technician is coming soon. Please wait.","pts":1,"tag":"Clear A1","reply_de":"Alles klar, danke!","tip":"Simple and completely correct A1 German."},{"de":"Ich habe keine Ahnung, vielleicht morgen.","en":"I have no idea, maybe tomorrow.","pts":0,"tag":"Unhelpful Register","reply_de":"Das ist aber gar nicht hilfreich!","tip":"Instead of \u0022keine Ahnung\u0022, say \u0022Ich prüfe das sofort für Sie.\u0022"}]}]},{"id":"sc_doctor","title":"4. Beim Arzt – Termin verschieben","setting":"You need to reschedule your appointment because of your work shift.","partner":"Praxis (Katja)","voice":"katja","steps":[{"partner_de":"Arztpraxis Dr. Weber, guten Morgen. Wie kann ich Ihnen helfen?","partner_en":"Dr. Weber clinic, good morning. How can I help you?","choices":[{"de":"Guten Morgen! Ich möchte meinen Termin am Mittwoch verschieben, weil ich arbeiten muss.","en":"Good morning! I would like to reschedule my Wednesday appointment because I have to work.","pts":2,"tag":"Perfect A2 \u0022weil\u0022","reply_de":"Kein Problem! Passt Ihnen Donnerstag um elf Uhr?","tip":"Verb-end order in \u0022weil ich arbeiten muss\u0022 is spot on!"},{"de":"Guten Morgen, ich kann am Mittwoch nicht kommen. Geht Donnerstag?","en":"Good morning, I cannot come Wednesday. Does Thursday work?","pts":1,"tag":"Clear A1","reply_de":"Ja, Donnerstag um elf Uhr ist noch frei.","tip":"Very natural and easy to remember under pressure."},{"de":"Mittwoch ich nicht komme, ich will Donnerstag.","en":"Wednesday I not come, I want Thursday.","pts":0,"tag":"Word Order Error","reply_de":"Entschuldigung, möchten Sie den Termin auf Donnerstag verschieben?","tip":"Remember Verb Position 2: \u0022Am Mittwoch kann ich nicht kommen.\u0022"}]},{"partner_de":"Alles klar, ich trage Sie für Donnerstag um 11 Uhr ein. Bringen Sie bitte Ihre Karte mit.","partner_en":"All clear, I am booking you for Thursday at 11. Please bring your card.","choices":[{"de":"Wunderbar, ich bringe meine Gesundheitskarte mit. Vielen Dank und auf Wiederhören!","en":"Wonderful, I will bring my health card. Many thanks and goodbye (phone)!","pts":2,"tag":"Native Phone Closing","reply_de":"Sehr gern! Auf Wiederhören!","tip":"On the phone, Germans say \u0022Auf Wiederhören!\u0022 instead of \u0022Auf Wiedersehen!\u0022."},{"de":"Okay, danke schön! Tschüss!","en":"Okay, thank you! Bye!","pts":1,"tag":"Polite \u0026 Simple","reply_de":"Gern geschehen, bis Donnerstag!","tip":"Polite and friendly; \u0022Auf Wiederhören\u0022 is the classic phone closing."},{"de":"Ja, bis gleich.","en":"Yes, see you in a bit.","pts":0,"tag":"Wrong Time Phrase","reply_de":"Ähm, bis Donnerstag um elf Uhr!","tip":"\u0022Bis gleich\u0022 is only for seeing someone within minutes\/hours today."}]}]}];</script>
+    <script src="exam_gen3.js?v=2"></script>
+
+    <script src="gen3_ux.js?v=6"></script>
+
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+
+    <script src="exam_gen5.js?v=1"></script>
+
+    <script src="exam_formular.js?v=1"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

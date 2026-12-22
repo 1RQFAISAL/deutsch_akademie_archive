@@ -1,0 +1,167 @@
+[
+    {
+        "id": "1",
+        "title": "German Alphabet & Umlauts (Ä, Ö, Ü, ß)",
+        "level": "A1",
+        "category": "Alphabet",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "A, B, C... Ä (like e in bed), Ö (like bird\/ir), Ü (round lips saying ee), ß (Eszett = ss).",
+        "personal_notes": "Focus on pronouncing Ü and Ö clearly without rounding too much."
+    },
+    {
+        "id": "2",
+        "title": "Numbers 0–100 (Zahlen)",
+        "level": "A1",
+        "category": "Alphabet",
+        "duration": "30",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "0 null, 1 eins, 2 zwei, 3 drei, 4 vier, 5 fünf, 6 sechs, 7 sieben, 8 acht, 9 neun, 10 zehn. 21 = einundzwanzig.",
+        "personal_notes": "Remember units come before tens from 21 upwards (ein-und-zwanzig)."
+    },
+    {
+        "id": "3",
+        "title": "Definite Articles (der, die, das)",
+        "level": "A1",
+        "category": "Grammatik",
+        "duration": "35",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Masculine: der | Feminine: die | Neuter: das | Plural (all genders): die.",
+        "personal_notes": "Always learn new nouns together with their article."
+    },
+    {
+        "id": "4",
+        "title": "Basic Greetings & Self-Introduction",
+        "level": "A1",
+        "category": "Sprechen",
+        "duration": "25",
+        "status": "Enrolled",
+        "enrolled_by": "Konrad Zuse",
+        "content": "Hallo! Guten Morgen. Ich heiße ... Ich komme aus Riad. Wie geht es Ihnen?",
+        "personal_notes": "Practice polite (Sie) vs informal (du) forms."
+    },
+    {
+        "id": "5",
+        "title": "Das Alphabet & Umlaute (Ä, Ö, Ü, ß)",
+        "level": "A1",
+        "category": "Alphabet",
+        "duration": "30",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "German has 26 standard letters + 4 special characters:\n- Ä \/ ä: pronounced like \"e\" in \"bed\" (e.g., Äpfel = apples).\n- Ö \/ ö: round lips as if saying \"o\", say \"e\" (e.g., Öl = oil, schön = nice).\n- Ü \/ ü: round lips tightly as if whistling, say \"ee\" (e.g., über = over, Tür = door).\n- ß (Eszett): sharp \"ss\" sound after long vowels (e.g., Straße = street, heißen = to be called).\nKey letter sounds: W = V (Wasser), V = F (Vater), J = Y (Ja), Z = TS (Zeit), EI = AI (eins), IE = long EE (sieben).",
+        "personal_notes": "Pay extra attention to the difference between EI (pronounced \"eye\") and IE (pronounced \"ee\") — e.g., mein vs. sieben."
+    },
+    {
+        "id": "6",
+        "title": "Die Zahlen 0–100 (Numbers)",
+        "level": "A1",
+        "category": "Alphabet",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "0 null | 1 eins | 2 zwei | 3 drei | 4 vier | 5 fünf | 6 sechs | 7 sieben | 8 acht | 9 neun | 10 zehn\n11 elf | 12 zwölf | 13 dreizehn | 14 vierzehn | 15 fünfzehn | 16 sechzehn | 17 siebzehn | 18 achtzehn | 19 neunzehn\n20 zwanzig | 30 dreißig | 40 vierzig | 50 fünfzig | 60 sechzig | 70 siebzig | 80 achtzig | 90 neunzig | 100 hundert\nRule for 21–99: [Ones] + und + [Tens] -> 21 = einundzwanzig, 34 = vierunddreißig, 89 = neunundachtzig.",
+        "personal_notes": "Notice 30 uses \"ß\" (dreißig) instead of \"z\", and 16\/17 drop the s\/en (sechzehn, siebzehn)."
+    },
+    {
+        "id": "7",
+        "title": "Personalpronomen & Verben: sein \/ haben",
+        "level": "A1",
+        "category": "Grammatik",
+        "duration": "30",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Pronouns: ich (I), du (you informal), er\/sie\/es (he\/she\/it), wir (we), ihr (you plural), sie (they), Sie (you formal).\n\nVerb SEIN (to be):\nich bin | du bist | er\/sie\/es ist | wir sind | ihr seid | sie\/Sie sind\n\nVerb HABEN (to have):\nich habe | du hast | er\/sie\/es hat | wir haben | ihr habt | sie\/Sie haben",
+        "personal_notes": "In German, the conjugated verb is ALWAYS in Position 2 in standard statements (e.g., Heute bin ich müde)."
+    },
+    {
+        "id": "8",
+        "title": "Artikel: Bestimmt (der, die, das) & Unbestimmt (ein, eine)",
+        "level": "A1",
+        "category": "Grammatik",
+        "duration": "30",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Definite Articles (The):\n- Masculine: der (der Mann, der Tisch)\n- Feminine: die (die Frau, die Lampe)\n- Neuter: das (das Kind, das Buch)\n- Plural (all genders): die (die Kinder, die Bücher)\n\nIndefinite Articles (A \/ An):\n- Masculine: ein | Feminine: eine | Neuter: ein | Plural: (no indefinite article)",
+        "personal_notes": "Never memorize a noun alone — always memorize \"der Tisch\", \"die Tür\", \"das Fenster\" as one unit."
+    },
+    {
+        "id": "9",
+        "title": "Lesetext 1: Sich vorstellen (Reading & Vocabulary)",
+        "level": "A1",
+        "category": "Lesen",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Text:\nHallo! Ich heiße Lukas und ich bin 28 Jahre alt. Ich wohne in München, aber ich komme aus Berlin. Ich arbeite als Informatiker. In meiner Freizeit lese ich gern Bücher und trinke Kaffee. Ich lerne jetzt Arabisch und Englisch.\n\nKey Vocabulary:\n- wohnen = to live\n- kommen aus = to come from\n- arbeiten als = to work as\n- in meiner Freizeit = in my free time\n- gern = gladly \/ like to",
+        "personal_notes": "Notice how \"gern\" after a verb means \"like to do\" (ich lese gern = I like reading)."
+    },
+    {
+        "id": "10",
+        "title": "Hörverständnis: Im Café bestellen (Listening & Transcript)",
+        "level": "A1",
+        "category": "Hören",
+        "duration": "20",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Dialogue Transcript:\nKellner: Guten Tag! Was möchten Sie bitte?\nGast: Guten Tag. Ich möchte einen Kaffee und ein Stück Kuchen, bitte.\nKellner: Gern. Mit Milch und Zucker?\nGast: Nur mit Milch, bitte. Was kostet das zusammen?\nKellner: Das macht zusammen 5 Euro 50.\nGast: Hier, bitte. Stimmt so!\nKellner: Vielen Dank!",
+        "personal_notes": "Useful phrase: \"Stimmt so!\" = Keep the change! Listen to slow German cafe dialogues and shadow every sentence aloud."
+    },
+    {
+        "id": "11",
+        "title": "Schreiben 1: Kurze Vorstellung & E-Mail (Writing Template)",
+        "level": "A1",
+        "category": "Schreiben",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Template 1 (Self-Introduction):\nHallo! Mein Name ist [Name]. Ich bin [Alter] Jahre alt. Ich komme aus Saudi-Arabien und wohne in Riad. Ich spreche Arabisch, Englisch und ein bisschen Deutsch.\n\nTemplate 2 (Informal Message):\nHallo [Name],\nwie geht es dir? Mir geht es gut. Hast du am Freitag Zeit? Wir können zusammen Kaffee trinken.\nViele Grüße,\n[Dein Name]",
+        "personal_notes": "Remember: Nouns in German ALWAYS start with a CAPITAL letter (Name, Jahre, Kaffee, Zeit)."
+    },
+    {
+        "id": "12",
+        "title": "Sprechen 1: Alltag & Begrüßungen (Daily Conversation)",
+        "level": "A1",
+        "category": "Sprechen",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Greetings:\n- Guten Morgen (Good morning) | Guten Tag (Good day) | Guten Abend (Good evening)\n- Wie geht es Ihnen? (How are you? - formal) \/ Wie geht es dir? (informal)\n- Mir geht es gut, danke. Und dir?\n\nEssential Survival Phrases:\n- Entschuldigung! (Excuse me!)\n- Ich verstehe nicht. (I do not understand.)\n- Können Sie das bitte wiederholen? (Can you repeat that please?)\n- Wie heißt das auf Deutsch? (What is that called in German?)",
+        "personal_notes": "Practice speaking these out loud for 5 minutes at the end of every study session."
+    },
+    {
+        "id": "13",
+        "title": "Hören 1: Im Café bestellen (Listening & Dialogue)",
+        "level": "A1",
+        "category": "Hören",
+        "duration": "20",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Kellner: Guten Tag! Was möchten Sie bitte?\nGast: Guten Tag. Ich möchte einen Kaffee und ein Stück Kuchen, bitte.\nKellner: Gern. Mit Milch und Zucker?\nGast: Nur mit Milch, bitte. Was kostet das zusammen?\nKellner: Das macht zusammen 5 Euro 50.\nGast: Hier, bitte. Stimmt so!\nKellner: Vielen Dank!",
+        "personal_notes": "Listen first without looking at the text, then shadow each sentence out loud."
+    },
+    {
+        "id": "14",
+        "title": "Schreiben 1: Kurze Vorstellung & E-Mail",
+        "level": "A1",
+        "category": "Schreiben",
+        "duration": "25",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "Hallo! Mein Name ist [Name]. Ich komme aus Riad und studiere Informatik.\n\nKurze Nachricht:\nHallo [Name],\nwie geht es dir? Hast du am Freitag Zeit für einen Kaffee?\nViele Grüße,\n[Name]",
+        "personal_notes": "Capitalize all nouns (Name, Kaffee, Zeit) and keep sentences short and clear."
+    },
+    {
+        "id": "15",
+        "title": "Sprechen 1: Begrüßung & Alltagssätze",
+        "level": "A1",
+        "category": "Sprechen",
+        "duration": "20",
+        "status": "Available",
+        "enrolled_by": null,
+        "content": "- Guten Morgen \/ Guten Tag \/ Guten Abend\n- Wie geht es dir? \/ Mir geht es gut, danke.\n- Entschuldigung, ich verstehe das nicht.\n- Können Sie das bitte wiederholen?\n- Wie heißt das auf Deutsch?",
+        "personal_notes": "Say every phrase out loud for 5 minutes; focus on clear vowels and polite tone."
+    }
+]

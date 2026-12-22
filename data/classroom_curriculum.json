@@ -1,0 +1,3098 @@
+{
+  "syllabus": [
+    {
+      "day": 1,
+      "level": "A1",
+      "title_de": "Begrüßung & Aussprache",
+      "title_en": "Greetings, Introductions & Core Sounds"
+    },
+    {
+      "day": 2,
+      "level": "A1",
+      "title_de": "Pronomen & das Verb 'sein'",
+      "title_en": "Personal Pronouns & 'sein' (to be)"
+    },
+    {
+      "day": 3,
+      "level": "A1",
+      "title_de": "Zahlen 0–100, Alter & 'haben'",
+      "title_en": "Numbers 0–100, Age & 'haben' (to have)"
+    },
+    {
+      "day": 4,
+      "level": "A1",
+      "title_de": "Artikel: der, die, das & ein/kein",
+      "title_en": "Definite, Indefinite Articles & 'kein'"
+    },
+    {
+      "day": 5,
+      "level": "A1",
+      "title_de": "Regelmäßige Verben im Präsens",
+      "title_en": "Regular Verbs in Present Tense"
+    },
+    {
+      "day": 6,
+      "level": "A1",
+      "title_de": "W-Fragen & Satzbau (Position 2)",
+      "title_en": "W-Questions & Verb Position 2"
+    },
+    {
+      "day": 7,
+      "level": "A1",
+      "title_de": "Im Café & Restaurant bestellen",
+      "title_en": "Ordering Food, Drinks & Paying"
+    },
+    {
+      "day": 8,
+      "level": "A1",
+      "title_de": "Der Akkusativ (der → den)",
+      "title_en": "Direct Object Case (Akkusativ)"
+    },
+    {
+      "day": 9,
+      "level": "A1",
+      "title_de": "Uhrzeit, Wochentage & Trennbare Verben",
+      "title_en": "Telling Time, Days & Separable Verbs"
+    },
+    {
+      "day": 10,
+      "level": "A1",
+      "title_de": "Familie, Hobbys & 'können'",
+      "title_en": "Family, Hobbies & Modal Verb 'können'"
+    },
+    {
+      "day": 11,
+      "level": "A1",
+      "title_de": "Im Supermarkt & Lebensmittel",
+      "title_en": "Supermarket, Groceries & Quantities"
+    },
+    {
+      "day": 12,
+      "level": "A1",
+      "title_de": "Wohnung & Möbel",
+      "title_en": "Apartment, Rooms & Furniture"
+    },
+    {
+      "day": 13,
+      "level": "A1",
+      "title_de": "Modalverben: müssen, wollen, dürfen",
+      "title_en": "Modal Verbs: Must, Want & Allowed"
+    },
+    {
+      "day": 14,
+      "level": "A1",
+      "title_de": "Wegbeschreibung & Verkehrsmittel",
+      "title_en": "Directions & Public Transport"
+    },
+    {
+      "day": 15,
+      "level": "A1",
+      "title_de": "Termin vereinbaren & Kalender",
+      "title_en": "Booking Appointments, Dates & Months"
+    },
+    {
+      "day": 16,
+      "level": "A1",
+      "title_de": "Kleidung, Farben & Einkaufen",
+      "title_en": "Clothes, Colors & Shopping"
+    },
+    {
+      "day": 17,
+      "level": "A1",
+      "title_de": "Körper & Beim Arzt",
+      "title_en": "Body Parts & Describing Symptoms"
+    },
+    {
+      "day": 18,
+      "level": "A1",
+      "title_de": "Wetter & Jahreszeiten",
+      "title_en": "Weather & Seasons"
+    },
+    {
+      "day": 19,
+      "level": "A1",
+      "title_de": "Präteritum von 'sein' und 'haben'",
+      "title_en": "Simple Past: war & hatte"
+    },
+    {
+      "day": 20,
+      "level": "A1",
+      "title_de": "Perfekt mit 'haben'",
+      "title_en": "Conversational Past with 'haben'"
+    },
+    {
+      "day": 21,
+      "level": "A1",
+      "title_de": "Perfekt mit 'sein'",
+      "title_en": "Conversational Past with 'sein' (Motion)"
+    },
+    {
+      "day": 22,
+      "level": "A1",
+      "title_de": "Negation: nicht vs. kein",
+      "title_en": "Complete Negation Rules"
+    },
+    {
+      "day": 23,
+      "level": "A1",
+      "title_de": "Possessivartikel (mein, dein, sein, ihr)",
+      "title_en": "Possessive Determiners"
+    },
+    {
+      "day": 24,
+      "level": "A1",
+      "title_de": "Imperativ (du, ihr, Sie)",
+      "title_en": "Commands & Polite Requests"
+    },
+    {
+      "day": 25,
+      "level": "A1",
+      "title_de": "Ortspräpositionen mit Dativ",
+      "title_en": "Location Prepositions with Dativ"
+    },
+    {
+      "day": 26,
+      "level": "A1",
+      "title_de": "Zeitpräpositionen (am, um, im)",
+      "title_en": "Time Prepositions"
+    },
+    {
+      "day": 27,
+      "level": "A1",
+      "title_de": "Berufe & Arbeitsalltag",
+      "title_en": "Jobs & Everyday Work Routine"
+    },
+    {
+      "day": 28,
+      "level": "A1",
+      "title_de": "Reisen, Hotel & Bahnhof",
+      "title_en": "Travel, Hotels & Train Stations"
+    },
+    {
+      "day": 29,
+      "level": "A1",
+      "title_de": "Formulare & Kurze E-Mails (A1)",
+      "title_en": "Official Forms & Short A1 Emails"
+    },
+    {
+      "day": 30,
+      "level": "A1",
+      "title_de": "A1 Gesamt-Wiederholung",
+      "title_en": "Comprehensive A1 Review & Check"
+    },
+    {
+      "day": 31,
+      "level": "A2",
+      "title_de": "Nebensätze mit 'weil' und 'dass'",
+      "title_en": "Subordinate Clauses: weil & dass"
+    },
+    {
+      "day": 32,
+      "level": "A2",
+      "title_de": "Dativ-Verben",
+      "title_en": "Core Dativ Verbs (helfen, danken, gefallen)"
+    },
+    {
+      "day": 33,
+      "level": "A2",
+      "title_de": "Wechselpräpositionen (Wo? vs. Wohin?)",
+      "title_en": "Two-Way Prepositions (Static vs. Motion)"
+    },
+    {
+      "day": 34,
+      "level": "A2",
+      "title_de": "Reflexive Verben im Alltag",
+      "title_en": "Everyday Reflexive Verbs"
+    },
+    {
+      "day": 35,
+      "level": "A2",
+      "title_de": "Komparativ & Superlativ",
+      "title_en": "Comparisons & Superlatives"
+    },
+    {
+      "day": 36,
+      "level": "A2",
+      "title_de": "Modalverben im Präteritum",
+      "title_en": "Past Modal Verbs (konnte, musste, wollte)"
+    },
+    {
+      "day": 37,
+      "level": "A2",
+      "title_de": "Nebensätze mit 'wenn' und 'als'",
+      "title_en": "Using 'wenn' vs. 'als'"
+    },
+    {
+      "day": 38,
+      "level": "A2",
+      "title_de": "Konjunktiv II für Höflichkeit",
+      "title_en": "Polite Requests (könnte, würde, hätte)"
+    },
+    {
+      "day": 39,
+      "level": "A2",
+      "title_de": "Adjektivendungen nach 'der/die/das'",
+      "title_en": "Adjective Endings after Definite Articles"
+    },
+    {
+      "day": 40,
+      "level": "A2",
+      "title_de": "Adjektivendungen nach 'ein/eine'",
+      "title_en": "Adjective Endings after Indefinite Articles"
+    },
+    {
+      "day": 41,
+      "level": "A2",
+      "title_de": "Verben mit Präpositionen",
+      "title_en": "Verbs with Fixed Prepositions"
+    },
+    {
+      "day": 42,
+      "level": "A2",
+      "title_de": "Wohnungssuche & Anzeigen",
+      "title_en": "Apartment Hunting & Ads"
+    },
+    {
+      "day": 43,
+      "level": "A2",
+      "title_de": "Gesundheit, Sport & Ernährung",
+      "title_en": "Health, Fitness & Nutrition"
+    },
+    {
+      "day": 44,
+      "level": "A2",
+      "title_de": "Medien, Technik & Internet",
+      "title_en": "Media, Tech & Internet"
+    },
+    {
+      "day": 45,
+      "level": "A2",
+      "title_de": "Deshalb, trotzdem & obwohl",
+      "title_en": "Cause & Contrast Connectors"
+    },
+    {
+      "day": 46,
+      "level": "A2",
+      "title_de": "Indirekte Fragen (ob & W-Wort)",
+      "title_en": "Polite Indirect Questions"
+    },
+    {
+      "day": 47,
+      "level": "A2",
+      "title_de": "Relativsätze (Nom & Akk)",
+      "title_en": "Basic Relative Clauses"
+    },
+    {
+      "day": 48,
+      "level": "A2",
+      "title_de": "Passiv im Präsens",
+      "title_en": "Introduction to Present Passive"
+    },
+    {
+      "day": 49,
+      "level": "A2",
+      "title_de": "Bank, Post & Behörden",
+      "title_en": "Bank, Post Office & Formal Services"
+    },
+    {
+      "day": 50,
+      "level": "A2",
+      "title_de": "Einladungen, Feste & Kultur",
+      "title_en": "Invitations, Events & German Culture"
+    },
+    {
+      "day": 51,
+      "level": "A2",
+      "title_de": "Beruf, Bewerbung & Lebenslauf",
+      "title_en": "Career, Applications & CV"
+    },
+    {
+      "day": 52,
+      "level": "A2",
+      "title_de": "Urlaub & Beschwerden",
+      "title_en": "Vacations & Polite Complaints"
+    },
+    {
+      "day": 53,
+      "level": "A2",
+      "title_de": "Umwelt, Stadt vs. Land",
+      "title_en": "Environment, City vs. Countryside"
+    },
+    {
+      "day": 54,
+      "level": "A2",
+      "title_de": "Meinung sagen & Diskutieren",
+      "title_en": "Giving Opinions & Agreeing/Disagreeing"
+    },
+    {
+      "day": 55,
+      "level": "A2",
+      "title_de": "Bildbeschreibung & Geschichten",
+      "title_en": "Describing Pictures & Telling Stories"
+    },
+    {
+      "day": 56,
+      "level": "A2",
+      "title_de": "Gemeinsam planen (Goethe A2)",
+      "title_en": "Planning Together (Speaking Task)"
+    },
+    {
+      "day": 57,
+      "level": "A2",
+      "title_de": "Formelle & Informelle E-Mails (A2)",
+      "title_en": "Formal & Informal A2 Emails"
+    },
+    {
+      "day": 58,
+      "level": "A2",
+      "title_de": "Hörverstehen: Ansagen & Radio",
+      "title_en": "Listening: Announcements & Radio"
+    },
+    {
+      "day": 59,
+      "level": "A2",
+      "title_de": "Typische A2-Fehler vermeiden",
+      "title_en": "Avoiding Common A2 Pitfalls"
+    },
+    {
+      "day": 60,
+      "level": "A2",
+      "title_de": "A2 Abschlussprüfung",
+      "title_en": "Final A2 Mastery Check"
+    }
+  ],
+  "days": {
+    "1": {
+      "day": 1,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Hallo! Begrüßung & Aussprache",
+      "title_en": "Greetings, Introductions & Core German Sounds",
+      "doctor_intro_de": "Hallo und herzlich willkommen! Heute ist dein erster Tag auf Deutsch. Wir lernen Begrüßungen und stellen uns vor.",
+      "doctor_intro_en": "Welcome to Day 1! Today you will master time-of-day greetings, introducing yourself, and 3 golden German pronunciation rules.",
+      "visual_board": {
+        "heading": "Daily Greetings Map & Core Pronunciation",
+        "blocks": [
+          {
+            "icon": "🌅",
+            "de": "Guten Morgen",
+            "sub": "06:00 – 11:00",
+            "en": "Good morning",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "☀️",
+            "de": "Guten Tag",
+            "sub": "11:00 – 18:00",
+            "en": "Good day / Hello",
+            "color": "#266039"
+          },
+          {
+            "icon": "🌙",
+            "de": "Guten Abend",
+            "sub": "18:00 – 22:00",
+            "en": "Good evening",
+            "color": "#693899"
+          },
+          {
+            "icon": "👋",
+            "de": "Tschüss / Auf Wiedersehen",
+            "sub": "Informal / Formal",
+            "en": "Bye / Goodbye",
+            "color": "#8c2335"
+          }
+        ],
+        "rule_en": "Golden Sound Rule: 'ei' always sounds like 'eye' (heiße), 'ie' sounds like long 'ee' (wie), and German 'w' sounds like English 'v' (wie, Wasser)."
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "Guten Morgen",
+          "en": "Good morning",
+          "icon": "🌅",
+          "ex": "Guten Morgen! Wie geht es dir?"
+        },
+        {
+          "art": "",
+          "de": "Ich heiße ...",
+          "en": "My name is ...",
+          "icon": "🪪",
+          "ex": "Hallo, ich heiße Lukas."
+        },
+        {
+          "art": "",
+          "de": "Wie geht es dir?",
+          "en": "How are you? (informal)",
+          "icon": "😊",
+          "ex": "Hallo Anna, wie geht es dir?"
+        },
+        {
+          "art": "",
+          "de": "Mir geht es gut",
+          "en": "I am doing well",
+          "icon": "👍",
+          "ex": "Danke, mir geht es sehr gut!"
+        },
+        {
+          "art": "",
+          "de": "Vielen Dank",
+          "en": "Thank you very much",
+          "icon": "🙏",
+          "ex": "Vielen Dank für deine Hilfe!"
+        },
+        {
+          "art": "",
+          "de": "Auf Wiedersehen",
+          "en": "Goodbye (formal)",
+          "icon": "🤝",
+          "ex": "Auf Wiedersehen, Frau Weber!"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d1_l1",
+          "audio": "Guten Morgen! Ich heiße Anna. Wie heißt du?",
+          "q_en": "Which greeting did Anna use?",
+          "opts": [
+            "Guten Morgen",
+            "Guten Abend",
+            "Gute Nacht"
+          ],
+          "ans": "Guten Morgen",
+          "exp": "She opened with 'Guten Morgen' (Good morning)."
+        },
+        {
+          "id": "d1_l2",
+          "audio": "Hallo Lukas, wie geht es dir? Danke, mir geht es sehr gut!",
+          "q_en": "How is Lukas doing?",
+          "opts": [
+            "Very well",
+            "Tired",
+            "Sick"
+          ],
+          "ans": "Very well",
+          "exp": "He replied: 'mir geht es sehr gut' (I'm doing very well)."
+        },
+        {
+          "id": "d1_l3",
+          "audio": "Vielen Dank und auf Wiedersehen, Herr Müller!",
+          "q_en": "Is this exchange formal or informal?",
+          "opts": [
+            "Formal",
+            "Informal between close friends",
+            "Talking to a small child"
+          ],
+          "ans": "Formal",
+          "exp": "'Auf Wiedersehen' and 'Herr Müller' are formal expressions."
+        }
+      ],
+      "reading": {
+        "title": "Erster Tag im Kurs (First Day in Class)",
+        "lines": [
+          {
+            "de": "Guten Morgen! Ich heiße Lukas.",
+            "en": "Good morning! My name is Lukas."
+          },
+          {
+            "de": "Hallo Lukas! Ich heiße Sara. Wie geht es dir?",
+            "en": "Hello Lukas! My name is Sara. How are you?"
+          },
+          {
+            "de": "Danke, mir geht es gut. Und dir?",
+            "en": "Thanks, I am doing well. And you?"
+          },
+          {
+            "de": "Mir geht es auch sehr gut! Bis morgen, tschüss!",
+            "en": "I am also doing very well! See you tomorrow, bye!"
+          }
+        ],
+        "questions": [
+          {
+            "id": "d1_r1",
+            "q_en": "What time of day does this conversation happen?",
+            "opts": [
+              "In the morning",
+              "In the evening",
+              "At midnight"
+            ],
+            "ans": "In the morning",
+            "exp": "Lukas starts with 'Guten Morgen'."
+          },
+          {
+            "id": "d1_r2",
+            "q_en": "How is Sara feeling?",
+            "opts": [
+              "Very well",
+              "Not well",
+              "Not mentioned"
+            ],
+            "ans": "Very well",
+            "exp": "She says: 'Mir geht es auch sehr gut!'"
+          },
+          {
+            "id": "d1_r3",
+            "q_en": "When will they see each other again?",
+            "opts": [
+              "Tomorrow (morgen)",
+              "Next week",
+              "Tonight"
+            ],
+            "ans": "Tomorrow (morgen)",
+            "exp": "She ends with 'Bis morgen' (See you tomorrow)."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d1_w1",
+          "type": "dictation",
+          "prompt_en": "Listen and type the German greeting you hear:",
+          "audio": "Guten Morgen",
+          "accept": [
+            "guten morgen",
+            "guten morgen!"
+          ],
+          "show": "Guten Morgen",
+          "exp": "Spelled: Guten Morgen (Good morning)."
+        },
+        {
+          "id": "d1_w2",
+          "type": "fill",
+          "prompt_en": "Complete the introduction: Ich ___ Sara.",
+          "audio": "Ich heiße Sara.",
+          "accept": [
+            "heiße",
+            "heisse"
+          ],
+          "show": "heiße",
+          "exp": "With 'ich', use 'heiße' (or 'heisse')."
+        },
+        {
+          "id": "d1_w3",
+          "type": "translate",
+          "prompt_en": "Write in German: 'Thank you very much'",
+          "audio": "Vielen Dank",
+          "accept": [
+            "vielen dank",
+            "vielen dank!",
+            "danke schön",
+            "danke schoen"
+          ],
+          "show": "Vielen Dank",
+          "exp": "'Vielen Dank' or 'Danke schön' means thank you very much."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d1_s1",
+          "de": "Guten Morgen! Ich heiße Lukas.",
+          "en": "Good morning! My name is Lukas."
+        },
+        {
+          "id": "d1_s2",
+          "de": "Wie geht es dir?",
+          "en": "How are you?"
+        },
+        {
+          "id": "d1_s3",
+          "de": "Danke, mir geht es gut!",
+          "en": "Thanks, I am doing well!"
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d1_f1",
+          "q_en": "How do you ask a friend for their name in German?",
+          "opts": [
+            "Wie heißt du?",
+            "Guten Abend!",
+            "Auf Wiedersehen"
+          ],
+          "ans": "Wie heißt du?",
+          "audio": "Wie heißt du?",
+          "exp": "'Wie heißt du?' = What is your name?"
+        },
+        {
+          "id": "d1_f2",
+          "q_en": "How is 'ei' pronounced in 'heißen'?",
+          "opts": [
+            "Like 'eye'",
+            "Like long 'ee'",
+            "Like 'oo'"
+          ],
+          "ans": "Like 'eye'",
+          "audio": "heißen",
+          "exp": "German 'ei' is always pronounced like English 'eye'."
+        },
+        {
+          "id": "d1_f3",
+          "q_en": "What is a natural reply to 'Wie geht es dir?'",
+          "opts": [
+            "Danke, mir geht es gut.",
+            "Ich heiße Anna.",
+            "Guten Morgen."
+          ],
+          "ans": "Danke, mir geht es gut.",
+          "audio": "Danke, mir geht es gut.",
+          "exp": "'Danke, mir geht es gut' = Thanks, I'm doing well."
+        }
+      ]
+    },
+    "2": {
+      "day": 2,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Pronomen & das Verb 'sein'",
+      "title_en": "Personal Pronouns & the Verb 'sein' (to be)",
+      "doctor_intro_de": "Willkommen zurück! Heute lernen wir das wichtigste Verb im Deutschen: sein — ich bin, du bist, er ist.",
+      "doctor_intro_en": "Welcome back for Day 2! Today you will master the most essential verb in German: 'sein' (to be) with every pronoun.",
+      "visual_board": {
+        "heading": "Conjugation Map of 'sein' (to be)",
+        "blocks": [
+          {
+            "icon": "🙋",
+            "de": "ich bin",
+            "sub": "1st person singular",
+            "en": "I am",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "👉",
+            "de": "du bist",
+            "sub": "2nd person informal",
+            "en": "you are",
+            "color": "#266039"
+          },
+          {
+            "icon": "👤",
+            "de": "er / sie / es ist",
+            "sub": "3rd person singular",
+            "en": "he / she / it is",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "👥",
+            "de": "wir / sie / Sie sind",
+            "sub": "we / they / formal You",
+            "en": "are (plural & formal)",
+            "color": "#693899"
+          }
+        ],
+        "rule_en": "Key tip: Capital 'Sie' (formal You) always takes 'sind', just like 'wir' (we). Informal plural 'ihr' (you guys) takes 'seid'."
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "ich bin",
+          "en": "I am",
+          "icon": "🙋",
+          "ex": "Ich bin Student und ich bin motiviert."
+        },
+        {
+          "art": "",
+          "de": "du bist",
+          "en": "you are",
+          "icon": "👉",
+          "ex": "Du bist sehr freundlich!"
+        },
+        {
+          "art": "",
+          "de": "er / sie ist",
+          "en": "he / she is",
+          "icon": "👤",
+          "ex": "Er ist Arzt. Sie ist Lehrerin."
+        },
+        {
+          "art": "",
+          "de": "wir sind",
+          "en": "we are",
+          "icon": "👥",
+          "ex": "Wir sind aus Deutschland."
+        },
+        {
+          "art": "",
+          "de": "müde",
+          "en": "tired",
+          "icon": "😴",
+          "ex": "Heute bin ich ein bisschen müde."
+        },
+        {
+          "art": "",
+          "de": "fertig",
+          "en": "ready / finished",
+          "icon": "✅",
+          "ex": "Bist du fertig? Ja, ich bin fertig!"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d2_l1",
+          "audio": "Hallo! Ich bin Omar und ich bin Informatiker.",
+          "q_en": "What is Omar's profession?",
+          "opts": [
+            "Computer scientist / IT specialist",
+            "Doctor",
+            "Chef"
+          ],
+          "ans": "Computer scientist / IT specialist",
+          "exp": "'Informatiker' means computer scientist / IT specialist."
+        },
+        {
+          "id": "d2_l2",
+          "audio": "Wir sind heute in Berlin. Das Wetter ist super!",
+          "q_en": "Where are they today?",
+          "opts": [
+            "In Berlin",
+            "In Munich",
+            "In London"
+          ],
+          "ans": "In Berlin",
+          "exp": "He said: 'Wir sind heute in Berlin.'"
+        },
+        {
+          "id": "d2_l3",
+          "audio": "Entschuldigung, sind Sie Frau Klein? Ja, das bin ich.",
+          "q_en": "Which form of 'you' did the speaker use?",
+          "opts": [
+            "Formal (Sie sind)",
+            "Informal (du bist)",
+            "Plural informal (ihr seid)"
+          ],
+          "ans": "Formal (Sie sind)",
+          "exp": "He asked 'Sind Sie Frau Klein?' using formal 'Sie'."
+        }
+      ],
+      "reading": {
+        "title": "Meine Freunde (My Friends)",
+        "lines": [
+          {
+            "de": "Ich bin Tariq. Ich bin Student.",
+            "en": "I am Tariq. I am a university student."
+          },
+          {
+            "de": "Das ist mein Freund Max. Er ist Lehrer.",
+            "en": "This is my friend Max. He is a teacher."
+          },
+          {
+            "de": "Das ist Lisa. Sie ist Ärztin in München.",
+            "en": "This is Lisa. She is a doctor in Munich."
+          },
+          {
+            "de": "Wir sind gute Freunde und wir sind immer pünktlich.",
+            "en": "We are good friends and we are always punctual."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d2_r1",
+            "q_en": "What is Max's job?",
+            "opts": [
+              "Teacher (Lehrer)",
+              "Doctor",
+              "Student"
+            ],
+            "ans": "Teacher (Lehrer)",
+            "exp": "The text says: 'Er ist Lehrer.'"
+          },
+          {
+            "id": "d2_r2",
+            "q_en": "Where does Lisa work?",
+            "opts": [
+              "In Munich",
+              "In Berlin",
+              "In Vienna"
+            ],
+            "ans": "In Munich",
+            "exp": "The text says: 'Sie ist Ärztin in München.'"
+          },
+          {
+            "id": "d2_r3",
+            "q_en": "Which form of 'sein' is used with 'Wir'?",
+            "opts": [
+              "sind",
+              "bist",
+              "seid"
+            ],
+            "ans": "sind",
+            "exp": "'Wir sind' = We are."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d2_w1",
+          "type": "fill",
+          "prompt_en": "Fill in the correct form of 'sein': Du ___ mein Freund.",
+          "audio": "Du bist mein Freund.",
+          "accept": [
+            "bist"
+          ],
+          "show": "bist",
+          "exp": "'du' always pairs with 'bist'."
+        },
+        {
+          "id": "d2_w2",
+          "type": "fill",
+          "prompt_en": "Fill in the correct form of 'sein': Wir ___ aus Riad.",
+          "audio": "Wir sind aus Riad.",
+          "accept": [
+            "sind"
+          ],
+          "show": "sind",
+          "exp": "'wir' always pairs with 'sind'."
+        },
+        {
+          "id": "d2_w3",
+          "type": "dictation",
+          "prompt_en": "Listen and type the short German sentence:",
+          "audio": "Ich bin müde.",
+          "accept": [
+            "ich bin müde",
+            "ich bin müde.",
+            "ich bin muede",
+            "ich bin muede."
+          ],
+          "show": "Ich bin müde.",
+          "exp": "'Ich bin müde' = I am tired."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d2_s1",
+          "de": "Ich bin Student und ich bin motiviert.",
+          "en": "I am a student and I am motivated."
+        },
+        {
+          "id": "d2_s2",
+          "de": "Bist du heute fertig?",
+          "en": "Are you ready today?"
+        },
+        {
+          "id": "d2_s3",
+          "de": "Wir sind gute Freunde.",
+          "en": "We are good friends."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d2_f1",
+          "q_en": "Choose the correct form: ___ Sie Herr Weber?",
+          "opts": [
+            "Sind",
+            "Bist",
+            "Ist"
+          ],
+          "ans": "Sind",
+          "audio": "Sind Sie Herr Weber?",
+          "exp": "Formal 'Sie' always takes 'Sind'."
+        },
+        {
+          "id": "d2_f2",
+          "q_en": "Choose the correct form: Anna ___ heute sehr müde.",
+          "opts": [
+            "ist",
+            "bin",
+            "sind"
+          ],
+          "ans": "ist",
+          "audio": "Anna ist heute sehr müde.",
+          "exp": "Anna = sie (she), which takes 'ist'."
+        },
+        {
+          "id": "d2_f3",
+          "q_en": "What does 'fertig' mean?",
+          "opts": [
+            "ready / finished",
+            "tired",
+            "hungry"
+          ],
+          "ans": "ready / finished",
+          "audio": "fertig",
+          "exp": "'fertig' means ready or done."
+        }
+      ]
+    },
+    "3": {
+      "day": 3,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Zahlen 0–100, Alter & das Verb 'haben'",
+      "title_en": "Numbers 0–100, Age & the Verb 'haben' (to have)",
+      "doctor_intro_de": "Super gemacht bis jetzt! Heute lernst du die Zahlen bis hundert und das zweite wichtige Verb: haben.",
+      "doctor_intro_en": "Great work so far! Today you will learn German numbers up to 100 (including the flipped ones-first rule) and the verb 'haben'.",
+      "visual_board": {
+        "heading": "German Number Logic + 'haben' (to have)",
+        "blocks": [
+          {
+            "icon": "🔢",
+            "de": "1–12",
+            "sub": "eins, zwei, drei ... zwölf",
+            "en": "Core base numbers",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "🔄",
+            "de": "21 = ein-und-zwanzig",
+            "sub": "1 + and + 20",
+            "en": "Say ONES before TENS!",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "💼",
+            "de": "ich habe / du hast",
+            "sub": "Note: 'du hast' drops 'b'",
+            "en": "I have / you have",
+            "color": "#266039"
+          },
+          {
+            "icon": "👤",
+            "de": "er hat / wir haben",
+            "sub": "Note: 'er hat' drops 'b'",
+            "en": "he has / we have",
+            "color": "#693899"
+          }
+        ],
+        "rule_en": "Golden Rule: Numbers 21–99 are read Ones + und + Tens (35 = fünfunddreißig). In 'haben', 'du hast' and 'er/sie/es hat' drop the 'b'!"
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "zwanzig (20)",
+          "en": "twenty",
+          "icon": "2️⃣",
+          "ex": "Das Buch kostet zwanzig Euro."
+        },
+        {
+          "art": "",
+          "de": "dreißig (30)",
+          "en": "thirty",
+          "icon": "3️⃣",
+          "ex": "Ich bin dreißig Jahre alt."
+        },
+        {
+          "art": "",
+          "de": "fünfundzwanzig (25)",
+          "en": "twenty-five",
+          "icon": "🔄",
+          "ex": "Sie ist fünfundzwanzig Jahre alt."
+        },
+        {
+          "art": "",
+          "de": "Wie alt bist du?",
+          "en": "How old are you?",
+          "icon": "🎂",
+          "ex": "Wie alt bist du? Ich bin dreißig."
+        },
+        {
+          "art": "die",
+          "de": "die Telefonnummer",
+          "en": "phone number",
+          "icon": "📱",
+          "ex": "Wie ist deine Telefonnummer?"
+        },
+        {
+          "art": "",
+          "de": "ich habe Zeit",
+          "en": "I have time",
+          "icon": "⏱️",
+          "ex": "Hast du heute Zeit? Ja, ich habe Zeit."
+        }
+      ],
+      "listen": [
+        {
+          "id": "d3_l1",
+          "audio": "Ich bin dreißig Jahre alt und ich habe ein Auto.",
+          "q_en": "How old is the speaker?",
+          "opts": [
+            "30 years old",
+            "20 years old",
+            "13 years old"
+          ],
+          "ans": "30 years old",
+          "exp": "'dreißig' = 30."
+        },
+        {
+          "id": "d3_l2",
+          "audio": "Der Kaffee kostet vier Euro fünfzig.",
+          "q_en": "How much is the coffee?",
+          "opts": [
+            "4.50 €",
+            "5.40 €",
+            "14.50 €"
+          ],
+          "ans": "4.50 €",
+          "exp": "'vier Euro fünfzig' = 4.50 euros."
+        },
+        {
+          "id": "d3_l3",
+          "audio": "Meine Hausnummer ist zweiundvierzig.",
+          "q_en": "What is the house number?",
+          "opts": [
+            "42",
+            "24",
+            "32"
+          ],
+          "ans": "42",
+          "exp": "zwei (2) + und + vierzig (40) = 42."
+        }
+      ],
+      "reading": {
+        "title": "Kontakt & Daten (Contact Details)",
+        "lines": [
+          {
+            "de": "Hallo! Ich bin Karim und ich bin dreißig Jahre alt.",
+            "en": "Hello! I am Karim and I am thirty years old."
+          },
+          {
+            "de": "Ich habe eine Schwester. Sie ist zweiundzwanzig Jahre alt.",
+            "en": "I have a sister. She is twenty-two years old."
+          },
+          {
+            "de": "Hast du heute um vierzehn Uhr Zeit?",
+            "en": "Do you have time today at 14:00 (2 PM)?"
+          },
+          {
+            "de": "Ja, ich habe Zeit! Meine Nummer ist 0176 55 30.",
+            "en": "Yes, I have time! My number is 0176 55 30."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d3_r1",
+            "q_en": "How old is Karim's sister?",
+            "opts": [
+              "22",
+              "32",
+              "12"
+            ],
+            "ans": "22",
+            "exp": "'zweiundzwanzig' = 22."
+          },
+          {
+            "id": "d3_r2",
+            "q_en": "At what hour is the meeting?",
+            "opts": [
+              "14:00",
+              "16:00",
+              "04:00"
+            ],
+            "ans": "14:00",
+            "exp": "'vierzehn Uhr' = 14:00."
+          },
+          {
+            "id": "d3_r3",
+            "q_en": "Which form of 'haben' is used with 'du'?",
+            "opts": [
+              "Hast",
+              "Habst",
+              "Hat"
+            ],
+            "ans": "Hast",
+            "exp": "'du hast' drops the 'b'."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d3_w1",
+          "type": "fill",
+          "prompt_en": "Conjugate 'haben': Er ___ ein Handy.",
+          "audio": "Er hat ein Handy.",
+          "accept": [
+            "hat"
+          ],
+          "show": "hat",
+          "exp": "With er/sie/es, use 'hat'."
+        },
+        {
+          "id": "d3_w2",
+          "type": "dictation",
+          "prompt_en": "Listen and type the number (digits or German word):",
+          "audio": "fünfunddreißig",
+          "accept": [
+            "35",
+            "fünfunddreißig",
+            "fuenfunddreissig"
+          ],
+          "show": "35 (fünfunddreißig)",
+          "exp": "fünf (5) + und + dreißig (30) = 35."
+        },
+        {
+          "id": "d3_w3",
+          "type": "fill",
+          "prompt_en": "Complete the age question: Wie ___ bist du?",
+          "audio": "Wie alt bist du?",
+          "accept": [
+            "alt"
+          ],
+          "show": "alt",
+          "exp": "'Wie alt bist du?' = How old are you?"
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d3_s1",
+          "de": "Ich bin dreißig Jahre alt.",
+          "en": "I am thirty years old."
+        },
+        {
+          "id": "d3_s2",
+          "de": "Hast du heute Zeit?",
+          "en": "Do you have time today?"
+        },
+        {
+          "id": "d3_s3",
+          "de": "Ja, ich habe heute Zeit.",
+          "en": "Yes, I have time today."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d3_f1",
+          "q_en": "What number is 'achtundzwanzig'?",
+          "opts": [
+            "28",
+            "82",
+            "18"
+          ],
+          "ans": "28",
+          "audio": "achtundzwanzig",
+          "exp": "acht (8) + und + zwanzig (20) = 28."
+        },
+        {
+          "id": "d3_f2",
+          "q_en": "Choose the correct form: ___ du ein Auto?",
+          "opts": [
+            "Hast",
+            "Habst",
+            "Haben"
+          ],
+          "ans": "Hast",
+          "audio": "Hast du ein Auto?",
+          "exp": "'du hast' drops the 'b'."
+        },
+        {
+          "id": "d3_f3",
+          "q_en": "Which verb is used for age in German?",
+          "opts": [
+            "sein (Wie alt bist du?)",
+            "haben (Wie alt hast du?)",
+            "heißen"
+          ],
+          "ans": "sein (Wie alt bist du?)",
+          "audio": "Wie alt bist du?",
+          "exp": "German uses 'sein' for age, just like English 'to be'."
+        }
+      ]
+    },
+    "4": {
+      "day": 4,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Artikel: der, die, das & ein / kein",
+      "title_en": "Articles (der/die/das), Indefinite (ein/eine) & Negation (kein)",
+      "doctor_intro_de": "Heute lösen wir das größte Rätsel im Deutschen: der, die, das — mit Farben und klaren Regeln!",
+      "doctor_intro_en": "Today we crack the biggest German puzzle: der, die, das using color coding, plus how to switch to ein/eine and negate nouns with kein/keine.",
+      "visual_board": {
+        "heading": "Color-Coded Gender Houses (der / die / das)",
+        "blocks": [
+          {
+            "icon": "🔵",
+            "de": "der / ein / kein",
+            "sub": "Masculine · Maskulin",
+            "en": "der Tisch (the table)",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "🔴",
+            "de": "die / eine / keine",
+            "sub": "Feminine · Feminin",
+            "en": "die Lampe (the lamp)",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "🟢",
+            "de": "das / ein / kein",
+            "sub": "Neuter · Neutrum",
+            "en": "das Buch (the book)",
+            "color": "#266039"
+          },
+          {
+            "icon": "🟡",
+            "de": "die (Pl.) / — / keine",
+            "sub": "Plural",
+            "en": "die Bücher (the books)",
+            "color": "#9a6200"
+          }
+        ],
+        "rule_en": "Golden Rule: Always memorize nouns with their color-coded article! To negate a noun, simply put 'k' in front of ein/eine → kein/keine (never 'nicht ein')."
+      },
+      "vocab": [
+        {
+          "art": "der",
+          "de": "der Tisch",
+          "en": "table",
+          "icon": "🪑",
+          "ex": "Der Tisch ist groß und neu."
+        },
+        {
+          "art": "die",
+          "de": "die Tasche",
+          "en": "bag",
+          "icon": "👜",
+          "ex": "Das ist eine Tasche. Die Tasche ist schwarz."
+        },
+        {
+          "art": "das",
+          "de": "das Buch",
+          "en": "book",
+          "icon": "📕",
+          "ex": "Das Buch ist sehr interessant."
+        },
+        {
+          "art": "der",
+          "de": "der Schlüssel",
+          "en": "key",
+          "icon": "🔑",
+          "ex": "Wo ist mein Schlüssel?"
+        },
+        {
+          "art": "die",
+          "de": "die Wohnung",
+          "en": "apartment",
+          "icon": "🏠",
+          "ex": "Die Wohnung ist hell. (-ung = always die!)"
+        },
+        {
+          "art": "das",
+          "de": "das Handy",
+          "en": "mobile phone",
+          "icon": "📱",
+          "ex": "Das ist mein Handy."
+        }
+      ],
+      "listen": [
+        {
+          "id": "d4_l1",
+          "audio": "Was ist das? Das ist ein Buch. Das Buch ist neu.",
+          "q_en": "What object is being described?",
+          "opts": [
+            "A new book",
+            "An old bag",
+            "A key"
+          ],
+          "ans": "A new book",
+          "exp": "'Das Buch ist neu' = The book is new."
+        },
+        {
+          "id": "d4_l2",
+          "audio": "Ist das ein Tisch? Nein, das ist kein Tisch, das ist ein Stuhl.",
+          "q_en": "Is it a table?",
+          "opts": [
+            "No, it is a chair",
+            "Yes, a table",
+            "No, it is a door"
+          ],
+          "ans": "No, it is a chair",
+          "exp": "'Nein, das ist kein Tisch, das ist ein Stuhl.'"
+        },
+        {
+          "id": "d4_l3",
+          "audio": "Die Wohnung ist groß und sehr schön.",
+          "q_en": "What is the article of 'Wohnung'?",
+          "opts": [
+            "die",
+            "der",
+            "das"
+          ],
+          "ans": "die",
+          "exp": "Every noun ending in -ung is 100% feminine (die)."
+        }
+      ],
+      "reading": {
+        "title": "Auf meinem Schreibtisch (On My Desk)",
+        "lines": [
+          {
+            "de": "Auf meinem Tisch liegen ein Buch und ein Handy.",
+            "en": "On my table lie a book and a mobile phone."
+          },
+          {
+            "de": "Hier ist auch eine Lampe. Die Lampe ist weiß.",
+            "en": "Here is also a lamp. The lamp is white."
+          },
+          {
+            "de": "Ist das ein Schlüssel? Nein, das ist kein Schlüssel.",
+            "en": "Is that a key? No, that is not a key."
+          },
+          {
+            "de": "Das ist mein Stift. Meine Tasche ist neben dem Tisch.",
+            "en": "That is my pen. My bag is next to the table."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d4_r1",
+            "q_en": "What color is the lamp (die Lampe)?",
+            "opts": [
+              "White (weiß)",
+              "Black",
+              "Blue"
+            ],
+            "ans": "White (weiß)",
+            "exp": "The text says: 'Die Lampe ist weiß.'"
+          },
+          {
+            "id": "d4_r2",
+            "q_en": "Which indefinite article is used with 'Lampe'?",
+            "opts": [
+              "eine",
+              "ein",
+              "kein"
+            ],
+            "ans": "eine",
+            "exp": "Feminine nouns (die) take 'eine'."
+          },
+          {
+            "id": "d4_r3",
+            "q_en": "How did the text negate 'That is not a key'?",
+            "opts": [
+              "Das ist kein Schlüssel.",
+              "Das ist keine Schlüssel.",
+              "Das ist nicht ein Schlüssel."
+            ],
+            "ans": "Das ist kein Schlüssel.",
+            "exp": "'der Schlüssel' is masculine → 'kein Schlüssel'."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d4_w1",
+          "type": "fill",
+          "prompt_en": "Fill in the indefinite article for 'die Tasche': Das ist ___ Tasche.",
+          "audio": "Das ist eine Tasche.",
+          "accept": [
+            "eine"
+          ],
+          "show": "eine",
+          "exp": "Feminine nouns (die) use 'eine'."
+        },
+        {
+          "id": "d4_w2",
+          "type": "fill",
+          "prompt_en": "Negate 'das Buch': Das ist ___ Buch.",
+          "audio": "Das ist kein Buch.",
+          "accept": [
+            "kein"
+          ],
+          "show": "kein",
+          "exp": "Neuter nouns (das) negate with 'kein'."
+        },
+        {
+          "id": "d4_w3",
+          "type": "dictation",
+          "prompt_en": "Listen and write the noun with its article:",
+          "audio": "die Wohnung",
+          "accept": [
+            "die wohnung",
+            "die wohnung."
+          ],
+          "show": "die Wohnung",
+          "exp": "All German nouns are capitalized: die Wohnung."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d4_s1",
+          "de": "Das ist ein Buch.",
+          "en": "This is a book."
+        },
+        {
+          "id": "d4_s2",
+          "de": "Das ist eine Tasche.",
+          "en": "This is a bag."
+        },
+        {
+          "id": "d4_s3",
+          "de": "Nein, das ist kein Schlüssel.",
+          "en": "No, that is not a key."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d4_f1",
+          "q_en": "What is the article of ANY noun ending in '-ung' (like Wohnung, Zeitung)?",
+          "opts": [
+            "die",
+            "der",
+            "das"
+          ],
+          "ans": "die",
+          "audio": "die Wohnung, die Zeitung",
+          "exp": "The suffix -ung is 100% feminine (die)."
+        },
+        {
+          "id": "d4_f2",
+          "q_en": "How do you negate 'Das ist eine Lampe'?",
+          "opts": [
+            "Das ist keine Lampe.",
+            "Das ist kein Lampe.",
+            "Das ist nicht Lampe."
+          ],
+          "ans": "Das ist keine Lampe.",
+          "audio": "Das ist keine Lampe.",
+          "exp": "Just put 'k' in front of 'eine' → 'keine'."
+        },
+        {
+          "id": "d4_f3",
+          "q_en": "What is the capitalization rule for German nouns?",
+          "opts": [
+            "Always capitalized anywhere in a sentence",
+            "Lowercase unless at the start",
+            "Only people's names are capitalized"
+          ],
+          "ans": "Always capitalized anywhere in a sentence",
+          "audio": "der Tisch, das Buch",
+          "exp": "Every single German noun begins with a capital letter."
+        }
+      ]
+    },
+    "5": {
+      "day": 5,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Regelmäßige Verben im Präsens",
+      "title_en": "Regular Verbs in Present Tense (Präsens)",
+      "doctor_intro_de": "Fantastisch! Heute lernst du die Zauberformel e-st-t-en, mit der du sofort hunderte deutsche Verben konjugieren kannst.",
+      "doctor_intro_en": "Awesome progress! Today you will learn the magic ending formula (e - st - t - en) that unlocks hundreds of German verbs instantly.",
+      "visual_board": {
+        "heading": "The Magic Present-Tense Formula: Stem + Ending (lern-)",
+        "blocks": [
+          {
+            "icon": "1️⃣",
+            "de": "ich lern-e",
+            "sub": "ending: -e",
+            "en": "I learn",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "2️⃣",
+            "de": "du lern-st",
+            "sub": "ending: -st",
+            "en": "you learn",
+            "color": "#266039"
+          },
+          {
+            "icon": "3️⃣",
+            "de": "er / sie / es lern-t",
+            "sub": "ending: -t (also ihr)",
+            "en": "he / she / it learns",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "4️⃣",
+            "de": "wir / sie / Sie lern-en",
+            "sub": "ending: -en (infinitive)",
+            "en": "we / they / formal You learn",
+            "color": "#693899"
+          }
+        ],
+        "rule_en": "Drop '-en' to get the stem (kommen → komm-), then add: ich -e, du -st, er/sie/es/ihr -t, wir/Sie -en. Stems ending in -t/-d add a buffer 'e' (er arbeit-et)."
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "wohnen",
+          "en": "to live / reside",
+          "icon": "🏡",
+          "ex": "Ich wohne in einer großen Stadt."
+        },
+        {
+          "art": "",
+          "de": "kommen",
+          "en": "to come",
+          "icon": "✈️",
+          "ex": "Woher kommst du? Ich komme aus Saudi-Arabien."
+        },
+        {
+          "art": "",
+          "de": "lernen",
+          "en": "to learn / study",
+          "icon": "📚",
+          "ex": "Ich lerne jeden Tag Deutsch."
+        },
+        {
+          "art": "",
+          "de": "arbeiten",
+          "en": "to work",
+          "icon": "💻",
+          "ex": "Er arbeitet nachts im Büro."
+        },
+        {
+          "art": "",
+          "de": "trinken",
+          "en": "to drink",
+          "icon": "☕",
+          "ex": "Trinkst du gern Kaffee oder Tee?"
+        },
+        {
+          "art": "",
+          "de": "machen",
+          "en": "to make / do",
+          "icon": "🛠️",
+          "ex": "Was machst du am Wochenende?"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d5_l1",
+          "audio": "Ich wohne in München und lerne jeden Tag Deutsch.",
+          "q_en": "What does the speaker do every day?",
+          "opts": [
+            "Studies German",
+            "Swims",
+            "Cooks"
+          ],
+          "ans": "Studies German",
+          "exp": "He said: 'lerne jeden Tag Deutsch.'"
+        },
+        {
+          "id": "d5_l2",
+          "audio": "Mein Bruder arbeitet in Hamburg und trinkt viel Kaffee.",
+          "q_en": "Where does his brother work?",
+          "opts": [
+            "In Hamburg",
+            "In Berlin",
+            "In Cologne"
+          ],
+          "ans": "In Hamburg",
+          "exp": "'arbeiten' with 'er' becomes 'arbeitet'."
+        },
+        {
+          "id": "d5_l3",
+          "audio": "Was machst du heute Abend, Sara?",
+          "q_en": "Which verb ending is attached to 'machen' with 'du'?",
+          "opts": [
+            "-st (machst)",
+            "-t (macht)",
+            "-e (mache)"
+          ],
+          "ans": "-st (machst)",
+          "exp": "'du' always takes the -st ending."
+        }
+      ],
+      "reading": {
+        "title": "Mein Alltag (My Daily Routine)",
+        "lines": [
+          {
+            "de": "Ich heiße Rami und wohne in Berlin.",
+            "en": "My name is Rami and I live in Berlin."
+          },
+          {
+            "de": "Ich arbeite bei einer Firma und studiere Informatik.",
+            "en": "I work at a company and study computer science."
+          },
+          {
+            "de": "Am Abend trinke ich Tee und lerne dreißig Minuten Deutsch.",
+            "en": "In the evening I drink tea and study German for 30 minutes."
+          },
+          {
+            "de": "Meine Freunde kommen oft zu Besuch und wir kochen zusammen.",
+            "en": "My friends often visit and we cook together."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d5_r1",
+            "q_en": "How many minutes does Rami study German daily?",
+            "opts": [
+              "30 minutes",
+              "10 minutes",
+              "60 minutes"
+            ],
+            "ans": "30 minutes",
+            "exp": "'dreißig Minuten Deutsch' = 30 minutes."
+          },
+          {
+            "id": "d5_r2",
+            "q_en": "What does Rami drink in the evening?",
+            "opts": [
+              "Tea (Tee)",
+              "Juice",
+              "Milk"
+            ],
+            "ans": "Tea (Tee)",
+            "exp": "'Am Abend trinke ich Tee.'"
+          },
+          {
+            "id": "d5_r3",
+            "q_en": "What do Rami and his friends do when they visit?",
+            "opts": [
+              "Cook together",
+              "Sleep",
+              "Travel"
+            ],
+            "ans": "Cook together",
+            "exp": "'wir kochen zusammen' = we cook together."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d5_w1",
+          "type": "fill",
+          "prompt_en": "Conjugate 'wohnen': Ich ___ in Riad.",
+          "audio": "Ich wohne in Riad.",
+          "accept": [
+            "wohne"
+          ],
+          "show": "wohne",
+          "exp": "With 'ich', add -e to the stem: wohne."
+        },
+        {
+          "id": "d5_w2",
+          "type": "fill",
+          "prompt_en": "Conjugate 'trinken': Was ___ du gern?",
+          "audio": "Was trinkst du gern?",
+          "accept": [
+            "trinkst"
+          ],
+          "show": "trinkst",
+          "exp": "With 'du', add -st to the stem: trinkst."
+        },
+        {
+          "id": "d5_w3",
+          "type": "fill",
+          "prompt_en": "Conjugate 'arbeiten': Er ___ heute lange.",
+          "audio": "Er arbeitet heute lange.",
+          "accept": [
+            "arbeitet"
+          ],
+          "show": "arbeitet",
+          "exp": "Stem 'arbeit-' ends in 't', so add '-et': arbeitet."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d5_s1",
+          "de": "Ich lerne jeden Tag Deutsch.",
+          "en": "I study German every day."
+        },
+        {
+          "id": "d5_s2",
+          "de": "Woher kommst du?",
+          "en": "Where are you from?"
+        },
+        {
+          "id": "d5_s3",
+          "de": "Ich trinke gern Tee.",
+          "en": "I like drinking tea."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d5_f1",
+          "q_en": "What is the correct conjugation of 'lernen' with 'wir'?",
+          "opts": [
+            "lernen",
+            "lernt",
+            "lernst"
+          ],
+          "ans": "lernen",
+          "audio": "Wir lernen Deutsch.",
+          "exp": "'wir', 'sie', and 'Sie' keep the -en ending."
+        },
+        {
+          "id": "d5_f2",
+          "q_en": "What is the correct form of 'kommen' with 'du'?",
+          "opts": [
+            "kommst",
+            "kommt",
+            "komme"
+          ],
+          "ans": "kommst",
+          "audio": "Du kommst aus Berlin.",
+          "exp": "'du' takes -st."
+        },
+        {
+          "id": "d5_f3",
+          "q_en": "Why do we write 'er arbeitet' instead of 'er arbeitt'?",
+          "opts": [
+            "Stems ending in t/d add a buffer 'e' for pronunciation",
+            "It is an irregular verb",
+            "It is past tense"
+          ],
+          "ans": "Stems ending in t/d add a buffer 'e' for pronunciation",
+          "audio": "Er arbeitet.",
+          "exp": "Stems ending in t or d add -et for er/sie/es/ihr."
+        }
+      ]
+    },
+    "6": {
+      "day": 6,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "W-Fragen & Satzbau (Verb auf Position 2)",
+      "title_en": "W-Questions, Yes/No Questions & Verb Position 2",
+      "doctor_intro_de": "Heute lernst du die wichtigste Satzbau-Regel im Deutschen: Das Verb steht immer auf Position zwei — außer bei Ja/Nein-Fragen!",
+      "doctor_intro_en": "Today you will master German's #1 word-order law: the conjugated verb ALWAYS guards Position 2, except in Yes/No questions where it jumps to Position 1!",
+      "visual_board": {
+        "heading": "The 4 Sentence Blueprints (Position 1 vs. Position 2)",
+        "blocks": [
+          {
+            "icon": "📌",
+            "de": "Ich [lerne] heute Deutsch.",
+            "sub": "Statement → Verb #2",
+            "en": "Subject #1 | Verb #2",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "❓",
+            "de": "Wo [wohnst] du?",
+            "sub": "W-Question → Verb #2",
+            "en": "W-Word #1 | Verb #2",
+            "color": "#693899"
+          },
+          {
+            "icon": "🔄",
+            "de": "Heute [lerne] ich Deutsch.",
+            "sub": "Time First → Verb stays #2!",
+            "en": "Time #1 | Verb #2 | Subject #3",
+            "color": "#b86b00"
+          },
+          {
+            "icon": "✅",
+            "de": "[Wohnst] du in Berlin?",
+            "sub": "Yes/No Question → Verb #1!",
+            "en": "Start directly with the verb",
+            "color": "#266039"
+          }
+        ],
+        "rule_en": "Core W-Words: Wer (who), Was (what), Wo (where), Woher (where from), Wohin (where to), Wann (when), Warum (why), Wie (how)."
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "Wo?",
+          "en": "Where? (location)",
+          "icon": "📍",
+          "ex": "Wo wohnst du jetzt?"
+        },
+        {
+          "art": "",
+          "de": "Woher?",
+          "en": "Where from? (origin)",
+          "icon": "🌍",
+          "ex": "Woher kommst du?"
+        },
+        {
+          "art": "",
+          "de": "Wohin?",
+          "en": "Where to? (direction)",
+          "icon": "🧭",
+          "ex": "Wohin gehst du heute?"
+        },
+        {
+          "art": "",
+          "de": "Wann?",
+          "en": "When?",
+          "icon": "🕒",
+          "ex": "Wann beginnt der Kurs?"
+        },
+        {
+          "art": "",
+          "de": "Warum?",
+          "en": "Why?",
+          "icon": "🤔",
+          "ex": "Warum lernst du Deutsch?"
+        },
+        {
+          "art": "",
+          "de": "Wer?",
+          "en": "Who?",
+          "icon": "👤",
+          "ex": "Wer ist das?"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d6_l1",
+          "audio": "Woher kommst du? Ich komme aus Jordanien, aber ich wohne in Berlin.",
+          "q_en": "Where does the speaker live right now?",
+          "opts": [
+            "In Berlin",
+            "In Jordan",
+            "In Munich"
+          ],
+          "ans": "In Berlin",
+          "exp": "He is from Jordan (Woher), but currently lives in Berlin (Wo)."
+        },
+        {
+          "id": "d6_l2",
+          "audio": "Wann beginnt der Film? Heute Abend um zwanzig Uhr.",
+          "q_en": "What did the speaker ask about?",
+          "opts": [
+            "The start time of the movie",
+            "The ticket price",
+            "The movie title"
+          ],
+          "ans": "The start time of the movie",
+          "exp": "'Wann beginnt...' = When does ... start?"
+        },
+        {
+          "id": "d6_l3",
+          "audio": "Sprichst du Deutsch? Ja, ein bisschen!",
+          "q_en": "What type of question is this?",
+          "opts": [
+            "Yes/No question (Ja/Nein-Frage)",
+            "W-Question",
+            "Command"
+          ],
+          "ans": "Yes/No question (Ja/Nein-Frage)",
+          "exp": "Starting with the verb 'Sprichst' in Position 1 makes a Yes/No question."
+        }
+      ],
+      "reading": {
+        "title": "Ein neues Gespräch (Meeting Someone New)",
+        "lines": [
+          {
+            "de": "Hallo! Bist du neu hier im Kurs?",
+            "en": "Hello! Are you new here in the course?"
+          },
+          {
+            "de": "Ja, ich bin neu. Heute ist mein erster Tag.",
+            "en": "Yes, I am new. Today is my first day."
+          },
+          {
+            "de": "Woher kommst du und wo wohnst du jetzt?",
+            "en": "Where are you from and where do you live now?"
+          },
+          {
+            "de": "Ich komme aus Kairo. Jetzt wohne ich in Frankfurt.",
+            "en": "I come from Cairo. Now I live in Frankfurt."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d6_r1",
+            "q_en": "In 'Jetzt wohne ich in Frankfurt', what position is the verb 'wohne'?",
+            "opts": [
+              "Position 2",
+              "Position 1",
+              "Position 3"
+            ],
+            "ans": "Position 2",
+            "exp": "Jetzt (1) + wohne (2) + ich (3). The verb never leaves Position 2!"
+          },
+          {
+            "id": "d6_r2",
+            "q_en": "Where is the new student originally from?",
+            "opts": [
+              "Cairo",
+              "Frankfurt",
+              "Berlin"
+            ],
+            "ans": "Cairo",
+            "exp": "'Ich komme aus Kairo.'"
+          },
+          {
+            "id": "d6_r3",
+            "q_en": "Which question word means 'Where from?'",
+            "opts": [
+              "Woher",
+              "Wo",
+              "Wohin"
+            ],
+            "ans": "Woher",
+            "exp": "'Woher' = Where from?"
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d6_w1",
+          "type": "fill",
+          "prompt_en": "Fill in the question word for location: ___ wohnst du?",
+          "audio": "Wo wohnst du?",
+          "accept": [
+            "wo"
+          ],
+          "show": "Wo",
+          "exp": "'Wo' = Where? (static location)."
+        },
+        {
+          "id": "d6_w2",
+          "type": "fill",
+          "prompt_en": "Keep the verb in Position 2 (lernen): Heute ___ ich Deutsch.",
+          "audio": "Heute lerne ich Deutsch.",
+          "accept": [
+            "lerne"
+          ],
+          "show": "lerne",
+          "exp": "Heute (1) + lerne (2) + ich (3)."
+        },
+        {
+          "id": "d6_w3",
+          "type": "translate",
+          "prompt_en": "Write in German (informal 'du'): 'Do you live in Berlin?'",
+          "audio": "Wohnst du in Berlin?",
+          "accept": [
+            "wohnst du in berlin?",
+            "wohnst du in berlin"
+          ],
+          "show": "Wohnst du in Berlin?",
+          "exp": "Yes/No questions place the verb in Position 1."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d6_s1",
+          "de": "Woher kommst du?",
+          "en": "Where are you from?"
+        },
+        {
+          "id": "d6_s2",
+          "de": "Heute lerne ich Deutsch.",
+          "en": "Today I am studying German."
+        },
+        {
+          "id": "d6_s3",
+          "de": "Wohnst du in Berlin?",
+          "en": "Do you live in Berlin?"
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d6_f1",
+          "q_en": "Which sentence has correct German word order?",
+          "opts": [
+            "Morgen arbeite ich.",
+            "Morgen ich arbeite.",
+            "Arbeite morgen ich."
+          ],
+          "ans": "Morgen arbeite ich.",
+          "audio": "Morgen arbeite ich.",
+          "exp": "Position 2 is locked for the verb: Morgen (1) arbeite (2) ich (3)."
+        },
+        {
+          "id": "d6_f2",
+          "q_en": "What is the difference between 'Wo' and 'Wohin'?",
+          "opts": [
+            "'Wo' is static location; 'Wohin' is direction/movement",
+            "They are identical",
+            "'Wo' is time; 'Wohin' is place"
+          ],
+          "ans": "'Wo' is static location; 'Wohin' is direction/movement",
+          "audio": "Wo bist du? Wohin gehst du?",
+          "exp": "Wo = where? | Wohin = where to?"
+        },
+        {
+          "id": "d6_f3",
+          "q_en": "Where does the verb go in 'Do you drink coffee?'",
+          "opts": [
+            "Position 1 (Trinkst du Kaffee?)",
+            "Position 2",
+            "At the end"
+          ],
+          "ans": "Position 1 (Trinkst du Kaffee?)",
+          "audio": "Trinkst du Kaffee?",
+          "exp": "Yes/No questions always start with the conjugated verb."
+        }
+      ]
+    },
+    "7": {
+      "day": 7,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Im Café & Restaurant bestellen",
+      "title_en": "Ordering at a Café & Restaurant + Paying the Bill",
+      "doctor_intro_de": "Willkommen im Berliner Café! Heute bestellst du höflich Essen und Getränke und bezahlst auf Deutsch.",
+      "doctor_intro_en": "Welcome to a Berlin café! Today you will order food and drinks politely using 'Ich hätte gern' and pay the bill like a local.",
+      "visual_board": {
+        "heading": "Café & Restaurant Survival Phrases",
+        "blocks": [
+          {
+            "icon": "☕",
+            "de": "Ich hätte gern ...",
+            "sub": "Most natural & polite",
+            "en": "I would like ...",
+            "color": "#3c0811"
+          },
+          {
+            "icon": "🍰",
+            "de": "Ich möchte ...",
+            "sub": "Polite alternative",
+            "en": "I would like ...",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "💶",
+            "de": "Was kostet das?",
+            "sub": "Asking the price",
+            "en": "How much does that cost?",
+            "color": "#266039"
+          },
+          {
+            "icon": "🧾",
+            "de": "Zahlen, bitte!",
+            "sub": "Zusammen oder getrennt?",
+            "en": "Check, please!",
+            "color": "#8c2335"
+          }
+        ],
+        "rule_en": "Culture tip: Never say 'Ich will...' (I demand) to a waiter! Always use polite 'Ich hätte gern...' or 'Ich möchte...'."
+      },
+      "vocab": [
+        {
+          "art": "der",
+          "de": "der Kaffee",
+          "en": "coffee",
+          "icon": "☕",
+          "ex": "Ich hätte gern einen Kaffee mit Milch."
+        },
+        {
+          "art": "das",
+          "de": "das Wasser",
+          "en": "water",
+          "icon": "💧",
+          "ex": "Ein stilles Wasser, bitte!"
+        },
+        {
+          "art": "der",
+          "de": "der Kuchen",
+          "en": "cake",
+          "icon": "🍰",
+          "ex": "Der Apfelkuchen ist sehr lecker."
+        },
+        {
+          "art": "die",
+          "de": "die Rechnung",
+          "en": "the bill / check",
+          "icon": "🧾",
+          "ex": "Die Rechnung, bitte!"
+        },
+        {
+          "art": "",
+          "de": "zusammen / getrennt",
+          "en": "together / separately",
+          "icon": "💳",
+          "ex": "Zahlen Sie zusammen oder getrennt?"
+        },
+        {
+          "art": "",
+          "de": "lecker",
+          "en": "delicious",
+          "icon": "😋",
+          "ex": "Das Essen schmeckt sehr lecker!"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d7_l1",
+          "audio": "Guten Tag! Ich hätte gern einen Kaffee ohne Zucker und ein Glas Wasser.",
+          "q_en": "How does the customer want their coffee?",
+          "opts": [
+            "Without sugar (ohne Zucker)",
+            "With lots of sugar",
+            "Iced"
+          ],
+          "ans": "Without sugar (ohne Zucker)",
+          "exp": "'ohne Zucker' = without sugar."
+        },
+        {
+          "id": "d7_l2",
+          "audio": "Die Rechnung, bitte! Das macht zusammen acht Euro fünfzig.",
+          "q_en": "What is the total bill?",
+          "opts": [
+            "8.50 €",
+            "18.50 €",
+            "8.15 €"
+          ],
+          "ans": "8.50 €",
+          "exp": "'acht Euro fünfzig' = 8.50 euros."
+        },
+        {
+          "id": "d7_l3",
+          "audio": "Zahlen Sie bar oder mit Karte? Mit Karte, bitte.",
+          "q_en": "How will the customer pay?",
+          "opts": [
+            "By card (mit Karte)",
+            "In cash (bar)",
+            "Bank transfer"
+          ],
+          "ans": "By card (mit Karte)",
+          "exp": "'bar' = cash | 'mit Karte' = by card."
+        }
+      ],
+      "reading": {
+        "title": "Im Café Sonnenschein (At Café Sonnenschein)",
+        "lines": [
+          {
+            "de": "Kellner: Guten Tag! Was möchten Sie bestellen?",
+            "en": "Waiter: Good day! What would you like to order?"
+          },
+          {
+            "de": "Gast: Ich hätte gern einen Tee und ein Stück Apfelkuchen.",
+            "en": "Guest: I would like a tea and a slice of apple cake."
+          },
+          {
+            "de": "Kellner: Gern! Kommt sofort. Sonst noch etwas?",
+            "en": "Waiter: Gladly! Coming right up. Anything else?"
+          },
+          {
+            "de": "Gast: Nein, danke. Und später die Rechnung, bitte!",
+            "en": "Guest: No, thanks. And later the bill, please!"
+          }
+        ],
+        "questions": [
+          {
+            "id": "d7_r1",
+            "q_en": "What drink did the guest order?",
+            "opts": [
+              "Tea (Tee)",
+              "Coffee",
+              "Orange juice"
+            ],
+            "ans": "Tea (Tee)",
+            "exp": "The guest said: 'Ich hätte gern einen Tee.'"
+          },
+          {
+            "id": "d7_r2",
+            "q_en": "What does 'Sonst noch etwas?' mean?",
+            "opts": [
+              "Anything else?",
+              "What time is it?",
+              "Where is the table?"
+            ],
+            "ans": "Anything else?",
+            "exp": "You will hear 'Sonst noch etwas?' in every German bakery and café."
+          },
+          {
+            "id": "d7_r3",
+            "q_en": "How did the guest ask for the bill?",
+            "opts": [
+              "Die Rechnung, bitte!",
+              "Das Wasser, bitte!",
+              "Wie geht es Ihnen?"
+            ],
+            "ans": "Die Rechnung, bitte!",
+            "exp": "'die Rechnung' = the bill / check."
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d7_w1",
+          "type": "fill",
+          "prompt_en": "Complete the polite order: Ich ___ gern einen Tee.",
+          "audio": "Ich hätte gern einen Tee.",
+          "accept": [
+            "hätte",
+            "haette"
+          ],
+          "show": "hätte",
+          "exp": "'Ich hätte gern...' = I would like..."
+        },
+        {
+          "id": "d7_w2",
+          "type": "translate",
+          "prompt_en": "Write in German: 'The bill, please!'",
+          "audio": "Die Rechnung, bitte!",
+          "accept": [
+            "die rechnung, bitte!",
+            "die rechnung, bitte",
+            "die rechnung bitte",
+            "zahlen, bitte!",
+            "zahlen, bitte",
+            "zahlen bitte"
+          ],
+          "show": "Die Rechnung, bitte!",
+          "exp": "Either 'Die Rechnung, bitte!' or 'Zahlen, bitte!' works."
+        },
+        {
+          "id": "d7_w3",
+          "type": "dictation",
+          "prompt_en": "Listen and write the short price question:",
+          "audio": "Was kostet das?",
+          "accept": [
+            "was kostet das?",
+            "was kostet das"
+          ],
+          "show": "Was kostet das?",
+          "exp": "'Was kostet das?' = How much does that cost?"
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d7_s1",
+          "de": "Ich hätte gern einen Kaffee mit Milch.",
+          "en": "I would like a coffee with milk."
+        },
+        {
+          "id": "d7_s2",
+          "de": "Was kostet das?",
+          "en": "How much does that cost?"
+        },
+        {
+          "id": "d7_s3",
+          "de": "Die Rechnung, bitte! Mit Karte.",
+          "en": "The bill, please! By card."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d7_f1",
+          "q_en": "Which phrase is the most polite way to order in a restaurant?",
+          "opts": [
+            "Ich hätte gern eine Pizza.",
+            "Ich will eine Pizza.",
+            "Gib mir Pizza."
+          ],
+          "ans": "Ich hätte gern eine Pizza.",
+          "audio": "Ich hätte gern eine Pizza.",
+          "exp": "'Ich hätte gern' is the standard polite formula."
+        },
+        {
+          "id": "d7_f2",
+          "q_en": "When a waiter asks 'Zusammen oder getrennt?', what do they mean?",
+          "opts": [
+            "Paying together or separately?",
+            "Hot or cold food?",
+            "Sitting inside or outside?"
+          ],
+          "ans": "Paying together or separately?",
+          "audio": "Zusammen oder getrennt?",
+          "exp": "zusammen = together | getrennt = separate checks."
+        },
+        {
+          "id": "d7_f3",
+          "q_en": "What does 'ohne' mean in 'Kaffee ohne Milch'?",
+          "opts": [
+            "without",
+            "with",
+            "a lot of"
+          ],
+          "ans": "without",
+          "audio": "Kaffee ohne Milch",
+          "exp": "ohne = without | mit = with."
+        }
+      ]
+    },
+    "8": {
+      "day": 8,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Der Akkusativ (der → den!)",
+      "title_en": "The Accusative Case (Direct Object: der → den)",
+      "doctor_intro_de": "Heute kommt ein großer Meilenstein: der Akkusativ! Und die gute Nachricht ist: Nur Maskulin ändert sich!",
+      "doctor_intro_en": "Today is a big milestone: the Accusative case! The best news: ONLY masculine nouns change (der → den, ein → einen). Feminine and neuter stay identical!",
+      "visual_board": {
+        "heading": "The Accusative Case Shift (Direct Object)",
+        "blocks": [
+          {
+            "icon": "🔵",
+            "de": "der → den | ein → einen",
+            "sub": "ONLY Masculine changes!",
+            "en": "Ich kaufe einen Tisch.",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "🔴",
+            "de": "die → die | eine → eine",
+            "sub": "No change!",
+            "en": "Ich kaufe eine Tasche.",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "🟢",
+            "de": "das → das | ein → ein",
+            "sub": "No change!",
+            "en": "Ich kaufe ein Buch.",
+            "color": "#266039"
+          },
+          {
+            "icon": "⚡",
+            "de": "haben · kaufen · suchen · brauchen",
+            "sub": "Top Akkusativ Verbs",
+            "en": "Take a direct object",
+            "color": "#b86b00"
+          }
+        ],
+        "rule_en": "Quick Test: Ask 'What/Whom am I buying, having, or looking for?' If that noun is masculine (der), switch der→den, ein→einen, kein→keinen!"
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "brauchen",
+          "en": "to need (+ Akk)",
+          "icon": "🎯",
+          "ex": "Ich brauche einen neuen Laptop."
+        },
+        {
+          "art": "",
+          "de": "suchen",
+          "en": "to look for (+ Akk)",
+          "icon": "🔍",
+          "ex": "Ich suche den Bahnhof."
+        },
+        {
+          "art": "",
+          "de": "kaufen",
+          "en": "to buy (+ Akk)",
+          "icon": "🛍️",
+          "ex": "Wir kaufen einen Tisch."
+        },
+        {
+          "art": "der",
+          "de": "der Apfel",
+          "en": "apple (masculine)",
+          "icon": "🍎",
+          "ex": "Ich esse jeden Tag einen Apfel."
+        },
+        {
+          "art": "der",
+          "de": "der Film",
+          "en": "movie (masculine)",
+          "icon": "🎬",
+          "ex": "Wir sehen heute Abend einen Film."
+        },
+        {
+          "art": "der",
+          "de": "der Termin",
+          "en": "appointment (masculine)",
+          "icon": "📅",
+          "ex": "Ich habe morgen einen Termin."
+        }
+      ],
+      "listen": [
+        {
+          "id": "d8_l1",
+          "audio": "Ich suche meinen Schlüssel. Hast du den Schlüssel gesehen?",
+          "q_en": "What is the speaker looking for?",
+          "opts": [
+            "The key",
+            "The bag",
+            "The phone"
+          ],
+          "ans": "The key",
+          "exp": "'der Schlüssel' becomes 'den Schlüssel' in Akkusativ."
+        },
+        {
+          "id": "d8_l2",
+          "audio": "Morgen habe ich einen Termin beim Arzt.",
+          "q_en": "Why did he say 'einen Termin' instead of 'ein Termin'?",
+          "opts": [
+            "'der Termin' is masculine and the direct object",
+            "It is plural",
+            "It is feminine"
+          ],
+          "ans": "'der Termin' is masculine and the direct object",
+          "exp": "'haben' triggers Akkusativ, so masculine ein → einen."
+        },
+        {
+          "id": "d8_l3",
+          "audio": "Ich trinke keinen Kaffee am Abend, ich trinke nur Tee.",
+          "q_en": "What does the speaker drink in the evening?",
+          "opts": [
+            "Only tea",
+            "Only coffee",
+            "Only water"
+          ],
+          "ans": "Only tea",
+          "exp": "'keinen Kaffee' = no coffee (der Kaffee → keinen Kaffee)."
+        }
+      ],
+      "reading": {
+        "title": "Einkaufen in der Stadt (Shopping Downtown)",
+        "lines": [
+          {
+            "de": "Heute gehe ich in die Stadt. Ich brauche ein Buch und einen Stift.",
+            "en": "Today I am going downtown. I need a book and a pen."
+          },
+          {
+            "de": "Im Supermarkt kaufe ich einen Apfel und eine Flasche Wasser.",
+            "en": "At the supermarket I buy an apple and a bottle of water."
+          },
+          {
+            "de": "Ich suche auch den Bahnhof, weil mein Freund heute kommt.",
+            "en": "I am also looking for the train station because my friend arrives today."
+          },
+          {
+            "de": "Am Abend sehen wir zusammen einen Film.",
+            "en": "In the evening we watch a movie together."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d8_r1",
+            "q_en": "Why is it 'einen Stift' but 'ein Buch'?",
+            "opts": [
+              "Stift is masculine (der) while Buch is neuter (das)",
+              "Buch is plural",
+              "There is no difference"
+            ],
+            "ans": "Stift is masculine (der) while Buch is neuter (das)",
+            "exp": "In Akkusativ, only masculine changes (ein → einen)."
+          },
+          {
+            "id": "d8_r2",
+            "q_en": "Which article was used with 'Bahnhof' after 'suchen'?",
+            "opts": [
+              "den Bahnhof",
+              "der Bahnhof",
+              "das Bahnhof"
+            ],
+            "ans": "den Bahnhof",
+            "exp": "'der Bahnhof' is masculine direct object → 'den Bahnhof'."
+          },
+          {
+            "id": "d8_r3",
+            "q_en": "What will they do in the evening?",
+            "opts": [
+              "Watch a movie",
+              "Buy a table",
+              "Study"
+            ],
+            "ans": "Watch a movie",
+            "exp": "'sehen wir zusammen einen Film.'"
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d8_w1",
+          "type": "fill",
+          "prompt_en": "Fill in the Akkusativ article (der Kaffee): Ich trinke ___ Kaffee.",
+          "audio": "Ich trinke einen Kaffee.",
+          "accept": [
+            "einen"
+          ],
+          "show": "einen",
+          "exp": "der Kaffee (masculine) + direct object = einen Kaffee."
+        },
+        {
+          "id": "d8_w2",
+          "type": "fill",
+          "prompt_en": "Fill in the definite article (der Film): Ich finde ___ Film super.",
+          "audio": "Ich finde den Film super.",
+          "accept": [
+            "den"
+          ],
+          "show": "den",
+          "exp": "der Film in Akkusativ becomes 'den Film'."
+        },
+        {
+          "id": "d8_w3",
+          "type": "fill",
+          "prompt_en": "Fill in the negative article (der Termin): Ich habe heute ___ Termin.",
+          "audio": "Ich habe heute keinen Termin.",
+          "accept": [
+            "keinen"
+          ],
+          "show": "keinen",
+          "exp": "der Termin (masculine) negated in Akkusativ = keinen."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d8_s1",
+          "de": "Ich habe morgen einen Termin.",
+          "en": "I have an appointment tomorrow."
+        },
+        {
+          "id": "d8_s2",
+          "de": "Ich brauche einen neuen Tisch.",
+          "en": "I need a new table."
+        },
+        {
+          "id": "d8_s3",
+          "de": "Ich suche den Bahnhof.",
+          "en": "I am looking for the train station."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d8_f1",
+          "q_en": "Which gender is the ONLY one that changes in Akkusativ?",
+          "opts": [
+            "Masculine (der → den)",
+            "Feminine (die)",
+            "Neuter (das)"
+          ],
+          "ans": "Masculine (der → den)",
+          "audio": "der Tisch, den Tisch",
+          "exp": "Only masculine shifts: der→den, ein→einen, kein→keinen."
+        },
+        {
+          "id": "d8_f2",
+          "q_en": "Pick the correct sentence ('das Auto' is neuter):",
+          "opts": [
+            "Ich kaufe ein Auto.",
+            "Ich kaufe einen Auto.",
+            "Ich kaufe eine Auto."
+          ],
+          "ans": "Ich kaufe ein Auto.",
+          "audio": "Ich kaufe ein Auto.",
+          "exp": "Neuter (das) does not change in Akkusativ, so it stays 'ein'."
+        },
+        {
+          "id": "d8_f3",
+          "q_en": "Pick the correct sentence ('der Apfel' is masculine):",
+          "opts": [
+            "Er isst einen Apfel.",
+            "Er isst ein Apfel.",
+            "Er isst eine Apfel."
+          ],
+          "ans": "Er isst einen Apfel.",
+          "audio": "Er isst einen Apfel.",
+          "exp": "Masculine direct object → 'einen Apfel'."
+        }
+      ]
+    },
+    "9": {
+      "day": 9,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Uhrzeit, Wochentage & Trennbare Verben",
+      "title_en": "Telling Time, Days of the Week & Separable Verbs",
+      "doctor_intro_de": "Wie spät ist es? Heute lernst du die Uhrzeit, die Wochentage und wie trennbare Verben funktionieren.",
+      "doctor_intro_en": "What time is it? Today you will learn German clock time (including the classic 'halb' trap), time prepositions (am/um), and separable verbs!",
+      "visual_board": {
+        "heading": "Time Rules + How Separable Verbs Split",
+        "blocks": [
+          {
+            "icon": "⏰",
+            "de": "um 8 Uhr",
+            "sub": "Clock times always use 'um'",
+            "en": "at 8 o'clock",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "📆",
+            "de": "am Montag / am Abend",
+            "sub": "Days & parts of day use 'am'",
+            "en": "on Monday / in the evening",
+            "color": "#266039"
+          },
+          {
+            "icon": "⚠️",
+            "de": "halb acht = 07:30!",
+            "sub": "Halfway TO eight",
+            "en": "7:30 (NOT 8:30!)",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "🚀",
+            "de": "auf|stehen → Ich stehe ... auf.",
+            "sub": "Prefix flies to the END",
+            "en": "I get up at 7 o'clock.",
+            "color": "#693899"
+          }
+        ],
+        "rule_en": "Golden Rule: Use 'um' for clock times and 'am' for days. In separable verbs (aufstehen, einkaufen), the conjugated stem stays in Position 2 and the prefix flies to the very end!"
+      },
+      "vocab": [
+        {
+          "art": "",
+          "de": "aufstehen",
+          "en": "to get up (separable)",
+          "icon": "🛏️",
+          "ex": "Ich stehe jeden Tag um sieben Uhr auf."
+        },
+        {
+          "art": "",
+          "de": "einkaufen",
+          "en": "to go shopping (separable)",
+          "icon": "🛒",
+          "ex": "Am Samstag kaufe ich im Supermarkt ein."
+        },
+        {
+          "art": "",
+          "de": "anfangen",
+          "en": "to begin / start (separable)",
+          "icon": "▶️",
+          "ex": "Der Kurs fängt um neun Uhr an."
+        },
+        {
+          "art": "",
+          "de": "halb acht (07:30)",
+          "en": "half past seven (7:30)",
+          "icon": "🕢",
+          "ex": "Es ist halb acht. Ich muss los!"
+        },
+        {
+          "art": "",
+          "de": "Viertel vor / nach",
+          "en": "quarter to / quarter past",
+          "icon": "🕒",
+          "ex": "Es ist Viertel nach drei (15:15)."
+        },
+        {
+          "art": "das",
+          "de": "das Wochenende",
+          "en": "weekend",
+          "icon": "🎉",
+          "ex": "Am Wochenende schlafe ich lange."
+        }
+      ],
+      "listen": [
+        {
+          "id": "d9_l1",
+          "audio": "Es ist halb neun. Wir treffen uns um neun Uhr.",
+          "q_en": "What time is it right now?",
+          "opts": [
+            "08:30",
+            "09:30",
+            "09:00"
+          ],
+          "ans": "08:30",
+          "exp": "'halb neun' = halfway to 9 = 08:30."
+        },
+        {
+          "id": "d9_l2",
+          "audio": "Am Montag stehe ich um sechs Uhr auf.",
+          "q_en": "On which day does the speaker wake up at 6:00?",
+          "opts": [
+            "Monday (Montag)",
+            "Sunday",
+            "Friday"
+          ],
+          "ans": "Monday (Montag)",
+          "exp": "'am Montag' = on Monday."
+        },
+        {
+          "id": "d9_l3",
+          "audio": "Ich kaufe am Freitagabend im Supermarkt ein.",
+          "q_en": "Which separable verb is used here?",
+          "opts": [
+            "einkaufen",
+            "aufstehen",
+            "anfangen"
+          ],
+          "ans": "einkaufen",
+          "exp": "'kaufe ... ein' comes from 'einkaufen' (to shop)."
+        }
+      ],
+      "reading": {
+        "title": "Mein typischer Tag (My Typical Day)",
+        "lines": [
+          {
+            "de": "Von Montag bis Freitag stehe ich um sieben Uhr auf.",
+            "en": "From Monday to Friday I get up at 7 o'clock."
+          },
+          {
+            "de": "Um halb acht trinke ich Kaffee und lese die Nachrichten.",
+            "en": "At 7:30 I drink coffee and read the news."
+          },
+          {
+            "de": "Meine Arbeit fängt um neun Uhr an.",
+            "en": "My work starts at 9 o'clock."
+          },
+          {
+            "de": "Am Abend kaufe ich ein und schaue einen Film.",
+            "en": "In the evening I go shopping and watch a movie."
+          }
+        ],
+        "questions": [
+          {
+            "id": "d9_r1",
+            "q_en": "At what time does the speaker drink coffee?",
+            "opts": [
+              "07:30",
+              "08:30",
+              "07:00"
+            ],
+            "ans": "07:30",
+            "exp": "'um halb acht' = at 07:30."
+          },
+          {
+            "id": "d9_r2",
+            "q_en": "Where did the prefix 'an' go in 'Meine Arbeit fängt um neun Uhr an'?",
+            "opts": [
+              "At the very end of the sentence",
+              "At the beginning",
+              "Right before the verb"
+            ],
+            "ans": "At the very end of the sentence",
+            "exp": "Separable prefixes move to the end in present tense."
+          },
+          {
+            "id": "d9_r3",
+            "q_en": "When does work start?",
+            "opts": [
+              "9:00",
+              "7:00",
+              "8:00"
+            ],
+            "ans": "9:00",
+            "exp": "'fängt um neun Uhr an.'"
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d9_w1",
+          "type": "fill",
+          "prompt_en": "Fill in the preposition for clock time: Der Kurs beginnt ___ 10 Uhr.",
+          "audio": "Der Kurs beginnt um zehn Uhr.",
+          "accept": [
+            "um"
+          ],
+          "show": "um",
+          "exp": "Clock times always use 'um'."
+        },
+        {
+          "id": "d9_w2",
+          "type": "fill",
+          "prompt_en": "Fill in the preposition for days: ___ Sonntag habe ich frei.",
+          "audio": "Am Sonntag habe ich frei.",
+          "accept": [
+            "am"
+          ],
+          "show": "Am",
+          "exp": "Days of the week always use 'am'."
+        },
+        {
+          "id": "d9_w3",
+          "type": "fill",
+          "prompt_en": "Complete the separable verb (aufstehen): Ich stehe um 7 Uhr ___.",
+          "audio": "Ich stehe um sieben Uhr auf.",
+          "accept": [
+            "auf",
+            "auf."
+          ],
+          "show": "auf",
+          "exp": "The prefix 'auf' goes to the very end."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d9_s1",
+          "de": "Ich stehe um sieben Uhr auf.",
+          "en": "I get up at seven o'clock."
+        },
+        {
+          "id": "d9_s2",
+          "de": "Es ist halb acht.",
+          "en": "It is 7:30."
+        },
+        {
+          "id": "d9_s3",
+          "de": "Am Samstag kaufe ich ein.",
+          "en": "On Saturday I go shopping."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d9_f1",
+          "q_en": "What time is 'halb vier'?",
+          "opts": [
+            "03:30",
+            "04:30",
+            "04:15"
+          ],
+          "ans": "03:30",
+          "audio": "Es ist halb vier.",
+          "exp": "'halb vier' = halfway to four = 03:30."
+        },
+        {
+          "id": "d9_f2",
+          "q_en": "Choose the correct sentence using 'einkaufen':",
+          "opts": [
+            "Ich kaufe heute ein.",
+            "Ich einkaufe heute.",
+            "Ich ein kaufe heute."
+          ],
+          "ans": "Ich kaufe heute ein.",
+          "audio": "Ich kaufe heute ein.",
+          "exp": "Stem 'kaufe' in Position 2, prefix 'ein' at the end."
+        },
+        {
+          "id": "d9_f3",
+          "q_en": "Which pair of prepositions is correct?",
+          "opts": [
+            "am Montag / um 8 Uhr",
+            "um Montag / am 8 Uhr",
+            "in Montag / auf 8 Uhr"
+          ],
+          "ans": "am Montag / um 8 Uhr",
+          "audio": "Am Montag um acht Uhr.",
+          "exp": "'am' for days | 'um' for clock times."
+        }
+      ]
+    },
+    "10": {
+      "day": 10,
+      "level": "A1",
+      "duration_min": 25,
+      "title_de": "Familie, Hobbys & das Modalverb 'können'",
+      "title_en": "Family, Hobbies & the Modal Verb 'können' (can)",
+      "doctor_intro_de": "Herzlichen Glückwunsch zu Tag zehn! Heute sprichst du über deine Familie, Hobbys und was du gut kannst.",
+      "doctor_intro_en": "Congrats on reaching Day 10! Today you will talk about family and hobbies, and master your first modal verb 'können' (can) with the German verb bracket.",
+      "visual_board": {
+        "heading": "The Modal Verb Bracket (Satzklammer: können)",
+        "blocks": [
+          {
+            "icon": "💪",
+            "de": "ich kann / er kann",
+            "sub": "Same form — no -e or -t!",
+            "en": "I can / he can",
+            "color": "#1e4b7a"
+          },
+          {
+            "icon": "👉",
+            "de": "du kannst / wir können",
+            "sub": "Vowel shifts ö → a in singular",
+            "en": "you can / we can",
+            "color": "#266039"
+          },
+          {
+            "icon": "🎯",
+            "de": "Ich [kann] gut [kochen].",
+            "sub": "2nd verb flies to the END!",
+            "en": "kann #2 ... infinitive at END",
+            "color": "#8c2335"
+          },
+          {
+            "icon": "❤️",
+            "de": "gern / sehr gern",
+            "sub": "Expressing likes & hobbies",
+            "en": "gladly / like doing",
+            "color": "#693899"
+          }
+        ],
+        "rule_en": "Modal Bracket Rule: Put conjugated 'kann' in Position 2, and kick the second verb (in its -en infinitive form) all the way to the very END!"
+      },
+      "vocab": [
+        {
+          "art": "die",
+          "de": "die Familie",
+          "en": "family",
+          "icon": "👨‍👩‍👧‍👦",
+          "ex": "Meine Familie wohnt in Riad."
+        },
+        {
+          "art": "der",
+          "de": "der Bruder",
+          "en": "brother",
+          "icon": "👦",
+          "ex": "Mein Bruder spielt gern Fußball."
+        },
+        {
+          "art": "die",
+          "de": "die Schwester",
+          "en": "sister",
+          "icon": "👧",
+          "ex": "Meine Schwester kann sehr gut kochen."
+        },
+        {
+          "art": "",
+          "de": "können (ich kann)",
+          "en": "can / to be able to",
+          "icon": "💪",
+          "ex": "Ich kann schon ein bisschen Deutsch sprechen!"
+        },
+        {
+          "art": "",
+          "de": "gern",
+          "en": "gladly / like to",
+          "icon": "❤️",
+          "ex": "Ich höre gern Musik und lese gern."
+        },
+        {
+          "art": "",
+          "de": "schwimmen",
+          "en": "to swim",
+          "icon": "🏊",
+          "ex": "Kannst du gut schwimmen?"
+        }
+      ],
+      "listen": [
+        {
+          "id": "d10_l1",
+          "audio": "Ich kann gut Englisch und ein bisschen Deutsch sprechen.",
+          "q_en": "What can the speaker do?",
+          "opts": [
+            "Speak English well and a bit of German",
+            "Play the piano",
+            "Swim fast"
+          ],
+          "ans": "Speak English well and a bit of German",
+          "exp": "'sprechen' sits at the very end because of the modal verb 'kann'."
+        },
+        {
+          "id": "d10_l2",
+          "audio": "Mein Bruder spielt gern Fußball, aber ich gehe lieber spazieren.",
+          "q_en": "What is his brother's hobby?",
+          "opts": [
+            "Football / Soccer",
+            "Reading",
+            "Cooking"
+          ],
+          "ans": "Football / Soccer",
+          "exp": "'spielt gern Fußball' = likes playing football."
+        },
+        {
+          "id": "d10_l3",
+          "audio": "Kannst du am Samstag kommen? Ja, sehr gern!",
+          "q_en": "Can the person come on Saturday?",
+          "opts": [
+            "Yes, gladly",
+            "No, they cannot",
+            "Maybe next week"
+          ],
+          "ans": "Yes, gladly",
+          "exp": "'Ja, sehr gern!' = Yes, gladly!"
+        }
+      ],
+      "reading": {
+        "title": "Meine Familie und unsere Hobbys (My Family & Hobbies)",
+        "lines": [
+          {
+            "de": "Meine Familie ist groß und wir machen am Wochenende viel zusammen.",
+            "en": "My family is big and we do a lot together on weekends."
+          },
+          {
+            "de": "Mein Vater kann sehr gut kochen. Meine Mutter liest gern Bücher.",
+            "en": "My father can cook very well. My mother likes reading books."
+          },
+          {
+            "de": "Mein Bruder spielt gern Fußball und kann schnell schwimmen.",
+            "en": "My brother likes playing football and can swim fast."
+          },
+          {
+            "de": "Und ich? Ich kann schon Deutsch sprechen und ich höre gern Musik!",
+            "en": "And me? I can already speak German and I love listening to music!"
+          }
+        ],
+        "questions": [
+          {
+            "id": "d10_r1",
+            "q_en": "Who cooks very well?",
+            "opts": [
+              "The father (Mein Vater)",
+              "The brother",
+              "The sister"
+            ],
+            "ans": "The father (Mein Vater)",
+            "exp": "The text says: 'Mein Vater kann sehr gut kochen.'"
+          },
+          {
+            "id": "d10_r2",
+            "q_en": "What is the mother's hobby?",
+            "opts": [
+              "Reading books",
+              "Swimming",
+              "Football"
+            ],
+            "ans": "Reading books",
+            "exp": "'Meine Mutter liest gern Bücher.'"
+          },
+          {
+            "id": "d10_r3",
+            "q_en": "Where is the verb 'sprechen' placed in the final line?",
+            "opts": [
+              "At the end of the clause",
+              "In Position 1",
+              "Right after 'kann'"
+            ],
+            "ans": "At the end of the clause",
+            "exp": "'Ich kann schon Deutsch sprechen.'"
+          }
+        ]
+      },
+      "writing": [
+        {
+          "id": "d10_w1",
+          "type": "fill",
+          "prompt_en": "Conjugate 'können': Ich ___ gut Deutsch lernen.",
+          "audio": "Ich kann gut Deutsch lernen.",
+          "accept": [
+            "kann"
+          ],
+          "show": "kann",
+          "exp": "With 'ich' and 'er/sie/es', use 'kann'."
+        },
+        {
+          "id": "d10_w2",
+          "type": "fill",
+          "prompt_en": "Fill in the word for 'like to': Ich höre ___ Musik.",
+          "audio": "Ich höre gern Musik.",
+          "accept": [
+            "gern",
+            "gerne"
+          ],
+          "show": "gern",
+          "exp": "'gern' (or 'gerne') expresses liking an activity."
+        },
+        {
+          "id": "d10_w3",
+          "type": "fill",
+          "prompt_en": "Put the 2nd verb in infinitive at the end (sprechen): Kannst du Deutsch ___?",
+          "audio": "Kannst du Deutsch sprechen?",
+          "accept": [
+            "sprechen",
+            "sprechen?"
+          ],
+          "show": "sprechen",
+          "exp": "The second verb with a modal always stays in infinitive (-en) at the end."
+        }
+      ],
+      "speaking": [
+        {
+          "id": "d10_s1",
+          "de": "Ich kann schon ein bisschen Deutsch sprechen.",
+          "en": "I can already speak a little German."
+        },
+        {
+          "id": "d10_s2",
+          "de": "Ich höre gern Musik.",
+          "en": "I like listening to music."
+        },
+        {
+          "id": "d10_s3",
+          "de": "Mein Bruder spielt gern Fußball.",
+          "en": "My brother likes playing football."
+        }
+      ],
+      "final_quiz": [
+        {
+          "id": "d10_f1",
+          "q_en": "How do you conjugate 'können' with 'er'?",
+          "opts": [
+            "er kann",
+            "er kannt",
+            "er könnst"
+          ],
+          "ans": "er kann",
+          "audio": "Er kann gut kochen.",
+          "exp": "For modal verbs, 'ich' and 'er/sie/es' share the exact same form: kann."
+        },
+        {
+          "id": "d10_f2",
+          "q_en": "Choose the correct word order:",
+          "opts": [
+            "Ich kann heute kommen.",
+            "Ich kann kommen heute.",
+            "Ich heute kann kommen."
+          ],
+          "ans": "Ich kann heute kommen.",
+          "audio": "Ich kann heute kommen.",
+          "exp": "Modal verb in Position 2, infinitive at the very end."
+        },
+        {
+          "id": "d10_f3",
+          "q_en": "How do you say 'I like reading' in German?",
+          "opts": [
+            "Ich lese gern.",
+            "Ich gern lese.",
+            "Ich bin gern lesen."
+          ],
+          "ans": "Ich lese gern.",
+          "audio": "Ich lese gern.",
+          "exp": "Verb in Position 2 + 'gern' right after."
+        }
+      ]
+    }
+  }
+}

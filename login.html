@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/validate.js"></script>
+</head>
+<body class="page-login">
+    <header>
+        <div class="royal-masthead">
+            <img src="images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <h1>Deutsch<span>Akademie</span></h1>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                    <a href="index.html">Home</a>
+                </nav>
+        </div>
+    </header>
+
+    <main class="royal-stage">
+        <section>
+            <img src="images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="images/corner.jpg" class="corner-orn corner-br" alt="">
+            <h2>Student Login</h2>
+            <img src="images/flourish.jpg" class="title-flourish" alt="">
+            <p class="motto">Welcome back to the Academy</p>
+            <form id="frLoginForm" action="pages/level.html?level=A1" onsubmit="event.preventDefault(); localStorage.setItem('da_demo_user', (this.querySelector('input[name=email]')||{value:'Student'}).value); window.location.href='pages/level.html?level=A1';" method="post" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password">
+                </div>
+                <p><input type="submit" value="Login" class="button button-full" onclick="return frCheckLogin()"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+</body>
+</html>

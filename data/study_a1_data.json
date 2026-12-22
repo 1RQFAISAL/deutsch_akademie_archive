@@ -1,0 +1,2054 @@
+{
+    "sounds": [
+        {
+            "symbol": "ä",
+            "rule": "Open \"eh\" sound (like \"e\" in \"bed\" or long \"ai\" in \"air\")",
+            "examples": [
+                "Äpfel",
+                "Mädchen",
+                "spät"
+            ]
+        },
+        {
+            "symbol": "ö",
+            "rule": "Say \"eh\" while rounding your lips tightly like \"o\"",
+            "examples": [
+                "schön",
+                "öffnen",
+                "zwölf"
+            ]
+        },
+        {
+            "symbol": "ü",
+            "rule": "Say \"ee\" while rounding your lips tightly like \"oo\"",
+            "examples": [
+                "üben",
+                "Küche",
+                "müde"
+            ]
+        },
+        {
+            "symbol": "ß",
+            "rule": "Sharp voiceless \"ss\" after long vowels or diphthongs",
+            "examples": [
+                "Straße",
+                "heißen",
+                "groß"
+            ]
+        },
+        {
+            "symbol": "ei \/ ai",
+            "rule": "Always pronounced like English \"eye\"",
+            "examples": [
+                "eins",
+                "mein",
+                "arbeiten"
+            ]
+        },
+        {
+            "symbol": "ie",
+            "rule": "Always a long \"ee\" sound (like \"see\")",
+            "examples": [
+                "vier",
+                "lieben",
+                "fliegen"
+            ]
+        },
+        {
+            "symbol": "eu \/ äu",
+            "rule": "Pronounced like \"oy\" in \"boy\"",
+            "examples": [
+                "Deutsch",
+                "heute",
+                "Häuser"
+            ]
+        },
+        {
+            "symbol": "au",
+            "rule": "Pronounced like \"ow\" in \"house\"",
+            "examples": [
+                "Auto",
+                "Haus",
+                "kaufen"
+            ]
+        },
+        {
+            "symbol": "sch",
+            "rule": "Always pronounced \"sh\" (like \"shoe\")",
+            "examples": [
+                "Schule",
+                "schlafen",
+                "Tisch"
+            ]
+        },
+        {
+            "symbol": "st- \/ sp-",
+            "rule": "At the start of a word\/syllable: \"sht\" \/ \"shp\"",
+            "examples": [
+                "Stadt",
+                "sprechen",
+                "Stuhl"
+            ]
+        },
+        {
+            "symbol": "ch (soft)",
+            "rule": "After i, e, ä, ö, ü: light breathy sound (like \"h\" in \"huge\")",
+            "examples": [
+                "ich",
+                "nicht",
+                "Küche"
+            ]
+        },
+        {
+            "symbol": "ch (hard)",
+            "rule": "After a, o, u, au: deep throat sound (like Arabic خ)",
+            "examples": [
+                "Buch",
+                "machen",
+                "auch"
+            ]
+        },
+        {
+            "symbol": "z \/ tz",
+            "rule": "Sharp \"ts\" sound (like \"ts\" in \"cats\")",
+            "examples": [
+                "Zeit",
+                "Zimmer",
+                "Platz"
+            ]
+        },
+        {
+            "symbol": "v \/ w",
+            "rule": "German \"v\" = \"f\" (in native words); German \"w\" = \"v\"",
+            "examples": [
+                "Vater",
+                "Wasser",
+                "Wohnung"
+            ]
+        },
+        {
+            "symbol": "j",
+            "rule": "Always pronounced like English \"y\" in \"yes\"",
+            "examples": [
+                "ja",
+                "Jahr",
+                "jetzt"
+            ]
+        },
+        {
+            "symbol": "s + vowel",
+            "rule": "Initial \"s\" before a vowel sounds like soft \"z\"",
+            "examples": [
+                "Sonne",
+                "sieben",
+                "sagen"
+            ]
+        },
+        {
+            "symbol": "qu",
+            "rule": "Pronounced \"kv\" (like \"k\" + \"v\")",
+            "examples": [
+                "Quittung",
+                "bequem",
+                "Qualität"
+            ]
+        },
+        {
+            "symbol": "h (silent)",
+            "rule": "After a vowel, \"h\" is silent and makes the vowel long",
+            "examples": [
+                "Uhr",
+                "wohnen",
+                "fahren"
+            ]
+        }
+    ],
+    "calendar": {
+        "days": [
+            {
+                "de": "Montag",
+                "en": "Monday"
+            },
+            {
+                "de": "Dienstag",
+                "en": "Tuesday"
+            },
+            {
+                "de": "Mittwoch",
+                "en": "Wednesday"
+            },
+            {
+                "de": "Donnerstag",
+                "en": "Thursday"
+            },
+            {
+                "de": "Freitag",
+                "en": "Friday"
+            },
+            {
+                "de": "Samstag",
+                "en": "Saturday"
+            },
+            {
+                "de": "Sonntag",
+                "en": "Sunday"
+            }
+        ],
+        "months": [
+            {
+                "de": "Januar",
+                "en": "January"
+            },
+            {
+                "de": "Februar",
+                "en": "February"
+            },
+            {
+                "de": "März",
+                "en": "March"
+            },
+            {
+                "de": "April",
+                "en": "April"
+            },
+            {
+                "de": "Mai",
+                "en": "May"
+            },
+            {
+                "de": "Juni",
+                "en": "June"
+            },
+            {
+                "de": "Juli",
+                "en": "July"
+            },
+            {
+                "de": "August",
+                "en": "August"
+            },
+            {
+                "de": "September",
+                "en": "September"
+            },
+            {
+                "de": "Oktober",
+                "en": "October"
+            },
+            {
+                "de": "November",
+                "en": "November"
+            },
+            {
+                "de": "Dezember",
+                "en": "December"
+            }
+        ],
+        "seasons": [
+            {
+                "de": "der Frühling",
+                "en": "Spring"
+            },
+            {
+                "de": "der Sommer",
+                "en": "Summer"
+            },
+            {
+                "de": "der Herbst",
+                "en": "Autumn \/ Fall"
+            },
+            {
+                "de": "der Winter",
+                "en": "Winter"
+            }
+        ]
+    },
+    "article_rules": [
+        {
+            "art": "der",
+            "label": "Masculine (der)",
+            "endings": [
+                "-er (der Lehrer)",
+                "-ig (der Honig)",
+                "-ling (der Frühling)",
+                "-ismus (der Tourismus)",
+                "-or (der Motor)"
+            ],
+            "groups": "Male persons, days of the week, months, seasons, weather (der Regen, der Schnee), car brands (der BMW)."
+        },
+        {
+            "art": "die",
+            "label": "Feminine (die)",
+            "endings": [
+                "-ung (die Wohnung)",
+                "-heit (die Gesundheit)",
+                "-keit (die Möglichkeit)",
+                "-schaft (die Freundschaft)",
+                "-tion (die Station)",
+                "-tät (die Universität)",
+                "-in (die Ärztin)"
+            ],
+            "groups": "Female persons, most nouns ending in -e (~80%, e.g., die Lampe, die Straße), all plural nouns (die Kinder)."
+        },
+        {
+            "art": "das",
+            "label": "Neuter (das)",
+            "endings": [
+                "-chen (das Mädchen)",
+                "-lein (das Büchlein)",
+                "-ment (das Dokument)",
+                "-um (das Zentrum)",
+                "-ma (das Thema)"
+            ],
+            "groups": "Nouns made from verb infinitives (das Essen, das Leben), colors (das Blau), letters, hotels & cafés."
+        }
+    ],
+    "vocab": [
+        {
+            "art": "der",
+            "word": "Mann",
+            "pl": "die Männer",
+            "en": "man \/ husband",
+            "cat": "People & Family",
+            "ex": "Der Mann arbeitet im Büro."
+        },
+        {
+            "art": "die",
+            "word": "Frau",
+            "pl": "die Frauen",
+            "en": "woman \/ wife",
+            "cat": "People & Family",
+            "ex": "Die Frau spricht sehr gut Deutsch."
+        },
+        {
+            "art": "das",
+            "word": "Kind",
+            "pl": "die Kinder",
+            "en": "child",
+            "cat": "People & Family",
+            "ex": "Das Kind spielt im Park."
+        },
+        {
+            "art": "die",
+            "word": "Familie",
+            "pl": "die Familien",
+            "en": "family",
+            "cat": "People & Family",
+            "ex": "Meine Familie wohnt in der Stadt."
+        },
+        {
+            "art": "der",
+            "word": "Vater",
+            "pl": "die Väter",
+            "en": "father",
+            "cat": "People & Family",
+            "ex": "Mein Vater trinkt morgens Kaffee."
+        },
+        {
+            "art": "die",
+            "word": "Mutter",
+            "pl": "die Mütter",
+            "en": "mother",
+            "cat": "People & Family",
+            "ex": "Meine Mutter kocht sehr lecker."
+        },
+        {
+            "art": "der",
+            "word": "Bruder",
+            "pl": "die Brüder",
+            "en": "brother",
+            "cat": "People & Family",
+            "ex": "Ich habe einen Bruder."
+        },
+        {
+            "art": "die",
+            "word": "Schwester",
+            "pl": "die Schwestern",
+            "en": "sister",
+            "cat": "People & Family",
+            "ex": "Meine Schwester studiert Medizin."
+        },
+        {
+            "art": "die",
+            "word": "Eltern",
+            "pl": "Plural only",
+            "en": "parents",
+            "cat": "People & Family",
+            "ex": "Meine Eltern besuchen mich heute."
+        },
+        {
+            "art": "der",
+            "word": "Freund",
+            "pl": "die Freunde",
+            "en": "friend (male)",
+            "cat": "People & Family",
+            "ex": "Ich treffe meinen Freund im Café."
+        },
+        {
+            "art": "die",
+            "word": "Freundin",
+            "pl": "die Freundinnen",
+            "en": "friend (female)",
+            "cat": "People & Family",
+            "ex": "Meine Freundin lernt auch Deutsch."
+        },
+        {
+            "art": "der",
+            "word": "Onkel",
+            "pl": "die Onkel",
+            "en": "uncle",
+            "cat": "People & Family",
+            "ex": "Mein Onkel wohnt in der Nähe."
+        },
+        {
+            "art": "der",
+            "word": "Name",
+            "pl": "die Namen",
+            "en": "name",
+            "cat": "People & Family",
+            "ex": "Wie ist Ihr Name, bitte?"
+        },
+        {
+            "art": "der",
+            "word": "Nachbar",
+            "pl": "die Nachbarn",
+            "en": "neighbor",
+            "cat": "People & Family",
+            "ex": "Unser Nachbar ist sehr freundlich."
+        },
+        {
+            "art": "die",
+            "word": "Wohnung",
+            "pl": "die Wohnungen",
+            "en": "apartment",
+            "cat": "Home & Objects",
+            "ex": "Die Wohnung ist hell und ruhig."
+        },
+        {
+            "art": "das",
+            "word": "Haus",
+            "pl": "die Häuser",
+            "en": "house",
+            "cat": "Home & Objects",
+            "ex": "Das Haus hat einen kleinen Garten."
+        },
+        {
+            "art": "das",
+            "word": "Zimmer",
+            "pl": "die Zimmer",
+            "en": "room",
+            "cat": "Home & Objects",
+            "ex": "Mein Zimmer ist sehr gemütlich."
+        },
+        {
+            "art": "die",
+            "word": "Küche",
+            "pl": "die Küchen",
+            "en": "kitchen",
+            "cat": "Home & Objects",
+            "ex": "Die Küche ist klein, aber modern."
+        },
+        {
+            "art": "das",
+            "word": "Bad",
+            "pl": "die Bäder",
+            "en": "bathroom",
+            "cat": "Home & Objects",
+            "ex": "Das Bad ist sauber."
+        },
+        {
+            "art": "das",
+            "word": "Bett",
+            "pl": "die Betten",
+            "en": "bed",
+            "cat": "Home & Objects",
+            "ex": "Das Bett steht links an der Wand."
+        },
+        {
+            "art": "der",
+            "word": "Tisch",
+            "pl": "die Tische",
+            "en": "table",
+            "cat": "Home & Objects",
+            "ex": "Der Laptop liegt auf dem Tisch."
+        },
+        {
+            "art": "der",
+            "word": "Stuhl",
+            "pl": "die Stühle",
+            "en": "chair",
+            "cat": "Home & Objects",
+            "ex": "Dieser Stuhl ist sehr bequem."
+        },
+        {
+            "art": "das",
+            "word": "Fenster",
+            "pl": "die Fenster",
+            "en": "window",
+            "cat": "Home & Objects",
+            "ex": "Mach bitte das Fenster auf."
+        },
+        {
+            "art": "die",
+            "word": "Tür",
+            "pl": "die Türen",
+            "en": "door",
+            "cat": "Home & Objects",
+            "ex": "Die Tür ist offen."
+        },
+        {
+            "art": "der",
+            "word": "Schlüssel",
+            "pl": "die Schlüssel",
+            "en": "key",
+            "cat": "Home & Objects",
+            "ex": "Wo ist mein Schlüssel?"
+        },
+        {
+            "art": "das",
+            "word": "Handy",
+            "pl": "die Handys",
+            "en": "mobile phone",
+            "cat": "Home & Objects",
+            "ex": "Mein Handy liegt auf dem Schreibtisch."
+        },
+        {
+            "art": "die",
+            "word": "Lampe",
+            "pl": "die Lampen",
+            "en": "lamp",
+            "cat": "Home & Objects",
+            "ex": "Die Lampe gibt warmes Licht."
+        },
+        {
+            "art": "die",
+            "word": "Tasche",
+            "pl": "die Taschen",
+            "en": "bag",
+            "cat": "Home & Objects",
+            "ex": "Mein Buch ist in der Tasche."
+        },
+        {
+            "art": "die",
+            "word": "Miete",
+            "pl": "die Mieten",
+            "en": "rent",
+            "cat": "Home & Objects",
+            "ex": "Die Miete ist nicht zu hoch."
+        },
+        {
+            "art": "das",
+            "word": "Wasser",
+            "pl": "—",
+            "en": "water",
+            "cat": "Food & Drink",
+            "ex": "Ich trinke jeden Tag viel Wasser."
+        },
+        {
+            "art": "der",
+            "word": "Kaffee",
+            "pl": "—",
+            "en": "coffee",
+            "cat": "Food & Drink",
+            "ex": "Einen Kaffee ohne Zucker, bitte."
+        },
+        {
+            "art": "der",
+            "word": "Tee",
+            "pl": "die Tees",
+            "en": "tea",
+            "cat": "Food & Drink",
+            "ex": "Ich trinke gern heißen Tee."
+        },
+        {
+            "art": "die",
+            "word": "Milch",
+            "pl": "—",
+            "en": "milk",
+            "cat": "Food & Drink",
+            "ex": "Wir brauchen noch frische Milch."
+        },
+        {
+            "art": "das",
+            "word": "Brot",
+            "pl": "die Brote",
+            "en": "bread",
+            "cat": "Food & Drink",
+            "ex": "Das Brot ist noch warm."
+        },
+        {
+            "art": "die",
+            "word": "Butter",
+            "pl": "—",
+            "en": "butter",
+            "cat": "Food & Drink",
+            "ex": "Wo steht die Butter?"
+        },
+        {
+            "art": "der",
+            "word": "Käse",
+            "pl": "—",
+            "en": "cheese",
+            "cat": "Food & Drink",
+            "ex": "Ich esse Brot mit Käse."
+        },
+        {
+            "art": "das",
+            "word": "Ei",
+            "pl": "die Eier",
+            "en": "egg",
+            "cat": "Food & Drink",
+            "ex": "Zum Frühstück esse ich zwei Eier."
+        },
+        {
+            "art": "das",
+            "word": "Hähnchen",
+            "pl": "die Hähnchen",
+            "en": "chicken",
+            "cat": "Food & Drink",
+            "ex": "Ich nehme das Hähnchen mit Reis."
+        },
+        {
+            "art": "der",
+            "word": "Reis",
+            "pl": "—",
+            "en": "rice",
+            "cat": "Food & Drink",
+            "ex": "Der Reis schmeckt sehr gut."
+        },
+        {
+            "art": "der",
+            "word": "Apfel",
+            "pl": "die Äpfel",
+            "en": "apple",
+            "cat": "Food & Drink",
+            "ex": "Ein Kilo Äpfel, bitte."
+        },
+        {
+            "art": "das",
+            "word": "Obst",
+            "pl": "—",
+            "en": "fruit",
+            "cat": "Food & Drink",
+            "ex": "Frisches Obst ist sehr gesund."
+        },
+        {
+            "art": "das",
+            "word": "Gemüse",
+            "pl": "—",
+            "en": "vegetables",
+            "cat": "Food & Drink",
+            "ex": "Ich kaufe Gemüse im Supermarkt."
+        },
+        {
+            "art": "das",
+            "word": "Frühstück",
+            "pl": "—",
+            "en": "breakfast",
+            "cat": "Food & Drink",
+            "ex": "Das Frühstück beginnt um sieben Uhr."
+        },
+        {
+            "art": "die",
+            "word": "Rechnung",
+            "pl": "die Rechnungen",
+            "en": "bill \/ invoice",
+            "cat": "Food & Drink",
+            "ex": "Die Rechnung, bitte!"
+        },
+        {
+            "art": "die",
+            "word": "Stadt",
+            "pl": "die Städte",
+            "en": "city",
+            "cat": "City & Travel",
+            "ex": "Die Stadt ist groß und modern."
+        },
+        {
+            "art": "die",
+            "word": "Straße",
+            "pl": "die Straßen",
+            "en": "street",
+            "cat": "City & Travel",
+            "ex": "Die Straße ist abends sehr ruhig."
+        },
+        {
+            "art": "der",
+            "word": "Bahnhof",
+            "pl": "die Bahnhöfe",
+            "en": "train station",
+            "cat": "City & Travel",
+            "ex": "Wo ist der Bahnhof, bitte?"
+        },
+        {
+            "art": "der",
+            "word": "Flughafen",
+            "pl": "die Flughäfen",
+            "en": "airport",
+            "cat": "City & Travel",
+            "ex": "Das Taxi fährt zum Flughafen."
+        },
+        {
+            "art": "der",
+            "word": "Zug",
+            "pl": "die Züge",
+            "en": "train",
+            "cat": "City & Travel",
+            "ex": "Der Zug fährt um neun Uhr ab."
+        },
+        {
+            "art": "der",
+            "word": "Bus",
+            "pl": "die Busse",
+            "en": "bus",
+            "cat": "City & Travel",
+            "ex": "Welcher Bus fährt ins Zentrum?"
+        },
+        {
+            "art": "das",
+            "word": "Auto",
+            "pl": "die Autos",
+            "en": "car",
+            "cat": "City & Travel",
+            "ex": "Ich fahre mit dem Auto zur Arbeit."
+        },
+        {
+            "art": "die",
+            "word": "Fahrkarte",
+            "pl": "die Fahrkarten",
+            "en": "ticket",
+            "cat": "City & Travel",
+            "ex": "Ich brauche eine Fahrkarte nach Berlin."
+        },
+        {
+            "art": "das",
+            "word": "Hotel",
+            "pl": "die Hotels",
+            "en": "hotel",
+            "cat": "City & Travel",
+            "ex": "Das Hotel liegt direkt am Park."
+        },
+        {
+            "art": "der",
+            "word": "Supermarkt",
+            "pl": "die Supermärkte",
+            "en": "supermarket",
+            "cat": "City & Travel",
+            "ex": "Der Supermarkt öffnet um acht Uhr."
+        },
+        {
+            "art": "die",
+            "word": "Apotheke",
+            "pl": "die Apotheken",
+            "en": "pharmacy",
+            "cat": "City & Travel",
+            "ex": "Die Apotheke ist neben der Bank."
+        },
+        {
+            "art": "die",
+            "word": "Bank",
+            "pl": "die Banken",
+            "en": "bank",
+            "cat": "City & Travel",
+            "ex": "Die Bank schließt um siebzehn Uhr."
+        },
+        {
+            "art": "die",
+            "word": "Ampel",
+            "pl": "die Ampeln",
+            "en": "traffic light",
+            "cat": "City & Travel",
+            "ex": "An der Ampel gehen Sie links."
+        },
+        {
+            "art": "der",
+            "word": "Parkplatz",
+            "pl": "die Parkplätze",
+            "en": "parking spot \/ lot",
+            "cat": "City & Travel",
+            "ex": "Dort drüben ist ein freier Parkplatz."
+        },
+        {
+            "art": "der",
+            "word": "Pass",
+            "pl": "die Pässe",
+            "en": "passport",
+            "cat": "City & Travel",
+            "ex": "Hier ist mein Pass."
+        },
+        {
+            "art": "die",
+            "word": "Arbeit",
+            "pl": "die Arbeiten",
+            "en": "work \/ job",
+            "cat": "Work & Study",
+            "ex": "Die Arbeit macht mir Spaß."
+        },
+        {
+            "art": "der",
+            "word": "Beruf",
+            "pl": "die Berufe",
+            "en": "profession",
+            "cat": "Work & Study",
+            "ex": "Was sind Sie von Beruf?"
+        },
+        {
+            "art": "die",
+            "word": "Firma",
+            "pl": "die Firmen",
+            "en": "company",
+            "cat": "Work & Study",
+            "ex": "Ich arbeite bei einer großen Firma."
+        },
+        {
+            "art": "das",
+            "word": "Büro",
+            "pl": "die Büros",
+            "en": "office",
+            "cat": "Work & Study",
+            "ex": "Das Büro ist im dritten Stock."
+        },
+        {
+            "art": "der",
+            "word": "Kollege",
+            "pl": "die Kollegen",
+            "en": "colleague (male)",
+            "cat": "Work & Study",
+            "ex": "Mein Kollege hilft mir oft."
+        },
+        {
+            "art": "die",
+            "word": "Universität",
+            "pl": "die Universitäten",
+            "en": "university",
+            "cat": "Work & Study",
+            "ex": "Ich studiere Informatik an der Universität."
+        },
+        {
+            "art": "der",
+            "word": "Kurs",
+            "pl": "die Kurse",
+            "en": "course",
+            "cat": "Work & Study",
+            "ex": "Der Deutschkurs dauert zwei Stunden."
+        },
+        {
+            "art": "die",
+            "word": "Sprache",
+            "pl": "die Sprachen",
+            "en": "language",
+            "cat": "Work & Study",
+            "ex": "Deutsch ist eine interessante Sprache."
+        },
+        {
+            "art": "das",
+            "word": "Buch",
+            "pl": "die Bücher",
+            "en": "book",
+            "cat": "Work & Study",
+            "ex": "Ich lese jeden Abend ein Buch."
+        },
+        {
+            "art": "das",
+            "word": "Wort",
+            "pl": "die Wörter",
+            "en": "word",
+            "cat": "Work & Study",
+            "ex": "Was bedeutet dieses Wort?"
+        },
+        {
+            "art": "die",
+            "word": "Frage",
+            "pl": "die Fragen",
+            "en": "question",
+            "cat": "Work & Study",
+            "ex": "Ich habe eine kurze Frage."
+        },
+        {
+            "art": "die",
+            "word": "Antwort",
+            "pl": "die Antworten",
+            "en": "answer",
+            "cat": "Work & Study",
+            "ex": "Danke für die schnelle Antwort."
+        },
+        {
+            "art": "die",
+            "word": "Prüfung",
+            "pl": "die Prüfungen",
+            "en": "exam",
+            "cat": "Work & Study",
+            "ex": "Viel Erfolg bei der Prüfung!"
+        },
+        {
+            "art": "der",
+            "word": "Computer",
+            "pl": "die Computer",
+            "en": "computer",
+            "cat": "Work & Study",
+            "ex": "Ich lerne am Computer."
+        },
+        {
+            "art": "das",
+            "word": "Formular",
+            "pl": "die Formulare",
+            "en": "form",
+            "cat": "Work & Study",
+            "ex": "Bitte füllen Sie das Formular aus."
+        },
+        {
+            "art": "der",
+            "word": "Arzt",
+            "pl": "die Ärzte",
+            "en": "doctor",
+            "cat": "Body & Health",
+            "ex": "Ich brauche einen Termin beim Arzt."
+        },
+        {
+            "art": "der",
+            "word": "Termin",
+            "pl": "die Termine",
+            "en": "appointment",
+            "cat": "Body & Health",
+            "ex": "Am Montag habe ich einen Termin."
+        },
+        {
+            "art": "der",
+            "word": "Kopf",
+            "pl": "die Köpfe",
+            "en": "head",
+            "cat": "Body & Health",
+            "ex": "Mein Kopf tut weh."
+        },
+        {
+            "art": "das",
+            "word": "Auge",
+            "pl": "die Augen",
+            "en": "eye",
+            "cat": "Body & Health",
+            "ex": "Meine Augen sind müde."
+        },
+        {
+            "art": "die",
+            "word": "Hand",
+            "pl": "die Hände",
+            "en": "hand",
+            "cat": "Body & Health",
+            "ex": "Ich wasche mir die Hände."
+        },
+        {
+            "art": "der",
+            "word": "Fuß",
+            "pl": "die Füße",
+            "en": "foot",
+            "cat": "Body & Health",
+            "ex": "Zu Fuß dauert es fünf Minuten."
+        },
+        {
+            "art": "das",
+            "word": "Fieber",
+            "pl": "—",
+            "en": "fever",
+            "cat": "Body & Health",
+            "ex": "Er ist krank und hat Fieber."
+        },
+        {
+            "art": "die",
+            "word": "Medizin",
+            "pl": "—",
+            "en": "medicine",
+            "cat": "Body & Health",
+            "ex": "Die Medizin hilft schnell."
+        },
+        {
+            "art": "das",
+            "word": "Krankenhaus",
+            "pl": "die Krankenhäuser",
+            "en": "hospital",
+            "cat": "Body & Health",
+            "ex": "Das Krankenhaus ist nicht weit."
+        },
+        {
+            "art": "die",
+            "word": "Gesundheit",
+            "pl": "—",
+            "en": "health \/ bless you!",
+            "cat": "Body & Health",
+            "ex": "Gesundheit ist sehr wichtig."
+        },
+        {
+            "art": "die",
+            "word": "Zeit",
+            "pl": "die Zeiten",
+            "en": "time",
+            "cat": "Time & Weather",
+            "ex": "Hast du morgen Zeit?"
+        },
+        {
+            "art": "die",
+            "word": "Uhr",
+            "pl": "die Uhren",
+            "en": "clock \/ o'clock",
+            "cat": "Time & Weather",
+            "ex": "Es ist genau acht Uhr."
+        },
+        {
+            "art": "die",
+            "word": "Stunde",
+            "pl": "die Stunden",
+            "en": "hour",
+            "cat": "Time & Weather",
+            "ex": "Ich gehe eine Stunde spazieren."
+        },
+        {
+            "art": "die",
+            "word": "Minute",
+            "pl": "die Minuten",
+            "en": "minute",
+            "cat": "Time & Weather",
+            "ex": "Ich bin in zehn Minuten fertig."
+        },
+        {
+            "art": "der",
+            "word": "Tag",
+            "pl": "die Tage",
+            "en": "day",
+            "cat": "Time & Weather",
+            "ex": "Guten Tag! Wie geht es Ihnen?"
+        },
+        {
+            "art": "die",
+            "word": "Woche",
+            "pl": "die Wochen",
+            "en": "week",
+            "cat": "Time & Weather",
+            "ex": "Wir sehen uns nächste Woche."
+        },
+        {
+            "art": "das",
+            "word": "Wochenende",
+            "pl": "die Wochenenden",
+            "en": "weekend",
+            "cat": "Time & Weather",
+            "ex": "Am Wochenende habe ich frei."
+        },
+        {
+            "art": "der",
+            "word": "Monat",
+            "pl": "die Monate",
+            "en": "month",
+            "cat": "Time & Weather",
+            "ex": "Ein Jahr hat zwölf Monate."
+        },
+        {
+            "art": "das",
+            "word": "Jahr",
+            "pl": "die Jahre",
+            "en": "year",
+            "cat": "Time & Weather",
+            "ex": "Ich bin dreißig Jahre alt."
+        },
+        {
+            "art": "das",
+            "word": "Wetter",
+            "pl": "—",
+            "en": "weather",
+            "cat": "Time & Weather",
+            "ex": "Wie ist das Wetter heute?"
+        },
+        {
+            "art": "die",
+            "word": "Sonne",
+            "pl": "—",
+            "en": "sun",
+            "cat": "Time & Weather",
+            "ex": "Heute scheint die Sonne."
+        },
+        {
+            "art": "der",
+            "word": "Regen",
+            "pl": "—",
+            "en": "rain",
+            "cat": "Time & Weather",
+            "ex": "Bei Regen bleibe ich zu Hause."
+        },
+        {
+            "art": "das",
+            "word": "Geld",
+            "pl": "—",
+            "en": "money",
+            "cat": "Shopping & Money",
+            "ex": "Ich habe genug Geld dabei."
+        },
+        {
+            "art": "der",
+            "word": "Preis",
+            "pl": "die Preise",
+            "en": "price",
+            "cat": "Shopping & Money",
+            "ex": "Der Preis ist wirklich fair."
+        },
+        {
+            "art": "die",
+            "word": "Karte",
+            "pl": "die Karten",
+            "en": "card \/ map",
+            "cat": "Shopping & Money",
+            "ex": "Kann ich mit Karte bezahlen?"
+        },
+        {
+            "art": "die",
+            "word": "Quittung",
+            "pl": "die Quittungen",
+            "en": "receipt",
+            "cat": "Shopping & Money",
+            "ex": "Die Quittung, bitte."
+        },
+        {
+            "art": "die",
+            "word": "Größe",
+            "pl": "die Größen",
+            "en": "size",
+            "cat": "Shopping & Money",
+            "ex": "Diese Größe passt mir perfekt."
+        },
+        {
+            "art": "die",
+            "word": "Jacke",
+            "pl": "die Jacken",
+            "en": "jacket",
+            "cat": "Shopping & Money",
+            "ex": "Ich suche eine schwarze Jacke."
+        },
+        {
+            "art": "der",
+            "word": "Schuh",
+            "pl": "die Schuhe",
+            "en": "shoe",
+            "cat": "Shopping & Money",
+            "ex": "Die Schuhe sind sehr bequem."
+        },
+        {
+            "art": "das",
+            "word": "Geschenk",
+            "pl": "die Geschenke",
+            "en": "gift",
+            "cat": "Shopping & Money",
+            "ex": "Ich kaufe ein Geschenk zum Geburtstag."
+        },
+        {
+            "art": "das",
+            "word": "Konto",
+            "pl": "die Konten",
+            "en": "bank account",
+            "cat": "Shopping & Money",
+            "ex": "Ich möchte ein Konto eröffnen."
+        },
+        {
+            "art": "die",
+            "word": "Farbe",
+            "pl": "die Farben",
+            "en": "color",
+            "cat": "Shopping & Money",
+            "ex": "Diese Farbe gefällt mir sehr."
+        },
+        {
+            "art": "adj",
+            "word": "groß \/ klein",
+            "pl": "antonyms",
+            "en": "big \/ small",
+            "cat": "Adjectives",
+            "ex": "Die Wohnung ist groß, aber die Küche ist klein."
+        },
+        {
+            "art": "adj",
+            "word": "neu \/ alt",
+            "pl": "antonyms",
+            "en": "new \/ old",
+            "cat": "Adjectives",
+            "ex": "Das Handy ist neu, der Laptop ist alt."
+        },
+        {
+            "art": "adj",
+            "word": "teuer \/ billig",
+            "pl": "antonyms",
+            "en": "expensive \/ cheap",
+            "cat": "Adjectives",
+            "ex": "Die Jacke ist nicht teuer, sie ist billig."
+        },
+        {
+            "art": "adj",
+            "word": "schnell \/ langsam",
+            "pl": "antonyms",
+            "en": "fast \/ slow",
+            "cat": "Adjectives",
+            "ex": "Sprechen Sie bitte etwas langsamer."
+        },
+        {
+            "art": "adj",
+            "word": "heiß \/ kalt",
+            "pl": "antonyms",
+            "en": "hot \/ cold",
+            "cat": "Adjectives",
+            "ex": "Im Sommer ist es heiß, im Winter kalt."
+        },
+        {
+            "art": "adj",
+            "word": "leicht \/ schwer",
+            "pl": "antonyms",
+            "en": "easy \/ difficult (heavy)",
+            "cat": "Adjectives",
+            "ex": "Die Aufgabe ist heute sehr leicht."
+        },
+        {
+            "art": "adj",
+            "word": "wichtig",
+            "pl": "adjective",
+            "en": "important",
+            "cat": "Adjectives",
+            "ex": "Dieser Termin ist sehr wichtig."
+        },
+        {
+            "art": "adj",
+            "word": "pünktlich",
+            "pl": "adjective",
+            "en": "punctual \/ on time",
+            "cat": "Adjectives",
+            "ex": "Der Zug ist heute pünktlich."
+        },
+        {
+            "art": "adj",
+            "word": "gesund \/ krank",
+            "pl": "antonyms",
+            "en": "healthy \/ sick",
+            "cat": "Adjectives",
+            "ex": "Ich esse gern etwas Gesundes."
+        },
+        {
+            "art": "adj",
+            "word": "ruhig \/ laut",
+            "pl": "antonyms",
+            "en": "quiet \/ loud",
+            "cat": "Adjectives",
+            "ex": "Abends ist die Straße sehr ruhig."
+        },
+        {
+            "art": "adj",
+            "word": "hell \/ dunkel",
+            "pl": "antonyms",
+            "en": "bright \/ dark",
+            "cat": "Adjectives",
+            "ex": "Mein Zimmer ist schön hell."
+        },
+        {
+            "art": "adj",
+            "word": "müde \/ wach",
+            "pl": "antonyms",
+            "en": "tired \/ awake",
+            "cat": "Adjectives",
+            "ex": "Nach der Schicht bin ich ein bisschen müde."
+        }
+    ],
+    "verbs": [
+        {
+            "inf": "sein",
+            "en": "to be",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist gewesen",
+            "conj": [
+                "bin",
+                "bist",
+                "ist",
+                "sind",
+                "seid",
+                "sind"
+            ],
+            "ex": "Ich bin heute zu Hause."
+        },
+        {
+            "inf": "haben",
+            "en": "to have",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gehabt",
+            "conj": [
+                "habe",
+                "hast",
+                "hat",
+                "haben",
+                "habt",
+                "haben"
+            ],
+            "ex": "Hast du heute Zeit?"
+        },
+        {
+            "inf": "werden",
+            "en": "to become",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist geworden",
+            "conj": [
+                "werde",
+                "wirst",
+                "wird",
+                "werden",
+                "werdet",
+                "werden"
+            ],
+            "ex": "Es wird abends schnell dunkel."
+        },
+        {
+            "inf": "sprechen",
+            "en": "to speak",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gesprochen",
+            "conj": [
+                "spreche",
+                "sprichst",
+                "spricht",
+                "sprechen",
+                "sprecht",
+                "sprechen"
+            ],
+            "ex": "Ich spreche Arabisch, Englisch und Deutsch."
+        },
+        {
+            "inf": "essen",
+            "en": "to eat",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gegessen",
+            "conj": [
+                "esse",
+                "isst",
+                "isst",
+                "essen",
+                "esst",
+                "essen"
+            ],
+            "ex": "Was isst du mittags gern?"
+        },
+        {
+            "inf": "fahren",
+            "en": "to drive \/ go",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist gefahren",
+            "conj": [
+                "fahre",
+                "fährst",
+                "fährt",
+                "fahren",
+                "fahrt",
+                "fahren"
+            ],
+            "ex": "Der Zug fährt um acht Uhr ab."
+        },
+        {
+            "inf": "lesen",
+            "en": "to read",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gelesen",
+            "conj": [
+                "lese",
+                "liest",
+                "liest",
+                "lesen",
+                "lest",
+                "lesen"
+            ],
+            "ex": "Abends liest er ein Buch."
+        },
+        {
+            "inf": "sehen",
+            "en": "to see",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gesehen",
+            "conj": [
+                "sehe",
+                "siehst",
+                "sieht",
+                "sehen",
+                "seht",
+                "sehen"
+            ],
+            "ex": "Wir sehen uns morgen."
+        },
+        {
+            "inf": "schlafen",
+            "en": "to sleep",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat geschlafen",
+            "conj": [
+                "schlafe",
+                "schläfst",
+                "schläft",
+                "schlafen",
+                "schlaft",
+                "schlafen"
+            ],
+            "ex": "Ich schlafe meistens sieben Stunden."
+        },
+        {
+            "inf": "nehmen",
+            "en": "to take",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat genommen",
+            "conj": [
+                "nehme",
+                "nimmst",
+                "nimmt",
+                "nehmen",
+                "nehmt",
+                "nehmen"
+            ],
+            "ex": "Ich nehme das Hähnchen mit Reis."
+        },
+        {
+            "inf": "geben",
+            "en": "to give",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gegeben",
+            "conj": [
+                "gebe",
+                "gibst",
+                "gibt",
+                "geben",
+                "gebt",
+                "geben"
+            ],
+            "ex": "Hier gibt es viele Cafés."
+        },
+        {
+            "inf": "helfen",
+            "en": "to help",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat geholfen",
+            "conj": [
+                "helfe",
+                "hilfst",
+                "hilft",
+                "helfen",
+                "helft",
+                "helfen"
+            ],
+            "ex": "Kannst du mir bitte helfen?"
+        },
+        {
+            "inf": "treffen",
+            "en": "to meet",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat getroffen",
+            "conj": [
+                "treffe",
+                "triffst",
+                "trifft",
+                "treffen",
+                "trefft",
+                "treffen"
+            ],
+            "ex": "Am Freitag treffe ich meine Freunde."
+        },
+        {
+            "inf": "wissen",
+            "en": "to know (a fact)",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gewusst",
+            "conj": [
+                "weiß",
+                "weißt",
+                "weiß",
+                "wissen",
+                "wisst",
+                "wissen"
+            ],
+            "ex": "Ich weiß es leider nicht genau."
+        },
+        {
+            "inf": "gehen",
+            "en": "to go \/ walk",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist gegangen",
+            "conj": [
+                "gehe",
+                "gehst",
+                "geht",
+                "gehen",
+                "geht",
+                "gehen"
+            ],
+            "ex": "Ich gehe jeden Abend spazieren."
+        },
+        {
+            "inf": "kommen",
+            "en": "to come",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist gekommen",
+            "conj": [
+                "komme",
+                "kommst",
+                "kommt",
+                "kommen",
+                "kommt",
+                "kommen"
+            ],
+            "ex": "Woher kommst du?"
+        },
+        {
+            "inf": "trinken",
+            "en": "to drink",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat getrunken",
+            "conj": [
+                "trinke",
+                "trinkst",
+                "trinkt",
+                "trinken",
+                "trinkt",
+                "trinken"
+            ],
+            "ex": "Ich trinke morgens Tee."
+        },
+        {
+            "inf": "schreiben",
+            "en": "to write",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat geschrieben",
+            "conj": [
+                "schreibe",
+                "schreibst",
+                "schreibt",
+                "schreiben",
+                "schreibt",
+                "schreiben"
+            ],
+            "ex": "Schreib mir bitte eine Nachricht."
+        },
+        {
+            "inf": "bleiben",
+            "en": "to stay",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist geblieben",
+            "conj": [
+                "bleibe",
+                "bleibst",
+                "bleibt",
+                "bleiben",
+                "bleibt",
+                "bleiben"
+            ],
+            "ex": "Heute bleibe ich zu Hause."
+        },
+        {
+            "inf": "finden",
+            "en": "to find",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat gefunden",
+            "conj": [
+                "finde",
+                "findest",
+                "findet",
+                "finden",
+                "findet",
+                "finden"
+            ],
+            "ex": "Ich finde meine Brille nicht."
+        },
+        {
+            "inf": "verstehen",
+            "en": "to understand",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat verstanden",
+            "conj": [
+                "verstehe",
+                "verstehst",
+                "versteht",
+                "verstehen",
+                "versteht",
+                "verstehen"
+            ],
+            "ex": "Alles klar, ich habe verstanden."
+        },
+        {
+            "inf": "fliegen",
+            "en": "to fly",
+            "type": "Irregular",
+            "aux": "sein",
+            "perf": "ist geflogen",
+            "conj": [
+                "fliege",
+                "fliegst",
+                "fliegt",
+                "fliegen",
+                "fliegt",
+                "fliegen"
+            ],
+            "ex": "Wir fliegen im Sommer nach München."
+        },
+        {
+            "inf": "heißen",
+            "en": "to be called",
+            "type": "Irregular",
+            "aux": "haben",
+            "perf": "hat geheißen",
+            "conj": [
+                "heiße",
+                "heißt",
+                "heißt",
+                "heißen",
+                "heißt",
+                "heißen"
+            ],
+            "ex": "Wie heißt du?"
+        },
+        {
+            "inf": "können",
+            "en": "can \/ to be able to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "hat gekonnt",
+            "conj": [
+                "kann",
+                "kannst",
+                "kann",
+                "können",
+                "könnt",
+                "können"
+            ],
+            "ex": "Kann ich mit Karte bezahlen?"
+        },
+        {
+            "inf": "müssen",
+            "en": "must \/ have to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "hat gemusst",
+            "conj": [
+                "muss",
+                "musst",
+                "muss",
+                "müssen",
+                "müsst",
+                "müssen"
+            ],
+            "ex": "Ich muss heute arbeiten."
+        },
+        {
+            "inf": "wollen",
+            "en": "to want to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "hat gewollt",
+            "conj": [
+                "will",
+                "willst",
+                "will",
+                "wollen",
+                "wollt",
+                "wollen"
+            ],
+            "ex": "Ich will gut Deutsch sprechen."
+        },
+        {
+            "inf": "möchten",
+            "en": "would like to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "— (polite form)",
+            "conj": [
+                "möchte",
+                "möchtest",
+                "möchte",
+                "möchten",
+                "möchtet",
+                "möchten"
+            ],
+            "ex": "Ich möchte bitte ein Glas Wasser."
+        },
+        {
+            "inf": "dürfen",
+            "en": "may \/ be allowed to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "hat gedurft",
+            "conj": [
+                "darf",
+                "darfst",
+                "darf",
+                "dürfen",
+                "dürft",
+                "dürfen"
+            ],
+            "ex": "Darf ich hier sitzen?"
+        },
+        {
+            "inf": "sollen",
+            "en": "should \/ supposed to",
+            "type": "Modal",
+            "aux": "haben",
+            "perf": "hat gesollt",
+            "conj": [
+                "soll",
+                "sollst",
+                "soll",
+                "sollen",
+                "sollt",
+                "sollen"
+            ],
+            "ex": "Der Arzt sagt, ich soll viel trinken."
+        },
+        {
+            "inf": "machen",
+            "en": "to do \/ make",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gemacht",
+            "conj": [
+                "mache",
+                "machst",
+                "macht",
+                "machen",
+                "macht",
+                "machen"
+            ],
+            "ex": "Was machst du am Wochenende?"
+        },
+        {
+            "inf": "lernen",
+            "en": "to learn \/ study",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gelernt",
+            "conj": [
+                "lerne",
+                "lernst",
+                "lernt",
+                "lernen",
+                "lernt",
+                "lernen"
+            ],
+            "ex": "Ich lerne jeden Tag dreißig Minuten Deutsch."
+        },
+        {
+            "inf": "wohnen",
+            "en": "to live \/ reside",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gewohnt",
+            "conj": [
+                "wohne",
+                "wohnst",
+                "wohnt",
+                "wohnen",
+                "wohnt",
+                "wohnen"
+            ],
+            "ex": "Wo wohnst du jetzt?"
+        },
+        {
+            "inf": "arbeiten",
+            "en": "to work",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gearbeitet",
+            "conj": [
+                "arbeite",
+                "arbeitest",
+                "arbeitet",
+                "arbeiten",
+                "arbeitet",
+                "arbeiten"
+            ],
+            "ex": "Ich arbeite in der Nachtschicht."
+        },
+        {
+            "inf": "studieren",
+            "en": "to study (university)",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat studiert",
+            "conj": [
+                "studiere",
+                "studierst",
+                "studiert",
+                "studieren",
+                "studiert",
+                "studieren"
+            ],
+            "ex": "Ich studiere Informatik."
+        },
+        {
+            "inf": "kaufen",
+            "en": "to buy",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gekauft",
+            "conj": [
+                "kaufe",
+                "kaufst",
+                "kauft",
+                "kaufen",
+                "kauft",
+                "kaufen"
+            ],
+            "ex": "Ich kaufe frisches Brot."
+        },
+        {
+            "inf": "bezahlen",
+            "en": "to pay",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat bezahlt",
+            "conj": [
+                "bezahle",
+                "bezahlst",
+                "bezahlt",
+                "bezahlen",
+                "bezahlt",
+                "bezahlen"
+            ],
+            "ex": "Ich bezahle bar."
+        },
+        {
+            "inf": "kosten",
+            "en": "to cost",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gekostet",
+            "conj": [
+                "koste",
+                "kostest",
+                "kostet",
+                "kosten",
+                "kostet",
+                "kosten"
+            ],
+            "ex": "Wie viel kostet das?"
+        },
+        {
+            "inf": "suchen",
+            "en": "to look for",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gesucht",
+            "conj": [
+                "suche",
+                "suchst",
+                "sucht",
+                "suchen",
+                "sucht",
+                "suchen"
+            ],
+            "ex": "Ich suche eine schwarze Jacke."
+        },
+        {
+            "inf": "brauchen",
+            "en": "to need",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gebraucht",
+            "conj": [
+                "brauche",
+                "brauchst",
+                "braucht",
+                "brauchen",
+                "braucht",
+                "brauchen"
+            ],
+            "ex": "Ich brauche ein Taxi zum Bahnhof."
+        },
+        {
+            "inf": "fragen",
+            "en": "to ask",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gefragt",
+            "conj": [
+                "frage",
+                "fragst",
+                "fragt",
+                "fragen",
+                "fragt",
+                "fragen"
+            ],
+            "ex": "Darf ich Sie etwas fragen?"
+        },
+        {
+            "inf": "hören",
+            "en": "to hear \/ listen",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gehört",
+            "conj": [
+                "höre",
+                "hörst",
+                "hört",
+                "hören",
+                "hört",
+                "hören"
+            ],
+            "ex": "Oft höre ich im Auto Musik."
+        },
+        {
+            "inf": "kochen",
+            "en": "to cook",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gekocht",
+            "conj": [
+                "koche",
+                "kochst",
+                "kocht",
+                "kochen",
+                "kocht",
+                "kochen"
+            ],
+            "ex": "Am Abend koche ich etwas Gesundes."
+        },
+        {
+            "inf": "warten",
+            "en": "to wait",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat gewartet",
+            "conj": [
+                "warte",
+                "wartest",
+                "wartet",
+                "warten",
+                "wartet",
+                "warten"
+            ],
+            "ex": "Kannst du bitte kurz warten?"
+        },
+        {
+            "inf": "öffnen",
+            "en": "to open",
+            "type": "Regular",
+            "aux": "haben",
+            "perf": "hat geöffnet",
+            "conj": [
+                "öffne",
+                "öffnest",
+                "öffnet",
+                "öffnen",
+                "öffnet",
+                "öffnen"
+            ],
+            "ex": "Kannst du bitte das Fenster öffnen?"
+        },
+        {
+            "inf": "auf|stehen",
+            "en": "to get up",
+            "type": "Separable",
+            "aux": "sein",
+            "perf": "ist aufgestanden",
+            "conj": [
+                "stehe ... auf",
+                "stehst ... auf",
+                "steht ... auf",
+                "stehen ... auf",
+                "steht ... auf",
+                "stehen ... auf"
+            ],
+            "ex": "Ich stehe um sieben Uhr auf."
+        },
+        {
+            "inf": "ein|kaufen",
+            "en": "to go shopping",
+            "type": "Separable",
+            "aux": "haben",
+            "perf": "hat eingekauft",
+            "conj": [
+                "kaufe ... ein",
+                "kaufst ... ein",
+                "kauft ... ein",
+                "kaufen ... ein",
+                "kauft ... ein",
+                "kaufen ... ein"
+            ],
+            "ex": "Am Wochenende kaufe ich im Supermarkt ein."
+        },
+        {
+            "inf": "an|fangen",
+            "en": "to start \/ begin",
+            "type": "Separable",
+            "aux": "haben",
+            "perf": "hat angefangen",
+            "conj": [
+                "fange ... an",
+                "fängst ... an",
+                "fängt ... an",
+                "fangen ... an",
+                "fangt ... an",
+                "fangen ... an"
+            ],
+            "ex": "Die Arbeit fängt um zwölf Uhr an."
+        },
+        {
+            "inf": "an|rufen",
+            "en": "to call (phone)",
+            "type": "Separable",
+            "aux": "haben",
+            "perf": "hat angerufen",
+            "conj": [
+                "rufe ... an",
+                "rufst ... an",
+                "ruft ... an",
+                "rufen ... an",
+                "ruft ... an",
+                "rufen ... an"
+            ],
+            "ex": "Ich rufe dich heute Abend an."
+        },
+        {
+            "inf": "auf|räumen",
+            "en": "to tidy up",
+            "type": "Separable",
+            "aux": "haben",
+            "perf": "hat aufgeräumt",
+            "conj": [
+                "räume ... auf",
+                "räumst ... auf",
+                "räumt ... auf",
+                "räumen ... auf",
+                "räumt ... auf",
+                "räumen ... auf"
+            ],
+            "ex": "Ich muss heute mein Zimmer aufräumen."
+        },
+        {
+            "inf": "aus|füllen",
+            "en": "to fill out (form)",
+            "type": "Separable",
+            "aux": "haben",
+            "perf": "hat ausgefüllt",
+            "conj": [
+                "fülle ... aus",
+                "füllst ... aus",
+                "füllt ... aus",
+                "füllen ... aus",
+                "füllt ... aus",
+                "füllen ... aus"
+            ],
+            "ex": "Bitte füllen Sie dieses Formular aus."
+        }
+    ]
+}

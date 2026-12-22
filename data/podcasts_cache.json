@@ -1,0 +1,101 @@
+[
+    {
+        "title_de": "Ein schöner Tag in Berlin",
+        "title_en": "A beautiful day in Berlin",
+        "level": "A1",
+        "format": "podcast",
+        "target_words": [
+            "das leben ist schön"
+        ],
+        "lines": [
+            {
+                "speaker": "A",
+                "name": "Katja",
+                "de": "Hallo Conrad, wie geht es dir heute?",
+                "en": "Hello Conrad, how are you today?"
+            },
+            {
+                "speaker": "B",
+                "name": "Conrad",
+                "de": "Hallo Katja! Mir geht es sehr gut, danke.",
+                "en": "Hello Katja! I am doing very well, thanks."
+            },
+            {
+                "speaker": "A",
+                "name": "Katja",
+                "de": "Die Sonne scheint und wir trinken Kaffee im Park.",
+                "en": "The sun is shining and we are drinking coffee in the park."
+            },
+            {
+                "speaker": "B",
+                "name": "Conrad",
+                "de": "Ja, das Wetter ist fantastisch.",
+                "en": "Yes, the weather is fantastic."
+            },
+            {
+                "speaker": "A",
+                "name": "Katja",
+                "de": "Ich liebe den Sommer in Deutschland.",
+                "en": "I love summer in Germany."
+            },
+            {
+                "speaker": "B",
+                "name": "Conrad",
+                "de": "Ich auch. Schau mal, die Leute sind so glücklich.",
+                "en": "Me too. Look, the people are so happy."
+            },
+            {
+                "speaker": "A",
+                "name": "Katja",
+                "de": "Du hast recht, das leben ist schön.",
+                "en": "You are right, life is beautiful."
+            },
+            {
+                "speaker": "B",
+                "name": "Conrad",
+                "de": "Wollen wir noch ein Eis kaufen?",
+                "en": "Do we want to buy an ice cream too?"
+            },
+            {
+                "speaker": "A",
+                "name": "Katja",
+                "de": "Sehr gerne, das ist eine gute Idee!",
+                "en": "I'd love to, that is a good idea!"
+            }
+        ],
+        "questions": [
+            {
+                "q": "Wo sind Katja und Conrad?",
+                "opts": [
+                    "Im Büro",
+                    "Im Park",
+                    "Im Supermarkt"
+                ],
+                "ans": "Im Park",
+                "exp": "They are drinking coffee in the park."
+            },
+            {
+                "q": "Wie ist das Wetter?",
+                "opts": [
+                    "Es regnet",
+                    "Es ist kalt",
+                    "Die Sonne scheint"
+                ],
+                "ans": "Die Sonne scheint",
+                "exp": "Katja says the sun is shining."
+            },
+            {
+                "q": "Was wollen sie kaufen?",
+                "opts": [
+                    "Eis",
+                    "Kaffee",
+                    "Brot"
+                ],
+                "ans": "Eis",
+                "exp": "Conrad asks if they want to buy an ice cream."
+            }
+        ],
+        "id": "pod_1795725762_433",
+        "created_at": "2026-11-26 20:42"
+    }
+]

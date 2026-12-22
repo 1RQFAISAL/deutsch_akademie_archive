@@ -1,0 +1,267 @@
+[
+    {
+        "theme": "Emil und die Detektive (A1)",
+        "author": "Erich Kästner",
+        "year": "1929",
+        "about": "A young boy named Emil travels alone to Berlin to visit his grandmother, gets robbed on the train, and teams up with local kids to track down the thief.",
+        "fun_fact": "Kästner originally worried the novel would fail because it had no magic or fairy-tale castles—just everyday kids in real Berlin streets.",
+        "story_de": [
+            "Emil fährt mit dem Zug nach Berlin.",
+            "Er sitzt am Fenster und schaut hinaus.",
+            "In seiner Tasche liegt das Geld für die Großmutter.",
+            "Der Zug hält in der großen Stadt.",
+            "Emil steigt aus und sieht viele Menschen.",
+            "Die Straßen sind laut und voll.",
+            "Ein Junge im gelben Hut geht neben ihm.",
+            "Emil passt gut auf seine Tasche auf.",
+            "Dann trifft er andere Kinder auf dem Platz.",
+            "Zusammen gehen sie weiter durch den Tag."
+        ],
+        "story_en": [
+            "Emil travels by train to Berlin.",
+            "He sits by the window and looks outside.",
+            "In his pocket is the money for his grandmother.",
+            "The train stops in the big city.",
+            "Emil gets off and sees many people.",
+            "The streets are loud and busy.",
+            "A boy in a yellow hat walks next to him.",
+            "Emil watches his bag carefully.",
+            "Then he meets other children in the square.",
+            "Together they walk on through the day."
+        ],
+        "words": [
+            {
+                "de": "der Zug",
+                "syl": "Zug",
+                "en": "train"
+            },
+            {
+                "de": "die Tasche",
+                "syl": "Ta-sche",
+                "en": "pocket \/ bag"
+            },
+            {
+                "de": "steigen",
+                "syl": "stei-gen",
+                "en": "to step \/ get (in or off)"
+            },
+            {
+                "de": "zusammen",
+                "syl": "zu-sam-men",
+                "en": "together"
+            }
+        ]
+    },
+    {
+        "theme": "Buddenbrooks (A1)",
+        "author": "Thomas Mann",
+        "year": "1901",
+        "about": "A family chronicle following four generations of a wealthy merchant family in northern Germany as traditions, fortunes, and personal lives shift over time.",
+        "fun_fact": "Thomas Mann started writing it in his early twenties, and it became a centerpiece of the work that earned him the 1929 Nobel Prize in Literature.",
+        "story_de": [
+            "Am Morgen ist es still im alten Haus.",
+            "Die Familie sitzt am Tisch zum Frühstück.",
+            "Auf dem Tisch stehen Brot, Butter und Kaffee.",
+            "Der Vater liest kurz die Zeitung.",
+            "Die Mutter spricht ruhig mit den Kindern.",
+            "Durch das Fenster scheint das erste Licht.",
+            "Draußen fährt ein Wagen über das Pflaster.",
+            "Jeder hat heute eine Aufgabe.",
+            "Alle hören einander freundlich zu.",
+            "Dann beginnt der Arbeitstag im Haus."
+        ],
+        "story_en": [
+            "In the morning it is quiet in the old house.",
+            "The family sits at the table for breakfast.",
+            "On the table are bread, butter, and coffee.",
+            "The father briefly reads the newspaper.",
+            "The mother speaks calmly with the children.",
+            "The first light shines through the window.",
+            "Outside, a carriage drives over the cobblestones.",
+            "Everyone has a task today.",
+            "All listen to one another kindly.",
+            "Then the workday begins in the house."
+        ],
+        "words": [
+            {
+                "de": "das Frühstück",
+                "syl": "Früh-stück",
+                "en": "breakfast"
+            },
+            {
+                "de": "ruhig",
+                "syl": "ru-hig",
+                "en": "quiet \/ calm"
+            },
+            {
+                "de": "draußen",
+                "syl": "drau-ßen",
+                "en": "outside"
+            },
+            {
+                "de": "zuhören",
+                "syl": "zu-hö-ren",
+                "en": "to listen"
+            }
+        ]
+    },
+    {
+        "theme": "Siddhartha (A1)",
+        "author": "Hermann Hesse",
+        "year": "1922",
+        "about": "A reflective journey in which Siddhartha leaves behind conventional paths to discover meaning through direct experience, nature, friendship, and patience.",
+        "fun_fact": "Hesse wrote the book in two distinct stages, treating the river as a quiet teacher that mirrors time and change.",
+        "story_de": [
+            "Siddhartha geht langsam an den Fluss.",
+            "Das Wasser fließt ruhig durch das Land.",
+            "Er setzt sich unter einen großen Baum.",
+            "Die Sonne steht hoch am Himmel.",
+            "Er hört das Wasser und die Blätter.",
+            "Ein Mann kommt vorbei und grüßt ihn.",
+            "Sie sprechen kurz über den Weg.",
+            "Siddhartha bleibt noch eine Stunde dort.",
+            "Er trinkt klares Wasser aus der Hand.",
+            "Danach steht er auf und geht weiter."
+        ],
+        "story_en": [
+            "Siddhartha walks slowly to the river.",
+            "The water flows calmly through the land.",
+            "He sits down under a large tree.",
+            "The sun is high in the sky.",
+            "He listens to the water and the leaves.",
+            "A man walks by and greets him.",
+            "They talk briefly about the path.",
+            "Siddhartha stays there for another hour.",
+            "He drinks clear water from his hand.",
+            "Afterward he stands up and walks on."
+        ],
+        "words": [
+            {
+                "de": "der Fluss",
+                "syl": "Fluss",
+                "en": "river"
+            },
+            {
+                "de": "langsam",
+                "syl": "lang-sam",
+                "en": "slowly"
+            },
+            {
+                "de": "der Baum",
+                "syl": "Baum",
+                "en": "tree"
+            },
+            {
+                "de": "danach",
+                "syl": "da-nach",
+                "en": "afterward \/ then"
+            }
+        ]
+    },
+    {
+        "theme": "Faust (A1)",
+        "author": "Johann Wolfgang von Goethe",
+        "year": "1808",
+        "about": "A scholar named Faust searches for deeper knowledge and meaning beyond books, leading to a dramatic pact with Mephistopheles.",
+        "fun_fact": "Goethe worked on the Faust material across decades of his life, making it one of the longest-running creative projects in German literature.",
+        "story_de": [
+            "Es ist spät und dunkel im Zimmer.",
+            "Faust sitzt am Tisch mit vielen Büchern.",
+            "Eine Lampe brennt auf dem Holz.",
+            "Er schaut aus dem Fenster in die Nacht.",
+            "Vor dem Haus ist die Straße leer.",
+            "Er nimmt ein Buch und liest eine Seite.",
+            "Dann steht er auf und geht zum Tisch.",
+            "Er schreibt ein paar Worte auf Papier.",
+            "Der Wind weht leise gegen das Glas.",
+            "Er denkt über das Leben nach."
+        ],
+        "story_en": [
+            "It is late and dark in the room.",
+            "Faust sits at the table with many books.",
+            "A lamp burns on the wood.",
+            "He looks out the window into the night.",
+            "In front of the house, the street is empty.",
+            "He takes a book and reads a page.",
+            "Then he stands up and goes to the table.",
+            "He writes a few words on paper.",
+            "The wind blows softly against the glass.",
+            "He thinks about life."
+        ],
+        "words": [
+            {
+                "de": "dunkel",
+                "syl": "dun-kel",
+                "en": "dark"
+            },
+            {
+                "de": "das Buch",
+                "syl": "Buch",
+                "en": "book"
+            },
+            {
+                "de": "schreiben",
+                "syl": "schrei-ben",
+                "en": "to write"
+            },
+            {
+                "de": "nachdenken",
+                "syl": "nach-den-ken",
+                "en": "to think \/ reflect"
+            }
+        ]
+    },
+    {
+        "theme": "Der Prozess (A1)",
+        "author": "Franz Kafka",
+        "year": "1925",
+        "about": "Bank official Josef K. wakes up to an unexpected legal investigation and navigates a maze of offices, rooms, and unclear procedures.",
+        "fun_fact": "The novel was published after Kafka's death by his friend Max Brod, who arranged the unfinished chapters.",
+        "story_de": [
+            "Am Morgen klingelt der Wecker.",
+            "Josef K. öffnet die Augen im Zimmer.",
+            "Er steht auf und zieht den Mantel an.",
+            "Auf dem Tisch liegt ein kleiner Brief.",
+            "Er schaut auf die Uhr an der Wand.",
+            "Heute muss er früh ins Büro gehen.",
+            "Im Flur hört er Schritte vor der Tür.",
+            "Er öffnet die Tür und sagt guten Morgen.",
+            "Ein Mann steht dort mit einer Mappe.",
+            "Sie sprechen kurz über den Termin."
+        ],
+        "story_en": [
+            "In the morning the alarm clock rings.",
+            "Josef K. opens his eyes in the room.",
+            "He gets up and puts on his coat.",
+            "On the table lies a small letter.",
+            "He looks at the clock on the wall.",
+            "Today he must go early to the office.",
+            "In the hallway he hears footsteps outside the door.",
+            "He opens the door and says good morning.",
+            "A man stands there with a folder.",
+            "They talk briefly about the appointment."
+        ],
+        "words": [
+            {
+                "de": "die Uhr",
+                "syl": "Uhr",
+                "en": "clock \/ watch"
+            },
+            {
+                "de": "der Brief",
+                "syl": "Brief",
+                "en": "letter"
+            },
+            {
+                "de": "öffnen",
+                "syl": "öff-nen",
+                "en": "to open"
+            },
+            {
+                "de": "der Termin",
+                "syl": "Ter-min",
+                "en": "appointment"
+            }
+        ]
+    }
+]

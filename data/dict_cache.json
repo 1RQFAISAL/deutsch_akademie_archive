@@ -1,0 +1,633 @@
+{
+    "entries": {
+        "verantwortung": {
+            "lemma": "Verantwortung",
+            "article": "die",
+            "plural": "die Verantwortungen",
+            "pos": "Nomen",
+            "cefr": "B1",
+            "ipa": "fɛɐ̯ˈantˌvɔʁtʊŋ",
+            "syllables": "Ver-ant-wor-tung",
+            "frequency": "Very High (Core)",
+            "register": "Neutral",
+            "input_note": "",
+            "other_matches": [
+                {
+                    "de": "Zuständigkeit",
+                    "pos": "Nomen",
+                    "cefr": "B2",
+                    "en": "competence\/responsibility",
+                    "ar": "اختصاص\/مسؤولية"
+                }
+            ],
+            "translations": {
+                "en": [
+                    "responsibility",
+                    "accountability",
+                    "liability"
+                ],
+                "ar": [
+                    "مسؤولية",
+                    "تبعة",
+                    "محاسبة"
+                ]
+            },
+            "senses": [
+                {
+                    "domain": "General",
+                    "de_def": "die Pflicht, dafür zu sorgen, dass etwas Bestimmtes gut und richtig abläuft",
+                    "en_def": "the duty to ensure that something specific goes well and correctly",
+                    "ar_def": "الواجب أو الالتزام بضمان سير أمر ما بشكل جيد وصحيح",
+                    "example_de": "Er trägt die Verantwortung für das Projekt.",
+                    "example_en": "He bears the responsibility for the project.",
+                    "example_ar": "إنه يتحمل مسؤولية المشروع."
+                },
+                {
+                    "domain": "Legal",
+                    "de_def": "die Verpflichtung, für die Folgen einer Handlung einzustehen",
+                    "en_def": "the obligation to answer for the consequences of an action",
+                    "ar_def": "الالتزام بتحمل تبعات أو نتائج فعل معين",
+                    "example_de": "Sie muss die Verantwortung für ihren Fehler übernehmen.",
+                    "example_en": "She must take responsibility for her mistake.",
+                    "example_ar": "عليها أن تتحمل مسؤولية خطئها."
+                }
+            ],
+            "etymology": {
+                "origin_en": "Derived from the verb 'verantworten', which stems from Middle High German 'verantwurten', a calque of Latin 'respondere' (to answer back).",
+                "origin_ar": "مشتقة من الفعل الألماني 'verantworten' الذي يعود تاريخياً إلى الألمانية الوسطى العليا، وهو ترجمة اقتراضية للكلمة اللاتينية 'respondere' بمعنى الرد أو الإجابة.",
+                "cognates": "Answer (English), Antwort (German)"
+            },
+            "word_parts": {
+                "formula": "ver- + Antwort + -ung",
+                "parts": [
+                    {
+                        "piece": "ver-",
+                        "role": "Prefix",
+                        "meaning_en": "intensifying or changing state",
+                        "meaning_ar": "بادئة للتحويل أو التكثيف"
+                    },
+                    {
+                        "piece": "Antwort",
+                        "role": "Root",
+                        "meaning_en": "answer",
+                        "meaning_ar": "جواب\/رد"
+                    },
+                    {
+                        "piece": "-ung",
+                        "role": "Suffix",
+                        "meaning_en": "forms nouns from verbs",
+                        "meaning_ar": "لاحقة لتحويل الفعل إلى اسم"
+                    }
+                ]
+            },
+            "morphology": {
+                "summary": "Feminine noun, follows standard weak\/strong declension patterns for feminine nouns (no change in singular).",
+                "grammar_gov": "die Verantwortung für + Akk (responsibility for)",
+                "noun_cases": [
+                    {
+                        "case": "Nominativ",
+                        "sg": "die Verantwortung",
+                        "pl": "die Verantwortungen"
+                    },
+                    {
+                        "case": "Akkusativ",
+                        "sg": "die Verantwortung",
+                        "pl": "die Verantwortungen"
+                    },
+                    {
+                        "case": "Dativ",
+                        "sg": "der Verantwortung",
+                        "pl": "den Verantwortungen"
+                    },
+                    {
+                        "case": "Genitiv",
+                        "sg": "der Verantwortung",
+                        "pl": "der Verantwortungen"
+                    }
+                ],
+                "verb_info": null,
+                "adj_info": null
+            },
+            "collocations": [
+                {
+                    "de": "Verantwortung tragen",
+                    "en": "to bear responsibility",
+                    "ar": "تحمل المسؤولية"
+                },
+                {
+                    "de": "Verantwortung übernehmen",
+                    "en": "to take responsibility",
+                    "ar": "تولي المسؤولية"
+                },
+                {
+                    "de": "Verantwortung abgeben",
+                    "en": "to delegate responsibility",
+                    "ar": "التخلي عن المسؤولية"
+                },
+                {
+                    "de": "gesellschaftliche Verantwortung",
+                    "en": "social responsibility",
+                    "ar": "المسؤولية المجتمعية"
+                }
+            ],
+            "idioms": [
+                {
+                    "de": "in eigener Verantwortung",
+                    "en": "on one's own responsibility",
+                    "ar": "على مسؤوليتك الخاصة"
+                }
+            ],
+            "word_family": [
+                {
+                    "de": "verantworten",
+                    "pos": "Verb",
+                    "cefr": "B2",
+                    "en": "to answer for",
+                    "ar": "يتحمل مسؤولية"
+                },
+                {
+                    "de": "verantwortlich",
+                    "pos": "Adjektiv",
+                    "cefr": "B1",
+                    "en": "responsible",
+                    "ar": "مسؤول"
+                },
+                {
+                    "de": "Antwort",
+                    "pos": "Nomen",
+                    "cefr": "A1",
+                    "en": "answer",
+                    "ar": "جواب"
+                },
+                {
+                    "de": "antworten",
+                    "pos": "Verb",
+                    "cefr": "A1",
+                    "en": "to answer",
+                    "ar": "يجيب"
+                }
+            ],
+            "synonyms": [
+                {
+                    "de": "Zuständigkeit",
+                    "nuance_en": "Focuses on the scope of duty",
+                    "nuance_ar": "تركز على نطاق الواجب"
+                },
+                {
+                    "de": "Rechenschaft",
+                    "nuance_en": "Focuses on the duty to explain actions",
+                    "nuance_ar": "تركز على واجب تقديم الحساب"
+                }
+            ],
+            "antonyms": [
+                {
+                    "de": "Unverantwortlichkeit",
+                    "en": "irresponsibility",
+                    "ar": "عدم المسؤولية"
+                }
+            ],
+            "confusables": [
+                {
+                    "de": "Zuständigkeit",
+                    "diff_en": "Zuständigkeit is about authority\/jurisdiction; Verantwortung is about moral\/legal duty.",
+                    "diff_ar": "Zuständigkeit تتعلق بالصلاحية أو الاختصاص، بينما Verantwortung تتعلق بالواجب الأخلاقي أو القانوني."
+                }
+            ],
+            "usage_notes": {
+                "en": "Commonly used with the preposition 'für'. Note that 'Verantwortung übernehmen' is a very common collocation in professional settings.",
+                "ar": "تستخدم عادة مع حرف الجر 'für'. لاحظ أن عبارة 'Verantwortung übernehmen' شائعة جداً في السياقات المهنية."
+            },
+            "examples": [
+                {
+                    "level": "B1",
+                    "register": "Everyday",
+                    "de": "Jeder muss Verantwortung für sein Handeln übernehmen.",
+                    "en": "Everyone must take responsibility for their actions.",
+                    "ar": "يجب على الجميع تحمل مسؤولية أفعالهم."
+                },
+                {
+                    "level": "B2",
+                    "register": "Formal",
+                    "de": "Die Geschäftsführung trägt die volle Verantwortung für diese Entscheidung.",
+                    "en": "The management bears full responsibility for this decision.",
+                    "ar": "تتحمل الإدارة المسؤولية الكاملة عن هذا القرار."
+                },
+                {
+                    "level": "C1",
+                    "register": "Academic",
+                    "de": "Die ethische Verantwortung der Wissenschaft wächst in einer globalisierten Welt.",
+                    "en": "The ethical responsibility of science is growing in a globalized world.",
+                    "ar": "تتزايد المسؤولية الأخلاقية للعلم في عالم معولم."
+                }
+            ],
+            "_ts": 1795724033,
+            "_fav": false,
+            "_query": "Verantwortung"
+        },
+        "bemerkenswert": {
+            "lemma": "bemerkenswert",
+            "article": "",
+            "plural": "",
+            "pos": "Adjektiv",
+            "cefr": "B2",
+            "ipa": "bəˈmɛʁknsˌveːɐ̯t",
+            "syllables": "be-merk-ens-wert",
+            "frequency": "High",
+            "register": "Neutral",
+            "input_note": "Arabic translation of 'notable\/remarkable'",
+            "other_matches": [
+                {
+                    "de": "auffällig",
+                    "pos": "Adjektiv",
+                    "cefr": "B1",
+                    "en": "conspicuous",
+                    "ar": "لافت للنظر"
+                },
+                {
+                    "de": "beachtlich",
+                    "pos": "Adjektiv",
+                    "cefr": "B2",
+                    "en": "considerable",
+                    "ar": "جدير بالاهتمام"
+                }
+            ],
+            "translations": {
+                "en": [
+                    "remarkable",
+                    "notable",
+                    "noteworthy"
+                ],
+                "ar": [
+                    "ملحوظ",
+                    "جدير بالملاحظة",
+                    "لافت للنظر"
+                ]
+            },
+            "senses": [
+                {
+                    "domain": "General",
+                    "de_def": "so, dass es Aufmerksamkeit verdient; wichtig oder ungewöhnlich",
+                    "en_def": "worthy of attention; important or unusual",
+                    "ar_def": "ما يستحق الانتباه أو الاهتمام لكونه مهماً أو غير عادي",
+                    "example_de": "Das ist ein bemerkenswerter Fortschritt in der Forschung.",
+                    "example_en": "This is a remarkable progress in research.",
+                    "example_ar": "هذا تقدم ملحوظ في البحث العلمي."
+                }
+            ],
+            "etymology": {
+                "origin_en": "Compound of 'bemerken' (to notice) + '-swert' (suffix meaning 'worthy'). Derived from Middle High German 'bemerken'.",
+                "origin_ar": "كلمة مركبة من الفعل 'bemerken' (يلاحظ) واللاحقة 'wert' (جدير\/مستحق)، وتعني حرفياً 'جدير بالملاحظة'.",
+                "cognates": "None directly"
+            },
+            "word_parts": {
+                "formula": "bemerken + s + wert",
+                "parts": [
+                    {
+                        "piece": "bemerken",
+                        "role": "Root",
+                        "meaning_en": "to notice",
+                        "meaning_ar": "يلاحظ"
+                    },
+                    {
+                        "piece": "s",
+                        "role": "Linking-s",
+                        "meaning_en": "connective",
+                        "meaning_ar": "حرف ربط"
+                    },
+                    {
+                        "piece": "wert",
+                        "role": "Suffix",
+                        "meaning_en": "worthy",
+                        "meaning_ar": "جدير"
+                    }
+                ]
+            },
+            "morphology": {
+                "summary": "Standard adjective inflection (weak, strong, mixed).",
+                "grammar_gov": "None",
+                "noun_cases": [],
+                "verb_info": null,
+                "adj_info": {
+                    "positiv": "bemerkenswert",
+                    "komparativ": "bemerkenswerter",
+                    "superlativ": "am bemerkenswertesten",
+                    "declension_note": "Follows standard declension rules for adjectives."
+                }
+            },
+            "collocations": [
+                {
+                    "de": "ein bemerkenswerter Erfolg",
+                    "en": "a remarkable success",
+                    "ar": "نجاح ملحوظ"
+                },
+                {
+                    "de": "ein bemerkenswerter Unterschied",
+                    "en": "a notable difference",
+                    "ar": "فرق ملحوظ"
+                },
+                {
+                    "de": "bemerkenswert finden",
+                    "en": "to find something remarkable",
+                    "ar": "يجد شيئاً جديراً بالملاحظة"
+                },
+                {
+                    "de": "in bemerkenswerter Weise",
+                    "en": "in a remarkable way",
+                    "ar": "بطريقة ملحوظة"
+                }
+            ],
+            "idioms": [],
+            "word_family": [
+                {
+                    "de": "bemerken",
+                    "pos": "Verb",
+                    "cefr": "A2",
+                    "en": "to notice",
+                    "ar": "يلاحظ"
+                },
+                {
+                    "de": "die Bemerkung",
+                    "pos": "Nomen",
+                    "cefr": "A2",
+                    "en": "remark",
+                    "ar": "ملاحظة"
+                },
+                {
+                    "de": "bemerkbar",
+                    "pos": "Adjektiv",
+                    "cefr": "B1",
+                    "en": "noticeable",
+                    "ar": "قابل للملاحظة"
+                },
+                {
+                    "de": "unbemerkbar",
+                    "pos": "Adjektiv",
+                    "cefr": "C1",
+                    "en": "unnoticeable",
+                    "ar": "غير ملحوظ"
+                }
+            ],
+            "synonyms": [
+                {
+                    "de": "beachtlich",
+                    "nuance_en": "Focuses on size or degree",
+                    "nuance_ar": "يركز على الحجم أو الدرجة"
+                },
+                {
+                    "de": "auffällig",
+                    "nuance_en": "Focuses on visual prominence",
+                    "nuance_ar": "يركز على البروز البصري"
+                }
+            ],
+            "antonyms": [
+                {
+                    "de": "unbedeutend",
+                    "en": "insignificant",
+                    "ar": "غير مهم"
+                },
+                {
+                    "de": "unauffällig",
+                    "en": "inconspicuous",
+                    "ar": "غير ملفت"
+                }
+            ],
+            "confusables": [
+                {
+                    "de": "bemerkbar",
+                    "diff_en": "Means 'perceptible' (can be sensed), whereas 'bemerkenswert' means 'noteworthy'.",
+                    "diff_ar": "تعني 'محسوس' أو 'ملاحظ'، بينما 'bemerkenswert' تعني 'جدير بالاهتمام'."
+                }
+            ],
+            "usage_notes": {
+                "en": "Use 'bemerkenswert' when you want to express that something is worth noting or impressive. Do not confuse it with 'bemerkbar' (noticeable).",
+                "ar": "استخدم 'bemerkenswert' للتعبير عن شيء يستحق الانتباه أو مثير للإعجاب. لا تخلط بينها وبين 'bemerkbar' التي تعني 'ملاحظ' أو 'محسوس'."
+            },
+            "examples": [
+                {
+                    "level": "B2",
+                    "register": "Neutral",
+                    "de": "Die Leistung der Schülerin war bemerkenswert.",
+                    "en": "The student's performance was remarkable.",
+                    "ar": "كان أداء الطالبة جديراً بالملاحظة."
+                },
+                {
+                    "level": "C1",
+                    "register": "Formal",
+                    "de": "Es ist bemerkenswert, wie schnell sich die Situation geändert hat.",
+                    "en": "It is noteworthy how quickly the situation has changed.",
+                    "ar": "من الملحوظ مدى سرعة تغير الموقف."
+                },
+                {
+                    "level": "C2",
+                    "register": "Academic",
+                    "de": "Die Studie liefert bemerkenswerte Ergebnisse zur Klimaveränderung.",
+                    "en": "The study provides remarkable results on climate change.",
+                    "ar": "تقدم الدراسة نتائج جديرة بالاهتمام حول تغير المناخ."
+                }
+            ],
+            "_ts": 1795724130,
+            "_fav": false,
+            "_query": "ملحوظ"
+        },
+        "trotzdem": {
+            "lemma": "trotzdem",
+            "article": "",
+            "plural": "",
+            "pos": "Konjunktion",
+            "cefr": "B1",
+            "ipa": "ˈtʁɔtstɛm",
+            "syllables": "trotz-dem",
+            "frequency": "Very High (Core)",
+            "register": "Neutral",
+            "input_note": "Translated from English 'nevertheless'",
+            "other_matches": [
+                {
+                    "de": "dennoch",
+                    "pos": "Konjunktion",
+                    "cefr": "B2",
+                    "en": "nevertheless",
+                    "ar": "مع ذلك"
+                },
+                {
+                    "de": "nichtsdestotrotz",
+                    "pos": "Konjunktion",
+                    "cefr": "C1",
+                    "en": "nonetheless",
+                    "ar": "رغم ذلك"
+                }
+            ],
+            "translations": {
+                "en": [
+                    "nevertheless",
+                    "nonetheless",
+                    "anyway"
+                ],
+                "ar": [
+                    "مع ذلك",
+                    "رغم ذلك",
+                    "على الرغم من ذلك"
+                ]
+            },
+            "senses": [
+                {
+                    "domain": "General",
+                    "de_def": "drückt einen Gegensatz zu einer vorherigen Aussage aus; trotz des zuvor Genannten",
+                    "en_def": "used to say that something is true despite what has just been said",
+                    "ar_def": "تستخدم للتعبير عن التناقض مع ما سبق ذكره، أي رغم ذلك",
+                    "example_de": "Es hat geregnet, trotzdem sind wir spazieren gegangen.",
+                    "example_en": "It was raining, nevertheless we went for a walk.",
+                    "example_ar": "كانت تمطر، ومع ذلك ذهبنا للمشي."
+                }
+            ],
+            "etymology": {
+                "origin_en": "Compound of the preposition 'trotz' (in spite of) and the dative pronoun 'dem' (that). Literally 'in spite of that'.",
+                "origin_ar": "كلمة مركبة من حرف الجر 'trotz' (رغم) وضمير الإشارة 'dem' (ذلك)، وتعني حرفياً 'رغم ذلك'.",
+                "cognates": "None directly"
+            },
+            "word_parts": {
+                "formula": "trotz + dem",
+                "parts": [
+                    {
+                        "piece": "trotz",
+                        "role": "Root",
+                        "meaning_en": "in spite of",
+                        "meaning_ar": "رغم"
+                    },
+                    {
+                        "piece": "dem",
+                        "role": "Root",
+                        "meaning_en": "that (dative)",
+                        "meaning_ar": "ذلك (مجرور)"
+                    }
+                ]
+            },
+            "morphology": {
+                "summary": "Invariable particle\/conjunction.",
+                "grammar_gov": "Functions as a coordinating conjunction or adverb; often triggers inversion (V2 word order) when starting a sentence.",
+                "noun_cases": [],
+                "verb_info": null,
+                "adj_info": null
+            },
+            "collocations": [
+                {
+                    "de": "trotzdem machen",
+                    "en": "to do it anyway",
+                    "ar": "فعل ذلك رغم كل شيء"
+                },
+                {
+                    "de": "trotzdem versuchen",
+                    "en": "to try anyway",
+                    "ar": "المحاولة رغم ذلك"
+                },
+                {
+                    "de": "trotzdem kommen",
+                    "en": "to come anyway",
+                    "ar": "المجيء رغم ذلك"
+                },
+                {
+                    "de": "aber trotzdem",
+                    "en": "but nevertheless",
+                    "ar": "لكن رغم ذلك"
+                }
+            ],
+            "idioms": [
+                {
+                    "de": "trotz alledem",
+                    "en": "in spite of all that",
+                    "ar": "رغم كل ذلك"
+                }
+            ],
+            "word_family": [
+                {
+                    "de": "trotzen",
+                    "pos": "Verb",
+                    "cefr": "C1",
+                    "en": "to defy",
+                    "ar": "يتحدى"
+                },
+                {
+                    "de": "Trotz",
+                    "pos": "Nomen",
+                    "cefr": "B2",
+                    "en": "defiance",
+                    "ar": "تحدي"
+                },
+                {
+                    "de": "trotzig",
+                    "pos": "Adjektiv",
+                    "cefr": "B2",
+                    "en": "defiant",
+                    "ar": "متحدٍ"
+                },
+                {
+                    "de": "trotz",
+                    "pos": "Präposition",
+                    "cefr": "A2",
+                    "en": "in spite of",
+                    "ar": "رغم"
+                }
+            ],
+            "synonyms": [
+                {
+                    "de": "dennoch",
+                    "nuance_en": "Slightly more formal than trotzdem.",
+                    "nuance_ar": "أكثر رسمية قليلاً من trotzdem."
+                },
+                {
+                    "de": "jedoch",
+                    "nuance_en": "Focuses more on the contrast.",
+                    "nuance_ar": "يركز أكثر على التناقض."
+                }
+            ],
+            "antonyms": [
+                {
+                    "de": "deshalb",
+                    "en": "therefore",
+                    "ar": "لذلك"
+                }
+            ],
+            "confusables": [
+                {
+                    "de": "trotzdem vs. trotzdem (conjunction vs. adverb)",
+                    "diff_en": "Grammatically similar, but 'trotzdem' as a conjunction connects clauses, while as an adverb it modifies the sentence.",
+                    "diff_ar": "نحويًا متشابهان، لكن كأداة ربط تربط الجمل، وكظرف تعدل الجملة."
+                }
+            ],
+            "usage_notes": {
+                "en": "When starting a sentence with 'trotzdem', the verb must follow immediately (e.g., 'Trotzdem gehe ich...').",
+                "ar": "عند بدء الجملة بـ 'trotzdem'، يجب أن يأتي الفعل مباشرة بعدها (مثل: 'Trotzdem gehe ich...')."
+            },
+            "examples": [
+                {
+                    "level": "A2",
+                    "register": "Everyday",
+                    "de": "Ich bin müde, trotzdem arbeite ich weiter.",
+                    "en": "I am tired, nevertheless I continue working.",
+                    "ar": "أنا متعب، ومع ذلك أستمر في العمل."
+                },
+                {
+                    "level": "B1",
+                    "register": "Neutral",
+                    "de": "Das Wetter war schlecht, wir sind trotzdem gewandert.",
+                    "en": "The weather was bad, we went hiking anyway.",
+                    "ar": "كان الطقس سيئاً، ومع ذلك ذهبنا للتنزه."
+                },
+                {
+                    "level": "B2",
+                    "register": "Formal",
+                    "de": "Die Kosten sind hoch; trotzdem ist das Projekt sinnvoll.",
+                    "en": "The costs are high; nevertheless, the project is sensible.",
+                    "ar": "التكاليف مرتفعة؛ ومع ذلك فإن المشروع منطقي."
+                }
+            ],
+            "_ts": 1795746312,
+            "_fav": false,
+            "_query": "nevertheless"
+        }
+    },
+    "aliases": {
+        "ملحوظ": "bemerkenswert",
+        "nevertheless": "trotzdem"
+    },
+    "comparisons": []
+}

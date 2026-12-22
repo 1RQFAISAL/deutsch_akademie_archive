@@ -1,0 +1,1502 @@
+[
+    {
+        "id": 1,
+        "cat": "Intro & Work",
+        "de": "Hallo, wie geht es dir?",
+        "en": "Hello, how are you?"
+    },
+    {
+        "id": 2,
+        "cat": "Intro & Work",
+        "de": "Guten Tag, wie geht es Ihnen?",
+        "en": "Good day, how are you? (formal)"
+    },
+    {
+        "id": 3,
+        "cat": "Intro & Work",
+        "de": "Danke, mir geht es sehr gut.",
+        "en": "Thanks, I am doing very well."
+    },
+    {
+        "id": 4,
+        "cat": "Intro & Work",
+        "de": "Es geht so, ich bin ein bisschen müde.",
+        "en": "So-so, I am a little tired."
+    },
+    {
+        "id": 5,
+        "cat": "Intro & Work",
+        "de": "Wie heißt du?",
+        "en": "What is your name?"
+    },
+    {
+        "id": 6,
+        "cat": "Intro & Work",
+        "de": "Ich heiße Alex.",
+        "en": "My name is Alex."
+    },
+    {
+        "id": 7,
+        "cat": "Intro & Work",
+        "de": "Mein Vorname ist Alex und mein Nachname ist Weber.",
+        "en": "My first name is Alex and my last name is Weber."
+    },
+    {
+        "id": 8,
+        "cat": "Intro & Work",
+        "de": "Wie buchstabiert man das?",
+        "en": "How do you spell that?"
+    },
+    {
+        "id": 9,
+        "cat": "Intro & Work",
+        "de": "Woher kommst du?",
+        "en": "Where are you from?"
+    },
+    {
+        "id": 10,
+        "cat": "Intro & Work",
+        "de": "Ich komme aus Deutschland.",
+        "en": "I come from Germany."
+    },
+    {
+        "id": 11,
+        "cat": "Intro & Work",
+        "de": "Wo wohnst du jetzt?",
+        "en": "Where do you live now?"
+    },
+    {
+        "id": 12,
+        "cat": "Intro & Work",
+        "de": "Ich wohne in Berlin.",
+        "en": "I live in Berlin."
+    },
+    {
+        "id": 13,
+        "cat": "Intro & Work",
+        "de": "Meine Adresse ist in Berlin.",
+        "en": "My address is in Berlin."
+    },
+    {
+        "id": 14,
+        "cat": "Intro & Work",
+        "de": "Wie ist deine Telefonnummer?",
+        "en": "What is your phone number?"
+    },
+    {
+        "id": 15,
+        "cat": "Intro & Work",
+        "de": "Wie ist deine E-Mail-Adresse?",
+        "en": "What is your email address?"
+    },
+    {
+        "id": 16,
+        "cat": "Intro & Work",
+        "de": "Wie alt bist du?",
+        "en": "How old are you?"
+    },
+    {
+        "id": 17,
+        "cat": "Intro & Work",
+        "de": "Ich bin dreißig Jahre alt.",
+        "en": "I am thirty years old."
+    },
+    {
+        "id": 18,
+        "cat": "Intro & Work",
+        "de": "Wann hast du Geburtstag?",
+        "en": "When is your birthday?"
+    },
+    {
+        "id": 19,
+        "cat": "Intro & Work",
+        "de": "Ich habe im Oktober Geburtstag.",
+        "en": "My birthday is in October."
+    },
+    {
+        "id": 20,
+        "cat": "Intro & Work",
+        "de": "Welche Sprachen sprichst du?",
+        "en": "Which languages do you speak?"
+    },
+    {
+        "id": 21,
+        "cat": "Intro & Work",
+        "de": "Ich spreche Arabisch und Englisch.",
+        "en": "I speak Arabic and English."
+    },
+    {
+        "id": 22,
+        "cat": "Intro & Work",
+        "de": "Ich lerne jetzt Deutsch.",
+        "en": "I am learning German now."
+    },
+    {
+        "id": 23,
+        "cat": "Intro & Work",
+        "de": "Ich spreche schon ein bisschen Deutsch.",
+        "en": "I already speak a little German."
+    },
+    {
+        "id": 24,
+        "cat": "Intro & Work",
+        "de": "Deutsch ist interessant, aber nicht immer leicht.",
+        "en": "German is interesting, but not always easy."
+    },
+    {
+        "id": 25,
+        "cat": "Intro & Work",
+        "de": "Was machst du beruflich?",
+        "en": "What do you do for a living?"
+    },
+    {
+        "id": 26,
+        "cat": "Intro & Work",
+        "de": "Ich arbeite im Kundenservice.",
+        "en": "I work in customer service."
+    },
+    {
+        "id": 27,
+        "cat": "Intro & Work",
+        "de": "Ich arbeite in der Nachtschicht.",
+        "en": "I work the night shift."
+    },
+    {
+        "id": 28,
+        "cat": "Intro & Work",
+        "de": "Wo arbeitest du?",
+        "en": "Where do you work?"
+    },
+    {
+        "id": 29,
+        "cat": "Intro & Work",
+        "de": "Ich arbeite bei einer großen Firma.",
+        "en": "I work at a large company."
+    },
+    {
+        "id": 30,
+        "cat": "Intro & Work",
+        "de": "Ich studiere Informatik.",
+        "en": "I study computer science."
+    },
+    {
+        "id": 31,
+        "cat": "Intro & Work",
+        "de": "Ich studiere online an der Universität.",
+        "en": "I study online at the university."
+    },
+    {
+        "id": 32,
+        "cat": "Intro & Work",
+        "de": "Hast du heute frei?",
+        "en": "Do you have the day off today?"
+    },
+    {
+        "id": 33,
+        "cat": "Intro & Work",
+        "de": "Nein, ich muss heute arbeiten.",
+        "en": "No, I have to work today."
+    },
+    {
+        "id": 34,
+        "cat": "Intro & Work",
+        "de": "Am Wochenende habe ich frei.",
+        "en": "I am off on the weekend."
+    },
+    {
+        "id": 35,
+        "cat": "Intro & Work",
+        "de": "Bist du verheiratet oder ledig?",
+        "en": "Are you married or single?"
+    },
+    {
+        "id": 36,
+        "cat": "Intro & Work",
+        "de": "Ich bin ledig.",
+        "en": "I am single."
+    },
+    {
+        "id": 37,
+        "cat": "Intro & Work",
+        "de": "Hast du Geschwister?",
+        "en": "Do you have siblings?"
+    },
+    {
+        "id": 38,
+        "cat": "Intro & Work",
+        "de": "Ja, ich habe einen Bruder und eine Schwester.",
+        "en": "Yes, I have one brother and one sister."
+    },
+    {
+        "id": 39,
+        "cat": "Intro & Work",
+        "de": "Das ist mein Freund.",
+        "en": "This is my friend."
+    },
+    {
+        "id": 40,
+        "cat": "Intro & Work",
+        "de": "Das ist meine Kollegin.",
+        "en": "This is my colleague."
+    },
+    {
+        "id": 41,
+        "cat": "Intro & Work",
+        "de": "Freut mich, dich kennenzulernen.",
+        "en": "Nice to meet you."
+    },
+    {
+        "id": 42,
+        "cat": "Intro & Work",
+        "de": "Schön, Sie kennenzulernen.",
+        "en": "Pleased to meet you. (formal)"
+    },
+    {
+        "id": 43,
+        "cat": "Intro & Work",
+        "de": "Bis morgen!",
+        "en": "See you tomorrow!"
+    },
+    {
+        "id": 44,
+        "cat": "Intro & Work",
+        "de": "Bis später!",
+        "en": "See you later!"
+    },
+    {
+        "id": 45,
+        "cat": "Intro & Work",
+        "de": "Tschüss, mach's gut!",
+        "en": "Bye, take care!"
+    },
+    {
+        "id": 46,
+        "cat": "Time & Routine",
+        "de": "Wie spät ist es?",
+        "en": "What time is it?"
+    },
+    {
+        "id": 47,
+        "cat": "Time & Routine",
+        "de": "Es ist acht Uhr.",
+        "en": "It is eight o'clock."
+    },
+    {
+        "id": 48,
+        "cat": "Time & Routine",
+        "de": "Es ist halb neun.",
+        "en": "It is half past eight (8:30)."
+    },
+    {
+        "id": 49,
+        "cat": "Time & Routine",
+        "de": "Es ist Viertel nach zehn.",
+        "en": "It is a quarter past ten (10:15)."
+    },
+    {
+        "id": 50,
+        "cat": "Time & Routine",
+        "de": "Es ist Viertel vor zwölf.",
+        "en": "It is a quarter to twelve (11:45)."
+    },
+    {
+        "id": 51,
+        "cat": "Time & Routine",
+        "de": "Wann beginnt der Kurs?",
+        "en": "When does the course start?"
+    },
+    {
+        "id": 52,
+        "cat": "Time & Routine",
+        "de": "Der Kurs beginnt um neun Uhr.",
+        "en": "The course starts at nine o'clock."
+    },
+    {
+        "id": 53,
+        "cat": "Time & Routine",
+        "de": "Wie lange dauert der Film?",
+        "en": "How long does the movie last?"
+    },
+    {
+        "id": 54,
+        "cat": "Time & Routine",
+        "de": "Der Film dauert zwei Stunden.",
+        "en": "The movie lasts two hours."
+    },
+    {
+        "id": 55,
+        "cat": "Time & Routine",
+        "de": "Welcher Tag ist heute?",
+        "en": "What day is today?"
+    },
+    {
+        "id": 56,
+        "cat": "Time & Routine",
+        "de": "Heute ist Mittwoch.",
+        "en": "Today is Wednesday."
+    },
+    {
+        "id": 57,
+        "cat": "Time & Routine",
+        "de": "Morgen ist Donnerstag.",
+        "en": "Tomorrow is Thursday."
+    },
+    {
+        "id": 58,
+        "cat": "Time & Routine",
+        "de": "Gestern war Dienstag.",
+        "en": "Yesterday was Tuesday."
+    },
+    {
+        "id": 59,
+        "cat": "Time & Routine",
+        "de": "Wann hast du Zeit?",
+        "en": "When do you have time?"
+    },
+    {
+        "id": 60,
+        "cat": "Time & Routine",
+        "de": "Am Freitag habe ich Zeit.",
+        "en": "I have time on Friday."
+    },
+    {
+        "id": 61,
+        "cat": "Time & Routine",
+        "de": "Am Montag habe ich einen Termin.",
+        "en": "I have an appointment on Monday."
+    },
+    {
+        "id": 62,
+        "cat": "Time & Routine",
+        "de": "Wann stehst du morgens auf?",
+        "en": "When do you get up in the morning?"
+    },
+    {
+        "id": 63,
+        "cat": "Time & Routine",
+        "de": "Ich stehe um sieben Uhr auf.",
+        "en": "I get up at seven o'clock."
+    },
+    {
+        "id": 64,
+        "cat": "Time & Routine",
+        "de": "Zuerst dusche ich und putze mir die Zähne.",
+        "en": "First I shower and brush my teeth."
+    },
+    {
+        "id": 65,
+        "cat": "Time & Routine",
+        "de": "Danach frühstücke ich zu Hause.",
+        "en": "Afterward I have breakfast at home."
+    },
+    {
+        "id": 66,
+        "cat": "Time & Routine",
+        "de": "Zum Frühstück trinke ich Tee oder Kaffee.",
+        "en": "For breakfast I drink tea or coffee."
+    },
+    {
+        "id": 67,
+        "cat": "Time & Routine",
+        "de": "Ich fahre mit dem Auto zur Arbeit.",
+        "en": "I drive to work by car."
+    },
+    {
+        "id": 68,
+        "cat": "Time & Routine",
+        "de": "Die Arbeit fängt um zwölf Uhr nachts an.",
+        "en": "Work starts at twelve midnight."
+    },
+    {
+        "id": 69,
+        "cat": "Time & Routine",
+        "de": "Um acht Uhr morgens komme ich nach Hause.",
+        "en": "At eight in the morning I come home."
+    },
+    {
+        "id": 70,
+        "cat": "Time & Routine",
+        "de": "Mittags esse ich etwas Gesundes.",
+        "en": "At noon I eat something healthy."
+    },
+    {
+        "id": 71,
+        "cat": "Time & Routine",
+        "de": "Nachmittags lerne ich dreißig Minuten Deutsch.",
+        "en": "In the afternoon I study German for thirty minutes."
+    },
+    {
+        "id": 72,
+        "cat": "Time & Routine",
+        "de": "Ich mache jeden Tag meine Hausaufgaben.",
+        "en": "I do my homework every day."
+    },
+    {
+        "id": 73,
+        "cat": "Time & Routine",
+        "de": "Abends gehe ich eine Stunde spazieren.",
+        "en": "In the evening I go for a walk for an hour."
+    },
+    {
+        "id": 74,
+        "cat": "Time & Routine",
+        "de": "Ich mache dreimal pro Woche Sport.",
+        "en": "I exercise three times a week."
+    },
+    {
+        "id": 75,
+        "cat": "Time & Routine",
+        "de": "Ich trinke jeden Tag viel Wasser.",
+        "en": "I drink a lot of water every day."
+    },
+    {
+        "id": 76,
+        "cat": "Time & Routine",
+        "de": "Am Abend lese ich ein Buch oder schaue einen Film.",
+        "en": "In the evening I read a book or watch a movie."
+    },
+    {
+        "id": 77,
+        "cat": "Time & Routine",
+        "de": "Wann gehst du schlafen?",
+        "en": "When do you go to sleep?"
+    },
+    {
+        "id": 78,
+        "cat": "Time & Routine",
+        "de": "Ich gehe um elf Uhr ins Bett.",
+        "en": "I go to bed at eleven o'clock."
+    },
+    {
+        "id": 79,
+        "cat": "Time & Routine",
+        "de": "Ich schlafe meistens sieben Stunden.",
+        "en": "I usually sleep seven hours."
+    },
+    {
+        "id": 80,
+        "cat": "Time & Routine",
+        "de": "Am Wochenende kaufe ich im Supermarkt ein.",
+        "en": "On the weekend I shop at the supermarket."
+    },
+    {
+        "id": 81,
+        "cat": "Time & Routine",
+        "de": "Manchmal treffe ich meine Freunde.",
+        "en": "Sometimes I meet my friends."
+    },
+    {
+        "id": 82,
+        "cat": "Time & Routine",
+        "de": "Oft höre ich im Auto Musik.",
+        "en": "I often listen to music in the car."
+    },
+    {
+        "id": 83,
+        "cat": "Time & Routine",
+        "de": "Ich bin immer pünktlich.",
+        "en": "I am always on time."
+    },
+    {
+        "id": 84,
+        "cat": "Time & Routine",
+        "de": "Entschuldigung, ich bin zu spät.",
+        "en": "Excuse me, I am late."
+    },
+    {
+        "id": 85,
+        "cat": "Time & Routine",
+        "de": "Kein Problem, wir fangen jetzt an.",
+        "en": "No problem, we are starting now."
+    },
+    {
+        "id": 86,
+        "cat": "Time & Routine",
+        "de": "Kannst du bitte kurz warten?",
+        "en": "Can you please wait a moment?"
+    },
+    {
+        "id": 87,
+        "cat": "Time & Routine",
+        "de": "Ich bin in fünf Minuten fertig.",
+        "en": "I will be ready in five minutes."
+    },
+    {
+        "id": 88,
+        "cat": "Time & Routine",
+        "de": "Wir sehen uns nächste Woche.",
+        "en": "See you next week."
+    },
+    {
+        "id": 89,
+        "cat": "Time & Routine",
+        "de": "Ich wünsche dir einen schönen Tag!",
+        "en": "I wish you a nice day!"
+    },
+    {
+        "id": 90,
+        "cat": "Time & Routine",
+        "de": "Ich wünsche dir ein schönes Wochenende!",
+        "en": "I wish you a nice weekend!"
+    },
+    {
+        "id": 91,
+        "cat": "Food & Shopping",
+        "de": "Ich habe Hunger.",
+        "en": "I am hungry."
+    },
+    {
+        "id": 92,
+        "cat": "Food & Shopping",
+        "de": "Ich habe Durst.",
+        "en": "I am thirsty."
+    },
+    {
+        "id": 93,
+        "cat": "Food & Shopping",
+        "de": "Was möchtest du essen?",
+        "en": "What would you like to eat?"
+    },
+    {
+        "id": 94,
+        "cat": "Food & Shopping",
+        "de": "Was möchtest du trinken?",
+        "en": "What would you like to drink?"
+    },
+    {
+        "id": 95,
+        "cat": "Food & Shopping",
+        "de": "Ich möchte bitte ein Glas Wasser.",
+        "en": "I would like a glass of water, please."
+    },
+    {
+        "id": 96,
+        "cat": "Food & Shopping",
+        "de": "Ich hätte gern einen Kaffee ohne Zucker.",
+        "en": "I would like a coffee without sugar."
+    },
+    {
+        "id": 97,
+        "cat": "Food & Shopping",
+        "de": "Ich trinke meinen Tee gern heiß.",
+        "en": "I like to drink my tea hot."
+    },
+    {
+        "id": 98,
+        "cat": "Food & Shopping",
+        "de": "Die Speisekarte, bitte.",
+        "en": "The menu, please."
+    },
+    {
+        "id": 99,
+        "cat": "Food & Shopping",
+        "de": "Was empfehlen Sie heute?",
+        "en": "What do you recommend today?"
+    },
+    {
+        "id": 100,
+        "cat": "Food & Shopping",
+        "de": "Ich nehme das Hähnchen mit Reis.",
+        "en": "I will take the chicken with rice."
+    },
+    {
+        "id": 101,
+        "cat": "Food & Shopping",
+        "de": "Ich esse gern Obst und Gemüse.",
+        "en": "I like to eat fruit and vegetables."
+    },
+    {
+        "id": 102,
+        "cat": "Food & Shopping",
+        "de": "Ich esse kein Schweinefleisch.",
+        "en": "I do not eat pork."
+    },
+    {
+        "id": 103,
+        "cat": "Food & Shopping",
+        "de": "Das Essen schmeckt sehr lecker!",
+        "en": "The food tastes very delicious!"
+    },
+    {
+        "id": 104,
+        "cat": "Food & Shopping",
+        "de": "Guten Appetit!",
+        "en": "Enjoy your meal!"
+    },
+    {
+        "id": 105,
+        "cat": "Food & Shopping",
+        "de": "Zahlen, bitte!",
+        "en": "The bill, please!"
+    },
+    {
+        "id": 106,
+        "cat": "Food & Shopping",
+        "de": "Zusammen oder getrennt?",
+        "en": "Together or separate?"
+    },
+    {
+        "id": 107,
+        "cat": "Food & Shopping",
+        "de": "Getrennt, bitte.",
+        "en": "Separate, please."
+    },
+    {
+        "id": 108,
+        "cat": "Food & Shopping",
+        "de": "Kann ich mit Karte bezahlen?",
+        "en": "Can I pay by card?"
+    },
+    {
+        "id": 109,
+        "cat": "Food & Shopping",
+        "de": "Ich bezahle bar.",
+        "en": "I am paying in cash."
+    },
+    {
+        "id": 110,
+        "cat": "Food & Shopping",
+        "de": "Stimmt so, danke.",
+        "en": "Keep the change, thanks."
+    },
+    {
+        "id": 111,
+        "cat": "Food & Shopping",
+        "de": "Kann ich Ihnen helfen?",
+        "en": "Can I help you? (formal)"
+    },
+    {
+        "id": 112,
+        "cat": "Food & Shopping",
+        "de": "Danke, ich schaue nur.",
+        "en": "Thanks, I am just looking."
+    },
+    {
+        "id": 113,
+        "cat": "Food & Shopping",
+        "de": "Ich suche eine schwarze Jacke.",
+        "en": "I am looking for a black jacket."
+    },
+    {
+        "id": 114,
+        "cat": "Food & Shopping",
+        "de": "Haben Sie das auch in einer anderen Größe?",
+        "en": "Do you also have this in another size?"
+    },
+    {
+        "id": 115,
+        "cat": "Food & Shopping",
+        "de": "Diese Größe passt mir gut.",
+        "en": "This size fits me well."
+    },
+    {
+        "id": 116,
+        "cat": "Food & Shopping",
+        "de": "Das ist mir leider zu groß.",
+        "en": "Unfortunately, this is too big for me."
+    },
+    {
+        "id": 117,
+        "cat": "Food & Shopping",
+        "de": "Das ist mir zu klein.",
+        "en": "This is too small for me."
+    },
+    {
+        "id": 118,
+        "cat": "Food & Shopping",
+        "de": "Wo kann ich das anprobieren?",
+        "en": "Where can I try this on?"
+    },
+    {
+        "id": 119,
+        "cat": "Food & Shopping",
+        "de": "Wie viel kostet das?",
+        "en": "How much does this cost?"
+    },
+    {
+        "id": 120,
+        "cat": "Food & Shopping",
+        "de": "Was kosten die Äpfel?",
+        "en": "How much do the apples cost?"
+    },
+    {
+        "id": 121,
+        "cat": "Food & Shopping",
+        "de": "Das kostet zwanzig Euro.",
+        "en": "That costs twenty euros."
+    },
+    {
+        "id": 122,
+        "cat": "Food & Shopping",
+        "de": "Das ist sehr teuer.",
+        "en": "That is very expensive."
+    },
+    {
+        "id": 123,
+        "cat": "Food & Shopping",
+        "de": "Das ist wirklich billig.",
+        "en": "That is really cheap."
+    },
+    {
+        "id": 124,
+        "cat": "Food & Shopping",
+        "de": "Ich nehme das.",
+        "en": "I will take this."
+    },
+    {
+        "id": 125,
+        "cat": "Food & Shopping",
+        "de": "Brauchen Sie eine Tüte?",
+        "en": "Do you need a bag?"
+    },
+    {
+        "id": 126,
+        "cat": "Food & Shopping",
+        "de": "Nein danke, ich habe eine Tasche dabei.",
+        "en": "No thanks, I have a bag with me."
+    },
+    {
+        "id": 127,
+        "cat": "Food & Shopping",
+        "de": "Die Quittung, bitte.",
+        "en": "The receipt, please."
+    },
+    {
+        "id": 128,
+        "cat": "Food & Shopping",
+        "de": "Wo finde ich Brot und Butter?",
+        "en": "Where can I find bread and butter?"
+    },
+    {
+        "id": 129,
+        "cat": "Food & Shopping",
+        "de": "Die Milch steht dort links.",
+        "en": "The milk is over there on the left."
+    },
+    {
+        "id": 130,
+        "cat": "Food & Shopping",
+        "de": "Wir brauchen noch Eier und Käse.",
+        "en": "We still need eggs and cheese."
+    },
+    {
+        "id": 131,
+        "cat": "Food & Shopping",
+        "de": "Haben Sie frisches Brot?",
+        "en": "Do you have fresh bread?"
+    },
+    {
+        "id": 132,
+        "cat": "Food & Shopping",
+        "de": "Ein Kilo Tomaten, bitte.",
+        "en": "One kilo of tomatoes, please."
+    },
+    {
+        "id": 133,
+        "cat": "Food & Shopping",
+        "de": "Sonst noch etwas?",
+        "en": "Anything else?"
+    },
+    {
+        "id": 134,
+        "cat": "Food & Shopping",
+        "de": "Nein danke, das ist alles.",
+        "en": "No thanks, that is all."
+    },
+    {
+        "id": 135,
+        "cat": "Food & Shopping",
+        "de": "Wann macht der Supermarkt auf?",
+        "en": "When does the supermarket open?"
+    },
+    {
+        "id": 136,
+        "cat": "Places & Travel",
+        "de": "Entschuldigung, wo ist der Bahnhof?",
+        "en": "Excuse me, where is the train station?"
+    },
+    {
+        "id": 137,
+        "cat": "Places & Travel",
+        "de": "Wo ist die nächste U-Bahn-Station?",
+        "en": "Where is the nearest subway station?"
+    },
+    {
+        "id": 138,
+        "cat": "Places & Travel",
+        "de": "Wie komme ich zum Flughafen?",
+        "en": "How do I get to the airport?"
+    },
+    {
+        "id": 139,
+        "cat": "Places & Travel",
+        "de": "Gehen Sie immer geradeaus.",
+        "en": "Go straight ahead."
+    },
+    {
+        "id": 140,
+        "cat": "Places & Travel",
+        "de": "Dann gehen Sie an der Ampel links.",
+        "en": "Then turn left at the traffic light."
+    },
+    {
+        "id": 141,
+        "cat": "Places & Travel",
+        "de": "Danach biegen Sie rechts ab.",
+        "en": "Afterward turn right."
+    },
+    {
+        "id": 142,
+        "cat": "Places & Travel",
+        "de": "Die Bank ist neben der Post.",
+        "en": "The bank is next to the post office."
+    },
+    {
+        "id": 143,
+        "cat": "Places & Travel",
+        "de": "Die Apotheke ist gegenüber dem Hotel.",
+        "en": "The pharmacy is across from the hotel."
+    },
+    {
+        "id": 144,
+        "cat": "Places & Travel",
+        "de": "Das Café ist zwischen dem Kino und dem Park.",
+        "en": "The café is between the cinema and the park."
+    },
+    {
+        "id": 145,
+        "cat": "Places & Travel",
+        "de": "Ist es weit bis dorthin?",
+        "en": "Is it far to get there?"
+    },
+    {
+        "id": 146,
+        "cat": "Places & Travel",
+        "de": "Nein, zu Fuß sind es nur fünf Minuten.",
+        "en": "No, on foot it is only five minutes."
+    },
+    {
+        "id": 147,
+        "cat": "Places & Travel",
+        "de": "Ich nehme lieber den Bus.",
+        "en": "I prefer to take the bus."
+    },
+    {
+        "id": 148,
+        "cat": "Places & Travel",
+        "de": "Welcher Bus fährt ins Zentrum?",
+        "en": "Which bus goes to the city center?"
+    },
+    {
+        "id": 149,
+        "cat": "Places & Travel",
+        "de": "Wann fährt der nächste Zug nach Berlin?",
+        "en": "When does the next train to Berlin leave?"
+    },
+    {
+        "id": 150,
+        "cat": "Places & Travel",
+        "de": "Von welchem Gleis fährt der Zug ab?",
+        "en": "From which platform does the train depart?"
+    },
+    {
+        "id": 151,
+        "cat": "Places & Travel",
+        "de": "Der Zug fährt von Gleis vier ab.",
+        "en": "The train departs from platform four."
+    },
+    {
+        "id": 152,
+        "cat": "Places & Travel",
+        "de": "Muss ich umsteigen?",
+        "en": "Do I have to transfer?"
+    },
+    {
+        "id": 153,
+        "cat": "Places & Travel",
+        "de": "Nein, das ist eine direkte Verbindung.",
+        "en": "No, that is a direct connection."
+    },
+    {
+        "id": 154,
+        "cat": "Places & Travel",
+        "de": "Eine Fahrkarte nach München, bitte.",
+        "en": "One ticket to Munich, please."
+    },
+    {
+        "id": 155,
+        "cat": "Places & Travel",
+        "de": "Einfach oder hin und zurück?",
+        "en": "One-way or round trip?"
+    },
+    {
+        "id": 156,
+        "cat": "Places & Travel",
+        "de": "Hin und zurück, bitte.",
+        "en": "Round trip, please."
+    },
+    {
+        "id": 157,
+        "cat": "Places & Travel",
+        "de": "Der Zug hat zehn Minuten Verspätung.",
+        "en": "The train is ten minutes delayed."
+    },
+    {
+        "id": 158,
+        "cat": "Places & Travel",
+        "de": "Wo kann ich hier parken?",
+        "en": "Where can I park here?"
+    },
+    {
+        "id": 159,
+        "cat": "Places & Travel",
+        "de": "Dort drüben ist ein Parkplatz.",
+        "en": "Over there is a parking lot."
+    },
+    {
+        "id": 160,
+        "cat": "Places & Travel",
+        "de": "Ich habe mich verfahren.",
+        "en": "I took a wrong turn \/ got lost driving."
+    },
+    {
+        "id": 161,
+        "cat": "Places & Travel",
+        "de": "Können Sie mir das auf der Karte zeigen?",
+        "en": "Can you show me that on the map?"
+    },
+    {
+        "id": 162,
+        "cat": "Places & Travel",
+        "de": "Wo ist hier eine Toilette?",
+        "en": "Where is a restroom here?"
+    },
+    {
+        "id": 163,
+        "cat": "Places & Travel",
+        "de": "Die Toilette ist im ersten Stock.",
+        "en": "The restroom is on the first floor."
+    },
+    {
+        "id": 164,
+        "cat": "Places & Travel",
+        "de": "Der Eingang ist vorne.",
+        "en": "The entrance is in the front."
+    },
+    {
+        "id": 165,
+        "cat": "Places & Travel",
+        "de": "Der Ausgang ist hinten rechts.",
+        "en": "The exit is in the back on the right."
+    },
+    {
+        "id": 166,
+        "cat": "Places & Travel",
+        "de": "Ich bin im Hotel.",
+        "en": "I am at the hotel."
+    },
+    {
+        "id": 167,
+        "cat": "Places & Travel",
+        "de": "Ich gehe jetzt nach Hause.",
+        "en": "I am going home now."
+    },
+    {
+        "id": 168,
+        "cat": "Places & Travel",
+        "de": "Am Abend bleibe ich zu Hause.",
+        "en": "In the evening I stay at home."
+    },
+    {
+        "id": 169,
+        "cat": "Places & Travel",
+        "de": "Wir fahren im Sommer ans Meer.",
+        "en": "In summer we go to the sea."
+    },
+    {
+        "id": 170,
+        "cat": "Places & Travel",
+        "de": "Ich bin neu hier in der Stadt.",
+        "en": "I am new here in the city."
+    },
+    {
+        "id": 171,
+        "cat": "Places & Travel",
+        "de": "Die Stadt ist groß und modern.",
+        "en": "The city is big and modern."
+    },
+    {
+        "id": 172,
+        "cat": "Places & Travel",
+        "de": "Hier gibt es viele Restaurants.",
+        "en": "There are many restaurants here."
+    },
+    {
+        "id": 173,
+        "cat": "Places & Travel",
+        "de": "Die Straßen sind abends sehr ruhig.",
+        "en": "The streets are very quiet in the evenings."
+    },
+    {
+        "id": 174,
+        "cat": "Places & Travel",
+        "de": "Ich brauche ein Taxi zum Bahnhof.",
+        "en": "I need a taxi to the train station."
+    },
+    {
+        "id": 175,
+        "cat": "Places & Travel",
+        "de": "Gute Reise!",
+        "en": "Have a good trip!"
+    },
+    {
+        "id": 176,
+        "cat": "Home & Family",
+        "de": "Ich wohne in einer Wohnung.",
+        "en": "I live in an apartment."
+    },
+    {
+        "id": 177,
+        "cat": "Home & Family",
+        "de": "Die Wohnung hat drei Zimmer.",
+        "en": "The apartment has three rooms."
+    },
+    {
+        "id": 178,
+        "cat": "Home & Family",
+        "de": "Mein Zimmer ist hell und gemütlich.",
+        "en": "My room is bright and cozy."
+    },
+    {
+        "id": 179,
+        "cat": "Home & Family",
+        "de": "Im Zimmer stehen ein Bett, ein Tisch und ein Stuhl.",
+        "en": "In the room there is a bed, a table, and a chair."
+    },
+    {
+        "id": 180,
+        "cat": "Home & Family",
+        "de": "Mein Laptop liegt auf dem Schreibtisch.",
+        "en": "My laptop is on the desk."
+    },
+    {
+        "id": 181,
+        "cat": "Home & Family",
+        "de": "Die Bücher stehen im Regal.",
+        "en": "The books are on the shelf."
+    },
+    {
+        "id": 182,
+        "cat": "Home & Family",
+        "de": "Die Küche ist klein, aber praktisch.",
+        "en": "The kitchen is small, but practical."
+    },
+    {
+        "id": 183,
+        "cat": "Home & Family",
+        "de": "Das Bad ist sauber und modern.",
+        "en": "The bathroom is clean and modern."
+    },
+    {
+        "id": 184,
+        "cat": "Home & Family",
+        "de": "Die Miete ist nicht zu hoch.",
+        "en": "The rent is not too high."
+    },
+    {
+        "id": 185,
+        "cat": "Home & Family",
+        "de": "Ich wohne allein.",
+        "en": "I live alone."
+    },
+    {
+        "id": 186,
+        "cat": "Home & Family",
+        "de": "Meine Familie wohnt auch in der Stadt.",
+        "en": "My family also lives in the city."
+    },
+    {
+        "id": 187,
+        "cat": "Home & Family",
+        "de": "Meine Eltern besuchen mich am Wochenende.",
+        "en": "My parents visit me on the weekend."
+    },
+    {
+        "id": 188,
+        "cat": "Home & Family",
+        "de": "Mein Vater arbeitet als Ingenieur.",
+        "en": "My father works as an engineer."
+    },
+    {
+        "id": 189,
+        "cat": "Home & Family",
+        "de": "Meine Mutter kocht sehr gut.",
+        "en": "My mother cooks very well."
+    },
+    {
+        "id": 190,
+        "cat": "Home & Family",
+        "de": "Mein Onkel wohnt nicht weit von hier.",
+        "en": "My uncle lives not far from here."
+    },
+    {
+        "id": 191,
+        "cat": "Home & Family",
+        "de": "Ich habe ein neues Handy.",
+        "en": "I have a new mobile phone."
+    },
+    {
+        "id": 192,
+        "cat": "Home & Family",
+        "de": "Mein Schlüssel ist in der Tasche.",
+        "en": "My key is in the bag."
+    },
+    {
+        "id": 193,
+        "cat": "Home & Family",
+        "de": "Ich finde meine Brille nicht.",
+        "en": "I cannot find my glasses."
+    },
+    {
+        "id": 194,
+        "cat": "Home & Family",
+        "de": "Kannst du bitte das Fenster öffnen?",
+        "en": "Can you please open the window?"
+    },
+    {
+        "id": 195,
+        "cat": "Home & Family",
+        "de": "Es ist kalt, mach bitte die Tür zu.",
+        "en": "It is cold, please close the door."
+    },
+    {
+        "id": 196,
+        "cat": "Home & Family",
+        "de": "Mach bitte das Licht an.",
+        "en": "Please turn on the light."
+    },
+    {
+        "id": 197,
+        "cat": "Home & Family",
+        "de": "Wie ist das WLAN-Passwort?",
+        "en": "What is the Wi-Fi password?"
+    },
+    {
+        "id": 198,
+        "cat": "Home & Family",
+        "de": "Das Internet ist heute sehr schnell.",
+        "en": "The internet is very fast today."
+    },
+    {
+        "id": 199,
+        "cat": "Home & Family",
+        "de": "Mein Akku ist fast leer.",
+        "en": "My battery is almost empty."
+    },
+    {
+        "id": 200,
+        "cat": "Home & Family",
+        "de": "Hast du ein Ladekabel für mich?",
+        "en": "Do you have a charging cable for me?"
+    },
+    {
+        "id": 201,
+        "cat": "Home & Family",
+        "de": "Die Waschmaschine ist kaputt.",
+        "en": "The washing machine is broken."
+    },
+    {
+        "id": 202,
+        "cat": "Home & Family",
+        "de": "Ich muss heute mein Zimmer aufräumen.",
+        "en": "I have to tidy my room today."
+    },
+    {
+        "id": 203,
+        "cat": "Home & Family",
+        "de": "Am Samstag putze ich die Wohnung.",
+        "en": "On Saturday I clean the apartment."
+    },
+    {
+        "id": 204,
+        "cat": "Home & Family",
+        "de": "Diese Farbe gefällt mir sehr.",
+        "en": "I really like this color."
+    },
+    {
+        "id": 205,
+        "cat": "Home & Family",
+        "de": "Mein Auto ist weiß.",
+        "en": "My car is white."
+    },
+    {
+        "id": 206,
+        "cat": "Home & Family",
+        "de": "Ich mag ruhige Musik am Abend.",
+        "en": "I like calm music in the evening."
+    },
+    {
+        "id": 207,
+        "cat": "Home & Family",
+        "de": "Mein Lieblingsessen ist gegrilltes Hähnchen.",
+        "en": "My favorite food is grilled chicken."
+    },
+    {
+        "id": 208,
+        "cat": "Home & Family",
+        "de": "Hast du ein Haustier?",
+        "en": "Do you have a pet?"
+    },
+    {
+        "id": 209,
+        "cat": "Home & Family",
+        "de": "Nein, ich habe kein Haustier.",
+        "en": "No, I do not have a pet."
+    },
+    {
+        "id": 210,
+        "cat": "Home & Family",
+        "de": "Fühl dich wie zu Hause!",
+        "en": "Make yourself at home!"
+    },
+    {
+        "id": 211,
+        "cat": "Daily & Rescue",
+        "de": "Entschuldigung, ich habe eine Frage.",
+        "en": "Excuse me, I have a question."
+    },
+    {
+        "id": 212,
+        "cat": "Daily & Rescue",
+        "de": "Können Sie mir bitte helfen?",
+        "en": "Can you please help me? (formal)"
+    },
+    {
+        "id": 213,
+        "cat": "Daily & Rescue",
+        "de": "Ich verstehe das leider nicht.",
+        "en": "Unfortunately, I do not understand that."
+    },
+    {
+        "id": 214,
+        "cat": "Daily & Rescue",
+        "de": "Können Sie das bitte wiederholen?",
+        "en": "Could you please repeat that?"
+    },
+    {
+        "id": 215,
+        "cat": "Daily & Rescue",
+        "de": "Sprechen Sie bitte etwas langsamer.",
+        "en": "Please speak a little slower."
+    },
+    {
+        "id": 216,
+        "cat": "Daily & Rescue",
+        "de": "Was bedeutet dieses Wort?",
+        "en": "What does this word mean?"
+    },
+    {
+        "id": 217,
+        "cat": "Daily & Rescue",
+        "de": "Wie sagt man das auf Deutsch?",
+        "en": "How do you say that in German?"
+    },
+    {
+        "id": 218,
+        "cat": "Daily & Rescue",
+        "de": "Einen Moment, bitte.",
+        "en": "One moment, please."
+    },
+    {
+        "id": 219,
+        "cat": "Daily & Rescue",
+        "de": "Kein Problem, gern geschehen!",
+        "en": "No problem, you are welcome!"
+    },
+    {
+        "id": 220,
+        "cat": "Daily & Rescue",
+        "de": "Vielen Dank für Ihre Hilfe!",
+        "en": "Thank you very much for your help!"
+    },
+    {
+        "id": 221,
+        "cat": "Daily & Rescue",
+        "de": "Es tut mir sehr leid.",
+        "en": "I am very sorry."
+    },
+    {
+        "id": 222,
+        "cat": "Daily & Rescue",
+        "de": "Alles klar, ich habe verstanden.",
+        "en": "All clear, I understood."
+    },
+    {
+        "id": 223,
+        "cat": "Daily & Rescue",
+        "de": "Ich weiß es nicht genau.",
+        "en": "I do not know for sure."
+    },
+    {
+        "id": 224,
+        "cat": "Daily & Rescue",
+        "de": "Das ist eine gute Idee!",
+        "en": "That is a good idea!"
+    },
+    {
+        "id": 225,
+        "cat": "Daily & Rescue",
+        "de": "Ich bin einverstanden.",
+        "en": "I agree."
+    },
+    {
+        "id": 226,
+        "cat": "Daily & Rescue",
+        "de": "Ich habe leider keine Zeit.",
+        "en": "Unfortunately, I have no time."
+    },
+    {
+        "id": 227,
+        "cat": "Daily & Rescue",
+        "de": "Mir geht es heute nicht so gut.",
+        "en": "I am not feeling very well today."
+    },
+    {
+        "id": 228,
+        "cat": "Daily & Rescue",
+        "de": "Ich bin krank und habe Fieber.",
+        "en": "I am sick and have a fever."
+    },
+    {
+        "id": 229,
+        "cat": "Daily & Rescue",
+        "de": "Ich habe Kopfschmerzen.",
+        "en": "I have a headache."
+    },
+    {
+        "id": 230,
+        "cat": "Daily & Rescue",
+        "de": "Ich muss zum Arzt gehen.",
+        "en": "I have to go to the doctor."
+    },
+    {
+        "id": 231,
+        "cat": "Daily & Rescue",
+        "de": "Ich brauche einen Termin beim Arzt.",
+        "en": "I need an appointment with the doctor."
+    },
+    {
+        "id": 232,
+        "cat": "Daily & Rescue",
+        "de": "Gute Besserung!",
+        "en": "Get well soon!"
+    },
+    {
+        "id": 233,
+        "cat": "Daily & Rescue",
+        "de": "Wie ist das Wetter heute?",
+        "en": "How is the weather today?"
+    },
+    {
+        "id": 234,
+        "cat": "Daily & Rescue",
+        "de": "Heute scheint die Sonne und es ist warm.",
+        "en": "Today the sun is shining and it is warm."
+    },
+    {
+        "id": 235,
+        "cat": "Daily & Rescue",
+        "de": "Heute ist es sehr heiß.",
+        "en": "Today it is very hot."
+    },
+    {
+        "id": 236,
+        "cat": "Daily & Rescue",
+        "de": "Es regnet und es ist windig.",
+        "en": "It is raining and windy."
+    },
+    {
+        "id": 237,
+        "cat": "Daily & Rescue",
+        "de": "Im Winter ist es in Deutschland kalt.",
+        "en": "In winter it is cold in Germany."
+    },
+    {
+        "id": 238,
+        "cat": "Daily & Rescue",
+        "de": "Herzlichen Glückwunsch zum Geburtstag!",
+        "en": "Happy birthday!"
+    },
+    {
+        "id": 239,
+        "cat": "Daily & Rescue",
+        "de": "Viel Erfolg bei der Prüfung!",
+        "en": "Good luck on the exam!"
+    },
+    {
+        "id": 240,
+        "cat": "Daily & Rescue",
+        "de": "Viel Spaß!",
+        "en": "Have fun!"
+    },
+    {
+        "id": 241,
+        "cat": "Daily & Rescue",
+        "de": "Darf ich hier sitzen?",
+        "en": "May I sit here?"
+    },
+    {
+        "id": 242,
+        "cat": "Daily & Rescue",
+        "de": "Ja natürlich, hier ist frei.",
+        "en": "Yes of course, this seat is free."
+    },
+    {
+        "id": 243,
+        "cat": "Daily & Rescue",
+        "de": "Ich möchte ein Konto eröffnen.",
+        "en": "I would like to open a bank account."
+    },
+    {
+        "id": 244,
+        "cat": "Daily & Rescue",
+        "de": "Ich muss dieses Formular ausfüllen.",
+        "en": "I have to fill out this form."
+    },
+    {
+        "id": 245,
+        "cat": "Daily & Rescue",
+        "de": "Wo muss ich unterschreiben?",
+        "en": "Where do I have to sign?"
+    },
+    {
+        "id": 246,
+        "cat": "Daily & Rescue",
+        "de": "Ich rufe dich heute Abend an.",
+        "en": "I will call you this evening."
+    },
+    {
+        "id": 247,
+        "cat": "Daily & Rescue",
+        "de": "Schreib mir bitte eine Nachricht.",
+        "en": "Please write me a message."
+    },
+    {
+        "id": 248,
+        "cat": "Daily & Rescue",
+        "de": "Ich freue mich auf morgen.",
+        "en": "I am looking forward to tomorrow."
+    },
+    {
+        "id": 249,
+        "cat": "Daily & Rescue",
+        "de": "Das Leben ist schön.",
+        "en": "Life is beautiful."
+    },
+    {
+        "id": 250,
+        "cat": "Daily & Rescue",
+        "de": "Übung macht den Meister!",
+        "en": "Practice makes perfect!"
+    }
+]

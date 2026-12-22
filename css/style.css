@@ -1,0 +1,392 @@
+/* DeutschAkademie - Royal Velvet & Baroque Gold Theme */
+
+:root {
+    --gold: #d4aa52;
+    --gold-bright: #ecd08b;
+    --gold-deep: #9c7426;
+    --burgundy-ink: #3c0811;
+    --card-bg: #ffffff;
+    --input-bg: #f6efe0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100vh; }
+
+body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    color: var(--burgundy-ink);
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.5;
+    background-color: #210207;
+    background-image: url('../images/bg.jpg');
+    background-size: 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+header {
+    position: relative;
+    z-index: 3;
+    width: 92%;
+    max-width: 860px;
+    margin: 38px auto 0 auto;
+    text-align: center;
+}
+
+.royal-masthead {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.royal-crest {
+    width: 74px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+header h1 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4.6vw, 52px);
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    line-height: 1.05;
+    color: #fffcf5;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+header h1 span { color: #e2b85c; }
+
+.nav-bar-wrap {
+    border-top: 3px double var(--gold);
+    border-bottom: 3px double var(--gold);
+    padding: 7px 10px;
+    background: linear-gradient(90deg, transparent, rgba(20, 2, 5, 0.35) 16%, rgba(20, 2, 5, 0.35) 84%, transparent);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 20px;
+}
+
+nav a {
+    position: relative;
+    padding: 3px 6px 5px 6px;
+    color: #f3e8d2;
+    text-decoration: none;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.25s ease;
+}
+
+nav a:hover { color: var(--gold-bright); }
+nav a.active { color: #ffffff; font-weight: 700; }
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: -10px;
+    height: 4px;
+    background: linear-gradient(to right, #151515 0% 33.33%, #b81d24 33.33% 66.66%, #e0b338 66.66% 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+main.royal-stage {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 18px 54px 18px;
+}
+
+section {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 42px 34px 42px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--gold-deep);
+    border-radius: 3px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 0 0 6px #ffffff, inset 0 0 0 8px #c5983e;
+}
+
+body.page-home section { max-width: 760px; }
+body.page-register section, body.page-add section { max-width: 490px; }
+body.page-lessons section, body.page-members section { max-width: 980px; }
+
+.corner-orn {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.corner-tl { top: 9px; left: 9px; }
+.corner-tr { top: 9px; right: 9px; transform: scaleX(-1); }
+.corner-bl { bottom: 9px; left: 9px; transform: scaleY(-1); }
+.corner-br { bottom: 9px; right: 9px; transform: scale(-1, -1); }
+
+h2 {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--burgundy-ink);
+    margin: 4px 0 0 0;
+}
+
+.title-flourish {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: 220px;
+    height: auto;
+    margin: 0 auto 4px auto;
+    mix-blend-mode: multiply;
+}
+
+.motto {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 600;
+    color: #361016;
+    margin: 0 0 22px 0;
+}
+
+h3 {
+    position: relative;
+    z-index: 3;
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--burgundy-ink);
+    margin: 18px 0 10px 0;
+    font-size: 20px;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 4px;
+}
+
+.cefr-grid {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.cefr-card {
+    background-color: #faf4e6;
+    border: 1.5px solid var(--gold);
+    border-top: 3px solid var(--burgundy-ink);
+    padding: 12px 8px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cefr-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(60, 8, 17, 0.14); }
+.cefr-card strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 22px; color: var(--burgundy-ink); }
+.cefr-card span { font-size: 14px; color: #5c3a3f; }
+
+ul { position: relative; z-index: 3; padding-left: 22px; margin: 8px 0; }
+ul li { margin-bottom: 6px; }
+
+.form-group {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+body.page-login .form-group { grid-template-columns: 92px 1fr; }
+
+label {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #210b0e;
+    margin: 0;
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"], select {
+    width: 100%;
+    height: 38px;
+    padding: 6px 12px;
+    border: 2px solid #b58d42;
+    border-radius: 3px;
+    background-color: var(--input-bg);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: #241013;
+    box-shadow: inset 0 0 0 1px #e7d4a8, inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--burgundy-ink);
+    box-shadow: 0 0 0 3px rgba(212, 170, 82, 0.30);
+}
+
+.button, .delete {
+    position: relative;
+    z-index: 3;
+    font-family: "Playfair Display", Georgia, serif;
+    padding: 8px 26px;
+    color: #fdf6e4;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    border: 3px solid #a87d2e;
+    outline: 1px solid #f2d98c;
+    outline-offset: -5px;
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(40, 4, 10, 0.38);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.button { background: linear-gradient(180deg, #52101a 0%, #36060e 100%); }
+.button:hover { background: linear-gradient(180deg, #691422 0%, #470812 100%); transform: translateY(-1px); }
+.button-full { width: auto; min-width: 112px; margin-top: 6px; }
+.delete { background: linear-gradient(180deg, #8c1a22 0%, #630f15 100%); margin-left: 6px; }
+.delete:hover { background: linear-gradient(180deg, #a61f29 0%, #781219 100%); }
+
+table {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+}
+
+th {
+    background: linear-gradient(180deg, #4f0d18 0%, #35060e 100%);
+    color: #f8edd4;
+    border: 1px solid var(--gold-deep);
+    border-bottom: 2.5px solid var(--gold);
+    padding: 11px 10px;
+    text-align: left;
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+td { padding: 10px; border-bottom: 1px solid #e2d3b3; vertical-align: middle; }
+tbody tr:nth-child(even) { background-color: #faf4e7; }
+tbody tr:hover { background-color: #f2e6cb; }
+td form { display: inline; }
+td input[type="text"] { width: 125px; height: 32px; padding: 4px 8px; font-size: 13px; margin-right: 4px; }
+td .button, td .delete { padding: 6px 13px; font-size: 13px; border-width: 2px; outline-offset: -4px; }
+
+.level-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid var(--gold-deep);
+    border-radius: 2px;
+    background-color: #f6ebd1;
+    color: var(--burgundy-ink);
+}
+
+.welcome-note {
+    position: relative;
+    z-index: 3;
+    display: inline-block;
+    background-color: #faf3e3;
+    border-left: 3px solid var(--gold-deep);
+    padding: 5px 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.error-link { color: #7d1422; font-weight: 700; text-decoration: underline; }
+
+footer {
+    position: relative;
+    z-index: 4;
+    background: transparent;
+    border-top: 2px solid rgba(212, 170, 82, 0.55);
+    color: #e9d9b4;
+    text-align: center;
+    padding: 11px 60px 14px 60px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+footer p { margin: 0; }
+
+@media (max-width: 720px) {
+    .form-group, body.page-login .form-group { grid-template-columns: 1fr; gap: 6px; }
+    section { padding: 32px 24px; }
+}
+
+
+/* === Royal Masthead & Crest Alignment Fix === */
+.royal-masthead {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin: 0 auto !important;
+}
+.royal-masthead .royal-crest {
+    width: 46px !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+.royal-masthead .brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+}
+.royal-masthead .brand-text h1 {
+    margin: 0 !important;
+    line-height: 1.05 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.royal-masthead .royal-subtitle {
+    margin: 4px 0 0 0 !important;
+    color: #e3be68 !important;
+    opacity: 0.92 !important;
+    letter-spacing: 0.14em !important;
+}

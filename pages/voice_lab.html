@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <title>DeutschAkademie - Voice Lab</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #26050b; color: #1f1b18; margin: 0; padding: 28px; }
+        .wrap { max-width: 760px; margin: 0 auto; background: #fffdf7; border: 2px solid #d4aa52; border-radius: 12px; padding: 24px; }
+        h1 { margin: 0 0 6px; color: #3c0811; font-size: 24px; }
+        p.sub { margin: 0 0 18px; color: #5c3a3f; }
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #faf4e6; border: 1px solid #ead7aa; padding: 12px; border-radius: 8px; margin-bottom: 18px; }
+        input[type="text"] { flex: 1; min-width: 200px; padding: 8px 10px; border: 1px solid #d4aa52; border-radius: 6px; font-size: 14px; }
+        select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #d4aa52; font-weight: 600; cursor: pointer; }
+        button.play { background: #3c0811; color: #fff; border-color: #3c0811; }
+        button.pick { background: #f4ece0; color: #3c0811; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .card { background: #faf4e6; border: 1.5px solid #d4aa52; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+        .vname { font-weight: 700; color: #3c0811; font-size: 15px; }
+        .vmeta { font-size: 12px; color: #5c3a3f; }
+        .row { display: flex; gap: 6px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>German Voice Sample Lab (12 Options)</h1>
+    <p class="sub">Test voices on your sample phrase or click any card to hear it, then pick your favorite.</p>
+
+    <div class="controls">
+        <input id="sampleText" type="text" value="Guten Tag! Ich möchte einen Kaffee mit Milch, bitte.">
+        <select id="rateSel">
+            <option value="0.6">0.6x</option>
+            <option value="0.8">0.8x</option>
+            <option value="1.0" selected>1.0x</option>
+        </select>
+        <button class="play" onclick="playAll()">Play All 12</button>
+    </div>
+
+    <div id="voiceGrid" class="grid"></div>
+</div>
+
+<script>
+const SAMPLES = [
+    { label: "1. Standard Female A", hint: "Clear & steady", rateMul: 1.0, pitch: 1.05, preferName: ["Anna", "Helena", "Katja", "Petra"] },
+    { label: "2. Standard Male A", hint: "Calm & grounded", rateMul: 0.98, pitch: 0.92, preferName: ["Markus", "Viktor", "Yannick", "Daniel"] },
+    { label: "3. Warm Female B", hint: "Soft & natural", rateMul: 0.95, pitch: 1.12, preferName: ["Helena", "Anna", "Marlene"] },
+    { label: "4. Deep Male B", hint: "Low & clear", rateMul: 0.94, pitch: 0.84, preferName: ["Markus", "Daniel", "Viktor"] },
+    { label: "5. Tutor Slow-Clear", hint: "Extra syllable clarity", rateMul: 0.85, pitch: 1.0, preferName: ["Anna", "Viktor"] },
+    { label: "6. Cafe Dialogue Style", hint: "Conversational tone", rateMul: 1.02, pitch: 1.04, preferName: ["Katja", "Anna"] },
+    { label: "7. Crisp Articulation", hint: "Sharp consonants", rateMul: 0.93, pitch: 0.97, preferName: ["Viktor", "Helena"] },
+    { label: "8. Gentle Evening", hint: "Relaxed & smooth", rateMul: 0.9, pitch: 0.96, preferName: ["Daniel", "Helena"] },
+    { label: "9. Bright Female C", hint: "Lively & clear", rateMul: 1.0, pitch: 1.16, preferName: ["Anna", "Katja"] },
+    { label: "10. Measured Male C", hint: "Even & patient", rateMul: 0.88, pitch: 0.9, preferName: ["Markus", "Yannick"] },
+    { label: "11. Dictation Mode", hint: "Focused learning pace", rateMul: 0.8, pitch: 1.0, preferName: ["Helena", "Markus"] },
+    { label: "12. Natural Native Pace", hint: "Everyday flow", rateMul: 1.05, pitch: 1.0, preferName: ["Anna", "Yannick"] }
+];
+
+let availableDeVoices = [];
+
+function loadVoices() {
+    const all = window.speechSynthesis.getVoices() || [];
+    availableDeVoices = all.filter(v => (v.lang || "").toLowerCase().startsWith("de"));
+    renderCards();
+}
+
+function pickVoiceForSample(idx) {
+    if (!availableDeVoices.length) return null;
+    const prefList = SAMPLES[idx].preferName || [];
+    for (const p of prefList) {
+        const found = availableDeVoices.find(v => (v.name || "").toLowerCase().includes(p.toLowerCase()));
+        if (found) return found;
+    }
+    return availableDeVoices[idx % availableDeVoices.length];
+}
+
+function speakSample(idx) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const text = document.getElementById("sampleText").value.trim() || "Kaffee";
+    const baseRate = parseFloat(document.getElementById("rateSel").value) || 1.0;
+    const cfg = SAMPLES[idx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    const v = pickVoiceForSample(idx);
+    if (v) u.voice = v;
+    u.rate = Math.max(0.4, Math.min(1.5, baseRate * cfg.rateMul));
+    u.pitch = cfg.pitch;
+    window.speechSynthesis.speak(u);
+}
+
+async function playAll() {
+    for (let i = 0; i < SAMPLES.length; i++) {
+        speakSample(i);
+        await new Promise(r => setTimeout(r, 3400));
+    }
+}
+
+function chooseSample(idx) {
+    localStorage.setItem("de_selected_voice_sample", String(idx + 1));
+    alert("Selected Voice #" + (idx + 1) + ": " + SAMPLES[idx].label + "\nTell me this number in chat to apply it to your archive!");
+}
+
+function renderCards() {
+    const grid = document.getElementById("voiceGrid");
+    grid.innerHTML = "";
+    SAMPLES.forEach((s, idx) => {
+        const v = pickVoiceForSample(idx);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div>
+                <div class="vname">${s.label}</div>
+                <div class="vmeta">${s.hint}</div>
+                <div class="vmeta">Engine: ${v ? v.name : "System de-DE"}</div>
+            </div>
+            <div class="row">
+                <button class="play" onclick="speakSample(${idx})">Listen</button>
+                <button class="pick" onclick="chooseSample(${idx})">Select</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+</script>
+
+    <script src="powerups_ux.js?v=4"></script>
+
+    <script src="gen3_ux.js?v=6"></script>
+
+    <script src="ai_tutor_widget.js?v=8"></script>
+    <script src="a1_focus_mode.js?v=1"></script>
+    <script src="live_call_widget.js?v=2"></script>
+    <script src="classroom_gate.js?v=4"></script>
+</body>
+</html>

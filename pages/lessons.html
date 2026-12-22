@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/static_adapter.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschAkademie - Lessons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body class="page-lessons">
+    <header>
+        <div class="royal-masthead">
+            <img src="../images/crest.png" class="royal-crest" alt="DeutschAkademie Crest">
+            <div class="brand-text">
+                <h1>Deutsch<span>Akademie</span></h1>
+                <p class="royal-subtitle">PERSONAL GERMAN LEARNING ARCHIVE</p>
+            </div>
+        </div>
+        <div class="nav-bar-wrap">
+            <nav>
+                <a href="../index.html">Home</a>
+                <a href="level.html?level=A1">Levels</a>
+                <a href="add_lesson.html">Add Lesson</a>
+                <a href="study.html">Study</a>
+                <a href="resources.html">Resources</a>
+            </nav>
+        </div>
+    </header>
+    <main class="royal-stage">
+        <section>
+            <img src="../images/corner.jpg" class="corner-orn corner-tl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-tr" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-bl" alt="">
+            <img src="../images/corner.jpg" class="corner-orn corner-br" alt="">
+            <h2>Archive Lessons</h2>
+            <img src="../images/flourish.jpg" class="title-flourish" alt="">
+            <p class="motto">All lessons stored in static JSON + your browser&rsquo;s local storage.</p>
+            <div style="text-align:center;margin-bottom:14px;position:relative;z-index:3;">
+                <a href="add_lesson.html" class="button">+ Add New Lesson</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Level</th>
+                        <th>Category</th>
+                        <th>Duration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="lessonsBody"></tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 DeutschAkademie &mdash; Created by Faisal Rakan</p>
+    </footer>
+    <script>
+    (function() {
+        var CUSTOM_KEY = "da_custom_lessons_v1";
+        var DEL_KEY = "da_deleted_lessons_v1";
+        var base = [];
+        function esc(s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+                return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+            });
+        }
+        function readArr(k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch(e) { return []; } }
+        function render() {
+            var deleted = new Set(readArr(DEL_KEY));
+            var all = base.concat(readArr(CUSTOM_KEY)).filter(function(r) { return !deleted.has(String(r.id)); });
+            document.getElementById("lessonsBody").innerHTML = all.map(function(r) {
+                return '<tr>'
+                    + '<td>' + esc(r.id) + '</td>'
+                    + '<td><a href="level.html?level=' + encodeURIComponent(r.level || 'A1') + '&cat=' + encodeURIComponent(r.category || 'ALL') + '">' + esc(r.title) + '</a></td>'
+                    + '<td><span class="level-badge">' + esc(r.level || 'A1') + '</span></td>'
+                    + '<td>' + esc(r.category || 'General') + '</td>'
+                    + '<td>' + (parseInt(r.duration, 10) || 20) + ' min</td>'
+                    + '<td><button type="button" class="delete" data-del="' + esc(r.id) + '">Delete</button></td>'
+                    + '</tr>';
+            }).join("");
+            document.querySelectorAll("[data-del]").forEach(function(b) {
+                b.onclick = function() {
+                    if (!confirm("Remove this lesson from your local view?")) return;
+                    var del = readArr(DEL_KEY);
+                    del.push(b.getAttribute("data-del"));
+                    localStorage.setItem(DEL_KEY, JSON.stringify(del));
+                    render();
+                };
+            });
+        }
+        fetch("../data/lessons.json").then(function(r){ return r.json(); }).then(function(d){ base = Array.isArray(d) ? d : []; render(); }).catch(render);
+    })();
+    </script>
+</body>
+</html>

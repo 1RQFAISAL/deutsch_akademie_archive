@@ -1,0 +1,114 @@
+{
+    "learner_name": "FAISAL",
+    "current_day": 3,
+    "unlocked_date": "2026-11-29",
+    "last_completed_day": 2,
+    "last_score": 100,
+    "streak": 1,
+    "completed_days": [
+        {
+            "day": 1,
+            "date": "2026-11-27",
+            "score": 80,
+            "first_attempt_pct": 80,
+            "minutes": 15,
+            "skills": {
+                "listen": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "read": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "write": {
+                    "ok": 0,
+                    "total": 3
+                },
+                "speak": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "spiral": {
+                    "ok": 0,
+                    "total": 0
+                },
+                "final": {
+                    "ok": 3,
+                    "total": 3
+                }
+            }
+        },
+        {
+            "day": 2,
+            "date": "2026-11-29",
+            "score": 100,
+            "first_attempt_pct": 84,
+            "minutes": 25,
+            "skills": {
+                "listen": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "read": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "write": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "speak": {
+                    "ok": 3,
+                    "total": 3
+                },
+                "spiral": {
+                    "ok": 2,
+                    "total": 4
+                },
+                "final": {
+                    "ok": 2,
+                    "total": 3
+                }
+            }
+        }
+    ],
+    "weak_pool": [
+        {
+            "day": 2,
+            "orig_id": "d2_f1",
+            "skill": "final",
+            "date": "2026-11-29"
+        },
+        {
+            "day": 1,
+            "orig_id": "d1_w2",
+            "skill": "spiral",
+            "date": "2026-11-29"
+        },
+        {
+            "day": 1,
+            "orig_id": "d1_w3",
+            "skill": "spiral",
+            "date": "2026-11-29"
+        },
+        {
+            "day": 1,
+            "orig_id": "d1_w3",
+            "skill": "write",
+            "date": "2026-11-27"
+        },
+        {
+            "day": 1,
+            "orig_id": "d1_w2",
+            "skill": "write",
+            "date": "2026-11-27"
+        },
+        {
+            "day": 1,
+            "orig_id": "d1_w1",
+            "skill": "write",
+            "date": "2026-11-27"
+        }
+    ]
+}

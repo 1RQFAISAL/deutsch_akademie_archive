@@ -1,0 +1,420 @@
+{
+    "lueckentext": [
+        {
+            "cat": "Articles & Cases",
+            "q": "Ich trinke jeden Morgen ___ Kaffee.",
+            "opts": [
+                "einen",
+                "ein",
+                "einem",
+                "eine"
+            ],
+            "ans": "einen",
+            "exp": "trinken + Akkusativ; Kaffee is masculine (der → einen).",
+            "full": "Ich trinke jeden Morgen einen Kaffee."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Ich fahre mit ___ Auto zur Arbeit.",
+            "opts": [
+                "dem",
+                "das",
+                "den",
+                "der"
+            ],
+            "ans": "dem",
+            "exp": "\"mit\" always takes Dativ; Auto is neuter (das → dem).",
+            "full": "Ich fahre mit dem Auto zur Arbeit."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Die Apotheke ist neben ___ Post.",
+            "opts": [
+                "der",
+                "die",
+                "dem",
+                "den"
+            ],
+            "ans": "der",
+            "exp": "Location (Wo?) with \"neben\" takes Dativ; Post is feminine (die → der).",
+            "full": "Die Apotheke ist neben der Post."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Ich suche ___ schwarze Jacke.",
+            "opts": [
+                "eine",
+                "einen",
+                "ein",
+                "einer"
+            ],
+            "ans": "eine",
+            "exp": "suchen + Akkusativ; Jacke is feminine (die → eine).",
+            "full": "Ich suche eine schwarze Jacke."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Der Laptop liegt auf ___ Schreibtisch.",
+            "opts": [
+                "dem",
+                "den",
+                "der",
+                "das"
+            ],
+            "ans": "dem",
+            "exp": "Static location (Wo?) takes Dativ; Schreibtisch is masculine (der → dem).",
+            "full": "Der Laptop liegt auf dem Schreibtisch."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Ich habe ___ Bruder und eine Schwester.",
+            "opts": [
+                "einen",
+                "ein",
+                "einem",
+                "einer"
+            ],
+            "ans": "einen",
+            "exp": "haben + Akkusativ; Bruder is masculine (der → einen).",
+            "full": "Ich habe einen Bruder und eine Schwester."
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Kannst du ___ bitte kurz helfen?",
+            "opts": [
+                "mir",
+                "mich",
+                "ich",
+                "mein"
+            ],
+            "ans": "mir",
+            "exp": "helfen always takes Dativ (ich → mir).",
+            "full": "Kannst du mir bitte kurz helfen?"
+        },
+        {
+            "cat": "Articles & Cases",
+            "q": "Ich rufe ___ heute Abend an.",
+            "opts": [
+                "dich",
+                "dir",
+                "du",
+                "dein"
+            ],
+            "ans": "dich",
+            "exp": "anrufen takes Akkusativ (du → dich).",
+            "full": "Ich rufe dich heute Abend an."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Der Kurs beginnt ___ neun Uhr.",
+            "opts": [
+                "um",
+                "am",
+                "im",
+                "bei"
+            ],
+            "ans": "um",
+            "exp": "Clock times always use \"um\" (um neun Uhr).",
+            "full": "Der Kurs beginnt um neun Uhr."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "___ Montag habe ich einen Termin.",
+            "opts": [
+                "Am",
+                "Im",
+                "Um",
+                "Zu"
+            ],
+            "ans": "Am",
+            "exp": "Days of the week always use \"am\" (am Montag).",
+            "full": "Am Montag habe ich einen Termin."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Ich habe ___ Oktober Geburtstag.",
+            "opts": [
+                "im",
+                "am",
+                "um",
+                "auf"
+            ],
+            "ans": "im",
+            "exp": "Months and seasons always use \"im\" (im Oktober).",
+            "full": "Ich habe im Oktober Geburtstag."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Ich komme ___ Deutschland.",
+            "opts": [
+                "aus",
+                "von",
+                "nach",
+                "zu"
+            ],
+            "ans": "aus",
+            "exp": "Country of origin always uses \"aus\" + Dativ.",
+            "full": "Ich komme aus Deutschland."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Ich gehe jetzt ___ Hause.",
+            "opts": [
+                "nach",
+                "zu",
+                "in",
+                "bei"
+            ],
+            "ans": "nach",
+            "exp": "Fixed phrase: \"nach Hause\" (going home) vs \"zu Hause\" (at home).",
+            "full": "Ich gehe jetzt nach Hause."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Am Abend bleibe ich ___ Hause.",
+            "opts": [
+                "zu",
+                "nach",
+                "an",
+                "auf"
+            ],
+            "ans": "zu",
+            "exp": "Fixed phrase for staying at home: \"zu Hause\".",
+            "full": "Am Abend bleibe ich zu Hause."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Ich hätte gern einen Kaffee ___ Zucker.",
+            "opts": [
+                "ohne",
+                "aus",
+                "nach",
+                "seit"
+            ],
+            "ans": "ohne",
+            "exp": "\"ohne\" means without (+ Akkusativ).",
+            "full": "Ich hätte gern einen Kaffee ohne Zucker."
+        },
+        {
+            "cat": "Prepositions",
+            "q": "Vielen Dank ___ Ihre Hilfe!",
+            "opts": [
+                "für",
+                "mit",
+                "von",
+                "bei"
+            ],
+            "ans": "für",
+            "exp": "\"Vielen Dank für ...\" always uses \"für\" (+ Akkusativ).",
+            "full": "Vielen Dank für Ihre Hilfe!"
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Welche Sprachen ___ du?",
+            "opts": [
+                "sprichst",
+                "sprechst",
+                "spricht",
+                "sprechen"
+            ],
+            "ans": "sprichst",
+            "exp": "sprechen changes vowel e → i for du\/er\/sie\/es (du sprichst).",
+            "full": "Welche Sprachen sprichst du?"
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Wann ___ der nächste Zug nach Berlin?",
+            "opts": [
+                "fährt",
+                "fahrt",
+                "fährst",
+                "fahren"
+            ],
+            "ans": "fährt",
+            "exp": "fahren takes umlaut a → ä for du\/er\/sie\/es (er fährt).",
+            "full": "Wann fährt der nächste Zug nach Berlin?"
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Ich ___ um sieben Uhr auf.",
+            "opts": [
+                "stehe",
+                "aufstehe",
+                "stehst",
+                "steht"
+            ],
+            "ans": "stehe",
+            "exp": "Separable verb \"aufstehen\": stem in Pos 2, prefix \"auf\" at the end.",
+            "full": "Ich stehe um sieben Uhr auf."
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Ich muss heute mein Zimmer ___.",
+            "opts": [
+                "aufräumen",
+                "räume auf",
+                "aufgeräumt",
+                "räumen"
+            ],
+            "ans": "aufräumen",
+            "exp": "With modal verb \"muss\", the second verb stays infinitive at the end.",
+            "full": "Ich muss heute mein Zimmer aufräumen."
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Er ___ gestern nach München gefahren.",
+            "opts": [
+                "ist",
+                "hat",
+                "war",
+                "wird"
+            ],
+            "ans": "ist",
+            "exp": "Movement verb \"fahren\" forms Perfekt with auxiliary \"sein\" (ist gefahren).",
+            "full": "Er ist gestern nach München gefahren."
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Wir ___ gestern im Restaurant gegessen.",
+            "opts": [
+                "haben",
+                "sind",
+                "werden",
+                "waren"
+            ],
+            "ans": "haben",
+            "exp": "\"essen\" forms Perfekt with auxiliary \"haben\" (haben gegessen).",
+            "full": "Wir haben gestern im Restaurant gegessen."
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "___ ich hier sitzen?",
+            "opts": [
+                "Darf",
+                "Dürfe",
+                "Muss",
+                "Bin"
+            ],
+            "ans": "Darf",
+            "exp": "Asking permission uses \"dürfen\" (ich darf).",
+            "full": "Darf ich hier sitzen?"
+        },
+        {
+            "cat": "Verbs & Modals",
+            "q": "Wie ___ du?",
+            "opts": [
+                "heißt",
+                "heiße",
+                "heißen",
+                "heißst"
+            ],
+            "ans": "heißt",
+            "exp": "Because stem ends in ß, du-form adds only -t (du heißt).",
+            "full": "Wie heißt du?"
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Ich habe leider ___ Zeit.",
+            "opts": [
+                "keine",
+                "nicht",
+                "kein",
+                "keinen"
+            ],
+            "ans": "keine",
+            "exp": "Negating a noun uses \"kein\"; Zeit is feminine (die → keine).",
+            "full": "Ich habe leider keine Zeit."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Ich esse ___ Schweinefleisch.",
+            "opts": [
+                "kein",
+                "nicht",
+                "keine",
+                "keinen"
+            ],
+            "ans": "kein",
+            "exp": "Schweinefleisch is neuter (das → kein).",
+            "full": "Ich esse kein Schweinefleisch."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Ich verstehe das leider ___.",
+            "opts": [
+                "nicht",
+                "kein",
+                "keine",
+                "nichts"
+            ],
+            "ans": "nicht",
+            "exp": "Negating a verb or whole sentence uses \"nicht\".",
+            "full": "Ich verstehe das leider nicht."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Die Miete ist ___ zu hoch.",
+            "opts": [
+                "nicht",
+                "keine",
+                "kein",
+                "nichts"
+            ],
+            "ans": "nicht",
+            "exp": "Negating an adjective (\"zu hoch\") uses \"nicht\".",
+            "full": "Die Miete ist nicht zu hoch."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Nein, ich habe ___ Haustier.",
+            "opts": [
+                "kein",
+                "nicht",
+                "keine",
+                "keinen"
+            ],
+            "ans": "kein",
+            "exp": "Haustier is neuter (das → kein).",
+            "full": "Nein, ich habe kein Haustier."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Heute ___ ich im Büro.",
+            "opts": [
+                "arbeite",
+                "ich arbeite",
+                "arbeiten",
+                "gearbeitet"
+            ],
+            "ans": "arbeite",
+            "exp": "Inversion: when \"Heute\" is Pos 1, the verb MUST be in Pos 2!",
+            "full": "Heute arbeite ich im Büro."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "Es ist ___ neun (8:30).",
+            "opts": [
+                "halb",
+                "viertel",
+                "nach",
+                "vor"
+            ],
+            "ans": "halb",
+            "exp": "In German, 8:30 is \"halb neun\" (halfway to nine).",
+            "full": "Es ist halb neun."
+        },
+        {
+            "cat": "Negation & Everyday",
+            "q": "___ kostet die Jacke?",
+            "opts": [
+                "Wie viel",
+                "Wer",
+                "Woher",
+                "Wann"
+            ],
+            "ans": "Wie viel",
+            "exp": "Asking price uses \"Wie viel kostet ...?\"",
+            "full": "Wie viel kostet die Jacke?"
+        }
+    ]
+}

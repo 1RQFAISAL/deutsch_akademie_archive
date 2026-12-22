@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+*.bak*
+ai_config.json
